@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'minitest/autorun'
+require 'minitest/rg'
 require_relative '../lib/ray_tracer'
 
 class TupleTest < Minitest::Test
@@ -61,5 +62,51 @@ class TupleTest < Minitest::Test
     tuple2 = Vector.new(x: 4.3, y: -4.2, z: 3.1)
 
     refute_equal tuple1, tuple2
+  end
+
+  def test_adding_a_vector_to_a_point
+    point = Point.new(x: 3, y: -2, z: 5)
+    vector = Vector.new(x: -2, y: 3, z: 1)
+
+    result = point + vector
+
+    assert_equal result, Point.new(x: 1, y: 1, z: 6)
+  end
+
+  def test_adding_two_points
+    point1 = Point.new(x: 3, y: -2, z: 5)
+    point2 = Point.new(x: 3, y: -2, z: 5)
+
+    assert_raises(TypeError) { point1 + point2 }
+  end
+
+  def test_adding_other_object_to_point
+    point = Point.new(x: 3, y: -2, z: 5)
+
+    assert_raises(TypeError) { point + 1 }
+  end
+
+  def test_adding_two_vectors
+    vector1 = Vector.new(x: -2, y: 3, z: 1)
+    vector2 = Vector.new(x: 1, y: 1, z: 1)
+
+    result = vector1 + vector2
+
+    assert_equal result, Vector.new(x: -1, y: 4, z: 2)
+  end
+
+  def test_adding_a_point_to_a_vector
+    point = Point.new(x: 3, y: -2, z: 5)
+    vector = Vector.new(x: -2, y: 3, z: 1)
+
+    result = vector + point
+
+    assert_equal result, Point.new(x: 1, y: 1, z: 6)
+  end
+
+  def test_adding_other_object_to_vector
+    vector = Vector.new(x: -2, y: 3, z: 1)
+
+    assert_raises(TypeError) { vector + 1 }
   end
 end
