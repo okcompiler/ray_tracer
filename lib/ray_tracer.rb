@@ -6,9 +6,9 @@ module Tuple
   def ==(other)
     return false unless other.is_a?(self.class)
 
-    equal_within_delta(x, other.x) &&
-      equal_within_delta(y, other.y) &&
-      equal_within_delta(z, other.z)
+    within_delta(x, other.x) &&
+      within_delta(y, other.y) &&
+      within_delta(z, other.z)
   end
   alias eql? ==
 
@@ -18,8 +18,12 @@ module Tuple
 
   private
 
-  def equal_within_delta(a, b)
+  def within_delta(a, b)
     (a - b).abs < Float::EPSILON
+  end
+
+  def assert_vector!(obj)
+    raise TypeError unless obj.is_a?(Vector)
   end
 end
 
@@ -34,9 +38,16 @@ class Point
   end
 
   def +(other)
-    raise TypeError unless other.is_a?(Vector)
+    assert_vector!(other)
 
     self.class.new(x: x + other.x, y: y + other.y, z: z + other.z)
+  end
+
+  def -(other)
+    return Vector.new(x: x - other.x, y: y - other.y, z: z - other.z) if other.is_a?(self.class)
+    assert_vector!(other)
+
+    self.class.new(x: x - other.x, y: y - other.y, z: z - other.z)
   end
 end
 
@@ -52,8 +63,14 @@ class Vector
 
   def +(other)
     return other + self if other.is_a?(Point)
-    raise TypeError unless other.is_a?(Vector)
+    assert_vector!(other)
 
     self.class.new(x: x + other.x, y: y + other.y, z: z + other.z)
+  end
+
+  def -(other)
+    assert_vector!(other)
+
+    self.class.new(x: x - other.x, y: y - other.y, z: z - other.z)
   end
 end

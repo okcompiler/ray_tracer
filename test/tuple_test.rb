@@ -109,4 +109,50 @@ class TupleTest < Minitest::Test
 
     assert_raises(TypeError) { vector + 1 }
   end
+
+  def test_subtracting_two_points
+    point1 = Point.new(x: 3, y: 2, z: 1)
+    point2 = Point.new(x: 5, y: 6, z: 7)
+
+    result = point1 - point2
+
+    assert_equal result, Vector.new(x: -2, y: -4, z: -6)
+  end
+
+  def test_subtracting_a_vector_from_a_point
+    point = Point.new(x: 3, y: 2, z: 1)
+    vector = Vector.new(x: 5, y: 6, z: 7)
+
+    result = point - vector
+
+    assert_equal result, Point.new(x: -2, y: -4, z: -6)
+  end
+
+  def test_subtracting_two_vectors
+    vector1 = Vector.new(x: 3, y: 2, z: 1)
+    vector2 = Vector.new(x: 5, y: 6, z: 7)
+
+    result = vector1 - vector2
+
+    assert_equal result, Vector.new(x: -2, y: -4, z: -6)
+  end
+
+  def test_subtracting_a_point_from_a_vector
+    point = Point.new(x: 3, y: 2, z: 1)
+    vector = Vector.new(x: 5, y: 6, z: 7)
+
+    assert_raises(TypeError) { vector - point }
+  end
+
+  def test_subtracting_other_object_from_point
+    point = Point.new(x: 3, y: 2, z: 1)
+
+    assert_raises(TypeError) { point - 1 }
+  end
+
+  def test_subtracting_other_object_from_vector
+    vector = Vector.new(x: 5, y: 6, z: 7)
+
+    assert_raises(TypeError) { vector - 1 }
+  end
 end
