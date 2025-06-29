@@ -30,7 +30,12 @@ class Tuple
   end
 
   def *(scalar)
+    scalar = scalar.to_f
     self.class.new(x: x * scalar, y: y * scalar, z: z * scalar, w: w * scalar)
+  end
+  
+  def /(scalar)
+    self.*(1.0 / scalar.to_f)
   end
 
   private
