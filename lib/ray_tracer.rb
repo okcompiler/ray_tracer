@@ -29,6 +29,10 @@ class Tuple
     self.class.new(x: -x, y: -y, z: -z, w: -w)
   end
 
+  def *(scalar)
+    self.class.new(x: x * scalar, y: y * scalar, z: z * scalar, w: w * scalar)
+  end
+
   private
 
   def within_delta(a, b)

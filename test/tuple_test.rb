@@ -170,4 +170,18 @@ class TupleTest < Minitest::Test
 
     assert_equal -tuple, Point.new(x: -1, y: 2, z: -3, w: 4)
   end
+
+  def test_multiplying_a_tuple_by_a_scalar
+    tuple = Vector.new(x: 1, y: -2, z: 3, w: -4)
+    scalar = 3.5
+
+    assert_equal tuple * scalar, Vector.new(x: 3.5, y: -7, z: 10.5, w: -14)
+  end
+
+  def test_multiplying_a_tuple_by_a_fraction
+    tuple = Point.new(x: 1, y: -2, z: 3, w: -4)
+    scalar = 0.5
+
+    assert_equal tuple * scalar, Point.new(x: 0.5, y: -1, z: 1.5, w: -2)
+  end
 end
