@@ -155,4 +155,19 @@ class TupleTest < Minitest::Test
 
     assert_raises(TypeError) { vector - 1 }
   end
+
+  def test_subtracting_a_vector_from_the_zero_vector
+    zero_vector = Vector.new(x: 0, y: 0, z: 0)
+    vector = Vector.new(x: 1, y: -2, z: 3)
+
+    result = zero_vector - vector
+
+    assert_equal result, Vector.new(x: -1, y: 2, z: -3)
+  end
+
+  def test_negating_a_tuple
+    tuple = Point.new(x: 1, y: -2, z: 3, w: -4)
+
+    assert_equal -tuple, Point.new(x: -1, y: 2, z: -3, w: 4)
+  end
 end

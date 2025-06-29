@@ -1,19 +1,32 @@
 # frozen_string_literal: true
 
-module Tuple
+class Tuple
   attr_reader :x, :y, :z, :w
+
+  def initialize(x:, y:, z:, w:)
+    @x = x.to_f
+    @y = y.to_f
+    @z = z.to_f
+    @w = w.to_f
+  end
 
   def ==(other)
     return false unless other.is_a?(self.class)
 
     within_delta(x, other.x) &&
       within_delta(y, other.y) &&
-      within_delta(z, other.z)
+      within_delta(z, other.z) &&
+      within_delta(w, other.w)
   end
   alias eql? ==
 
   def hash
     [x, y, z, w].hash
+  end
+
+  # Negation unary minus operator
+  def -@
+    self.class.new(x: -x, y: -y, z: -z, w: -w)
   end
 
   private
@@ -27,14 +40,9 @@ module Tuple
   end
 end
 
-class Point
-  include Tuple
-
-  def initialize(x: 0, y: 0, z: 0)
-    @x = x.to_f
-    @y = y.to_f
-    @z = z.to_f
-    @w = 1.to_f
+class Point < Tuple
+  def initialize(x: 0, y: 0, z: 0, w: 1)
+    super
   end
 
   def +(other)
@@ -51,14 +59,9 @@ class Point
   end
 end
 
-class Vector
-  include Tuple
-
-  def initialize(x: 0, y: 0, z: 0)
-    @x = x.to_f
-    @y = y.to_f
-    @z = z.to_f
-    @w = 0.to_f
+class Vector < Tuple
+  def initialize(x: 0, y: 0, z: 0, w: 0)
+    super
   end
 
   def +(other)
