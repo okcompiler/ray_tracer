@@ -191,4 +191,12 @@ class TupleTest < Minitest::Test
 
     assert_equal tuple / scalar, Point.new(x: 0.5, y: -1, z: 1.5, w: -2)
   end
+
+  def test_magnitude_of_a_vector
+    assert_equal Vector.new(x: 1).magnitude, 1
+    assert_equal Vector.new(y: 1).magnitude, 1
+    assert_equal Vector.new(z: 1).magnitude, 1
+    assert_equal Vector.new(x: 1, y: 2, z: 3).magnitude, Math.sqrt(14)
+    assert_equal Vector.new(x: -1, y: -2, z: -3).magnitude, Math.sqrt(14)
+  end
 end

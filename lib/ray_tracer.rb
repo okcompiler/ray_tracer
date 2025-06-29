@@ -85,4 +85,8 @@ class Vector < Tuple
 
     self.class.new(x: x - other.x, y: y - other.y, z: z - other.z)
   end
+
+  def magnitude
+    Math.sqrt(x ** 2 + y ** 2 + z ** 2 + w ** 2)
+  end
 end
