@@ -277,4 +277,12 @@ class TupleOperationsTest < Minitest::Test
 
     assert_equal 20, vector1.dot(vector2)
   end
+
+  def test_cross_product
+    vector1 = Vector.new(x: 1, y: 2, z: 3)
+    vector2 = Vector.new(x: 2, y: 3, z: 4)
+
+    assert_equal vector1.cross(vector2), Vector.new(x: -1, y: 2, z: -1)
+    assert_equal vector2.cross(vector1), Vector.new(x: 1, y: -2, z: 1)
+  end
 end
