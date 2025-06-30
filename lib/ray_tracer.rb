@@ -100,4 +100,11 @@ class Vector < Tuple
       w: w / magnitude
     )
   end
+
+  def dot(other)
+    x * other.x +
+      y * other.y +
+      z * other.z +
+      w * other.w
+  end
 end

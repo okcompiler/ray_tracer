@@ -270,4 +270,11 @@ class TupleOperationsTest < Minitest::Test
 
     assert_equal 1, vector.normalize.magnitude
   end
+
+  def test_dot_product
+    vector1 = Vector.new(x: 1, y: 2, z: 3)
+    vector2 = Vector.new(x: 2, y: 3, z: 4)
+
+    assert_equal 20, vector1.dot(vector2)
+  end
 end
