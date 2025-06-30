@@ -4,27 +4,67 @@ require 'minitest/autorun'
 require 'minitest/rg'
 require_relative '../lib/ray_tracer'
 
-class TupleTest < Minitest::Test
+class TupleCharacteristicsTest < Minitest::Test
   DELTA = Float::EPSILON
+
+  def test_a_point_has_an_x_component
+    a = Point.new(x: 4.3, y: -4.2, z: 3.1)
+
+    assert_in_delta a.x, 4.3, DELTA
+  end
+
+  def test_a_point_has_a_y_component
+    a = Point.new(x: 4.3, y: -4.2, z: 3.1)
+
+    assert_in_delta a.y, -4.2, DELTA
+  end
+
+  def test_a_point_has_a_z_component
+    a = Point.new(x: 4.3, y: -4.2, z: 3.1)
+
+    assert_in_delta a.z, 3.1, DELTA
+  end
+
+  def test_a_point_has_a_w_component
+    a = Point.new(x: 4.3, y: -4.2, z: 3.1)
+
+    assert_in_delta a.w, 1.0, DELTA
+  end
 
   def test_a_point_is_a_tuple
     a = Point.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.x, 4.3, DELTA
-    assert_in_delta a.y, -4.2, DELTA
-    assert_in_delta a.z, 3.1, DELTA
-    assert_in_delta a.w, 1.0, DELTA
     assert_instance_of Point, a
     refute_instance_of Vector, a
+  end
+
+  def test_a_vector_has_an_x_component
+    a = Vector.new(x: 4.3, y: -4.2, z: 3.1)
+
+    assert_in_delta a.x, 4.3, DELTA
+  end
+
+  def test_a_vector_has_a_y_component
+    a = Vector.new(x: 4.3, y: -4.2, z: 3.1)
+
+    assert_in_delta a.y, -4.2, DELTA
+  end
+
+  def test_a_vector_has_a_z_component
+    a = Vector.new(x: 4.3, y: -4.2, z: 3.1)
+
+    assert_in_delta a.z, 3.1, DELTA
+  end
+
+  def test_a_vector_has_a_w_component
+    a = Vector.new(x: 4.3, y: -4.2, z: 3.1)
+
+    assert_in_delta a.w, 0.0, DELTA
   end
 
   def test_a_vector_is_a_tuple
     a = Vector.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.x, 4.3, DELTA
-    assert_in_delta a.y, -4.2, DELTA
-    assert_in_delta a.z, 3.1, DELTA
-    assert_in_delta a.w, 0.0, DELTA
     assert_instance_of Vector, a
     refute_instance_of Point, a
   end
@@ -63,7 +103,9 @@ class TupleTest < Minitest::Test
 
     refute_equal tuple1, tuple2
   end
+end
 
+class TupleOperationsTest < Minitest::Test
   def test_adding_a_vector_to_a_point
     point = Point.new(x: 3, y: -2, z: 5)
     vector = Vector.new(x: -2, y: 3, z: 1)
@@ -168,7 +210,7 @@ class TupleTest < Minitest::Test
   def test_negating_a_tuple
     tuple = Point.new(x: 1, y: -2, z: 3, w: -4)
 
-    assert_equal -tuple, Point.new(x: -1, y: 2, z: -3, w: 4)
+    assert_equal(-tuple, Point.new(x: -1, y: 2, z: -3, w: 4))
   end
 
   def test_multiplying_a_tuple_by_a_scalar
@@ -192,11 +234,40 @@ class TupleTest < Minitest::Test
     assert_equal tuple / scalar, Point.new(x: 0.5, y: -1, z: 1.5, w: -2)
   end
 
-  def test_magnitude_of_a_vector
-    assert_equal Vector.new(x: 1).magnitude, 1
-    assert_equal Vector.new(y: 1).magnitude, 1
-    assert_equal Vector.new(z: 1).magnitude, 1
+  def test_magnitude_of_a_vector1
+    assert_equal 1, Vector.new(x: 1).magnitude
+  end
+
+  def test_magnitude_of_a_vector2
+    assert_equal 1, Vector.new(y: 1).magnitude
+  end
+
+  def test_magnitude_of_a_vector3
+    assert_equal 1, Vector.new(z: 1).magnitude
+  end
+
+  def test_magnitude_of_a_vector4
     assert_equal Vector.new(x: 1, y: 2, z: 3).magnitude, Math.sqrt(14)
+  end
+
+  def test_magnitude_of_a_vector5
     assert_equal Vector.new(x: -1, y: -2, z: -3).magnitude, Math.sqrt(14)
+  end
+
+  def test_normalizing_a_vector1
+    assert_equal Vector.new(x: 4).normalize, Vector.new(x: 1)
+  end
+
+  def test_normalizing_a_vector2
+    result = Vector.new(x: 1, y: 2, z: 3).normalize
+    num = Math.sqrt(14)
+
+    assert_equal result, Vector.new(x: 1 / num, y: 2 / num, z: 3 / num)
+  end
+
+  def test_magnitude_of_a_normalized_vector
+    vector = Vector.new(x: 1, y: 2, z: 3)
+
+    assert_equal 1, vector.normalize.magnitude
   end
 end

@@ -13,10 +13,10 @@ class Tuple
   def ==(other)
     return false unless other.is_a?(self.class)
 
-    within_delta(x, other.x) &&
-      within_delta(y, other.y) &&
-      within_delta(z, other.z) &&
-      within_delta(w, other.w)
+    within_delta?(x, other.x) &&
+      within_delta?(y, other.y) &&
+      within_delta?(z, other.z) &&
+      within_delta?(w, other.w)
   end
   alias eql? ==
 
@@ -29,18 +29,18 @@ class Tuple
     self.class.new(x: -x, y: -y, z: -z, w: -w)
   end
 
-  def *(scalar)
-    scalar = scalar.to_f
-    self.class.new(x: x * scalar, y: y * scalar, z: z * scalar, w: w * scalar)
+  def *(other)
+    other = other.to_f
+    self.class.new(x: x * other, y: y * other, z: z * other, w: w * other)
   end
-  
-  def /(scalar)
-    self.*(1.0 / scalar.to_f)
+
+  def /(other)
+    self * (1.0 / other.to_f)
   end
 
   private
 
-  def within_delta(a, b)
+  def within_delta?(a, b)
     (a - b).abs < Float::EPSILON
   end
 
@@ -62,6 +62,7 @@ class Point < Tuple
 
   def -(other)
     return Vector.new(x: x - other.x, y: y - other.y, z: z - other.z) if other.is_a?(self.class)
+
     assert_vector!(other)
 
     self.class.new(x: x - other.x, y: y - other.y, z: z - other.z)
@@ -75,6 +76,7 @@ class Vector < Tuple
 
   def +(other)
     return other + self if other.is_a?(Point)
+
     assert_vector!(other)
 
     self.class.new(x: x + other.x, y: y + other.y, z: z + other.z)
@@ -87,6 +89,15 @@ class Vector < Tuple
   end
 
   def magnitude
-    Math.sqrt(x ** 2 + y ** 2 + z ** 2 + w ** 2)
+    @magnitude ||= Math.sqrt((x**2) + (y**2) + (z**2) + (w**2))
+  end
+
+  def normalize
+    Vector.new(
+      x: x / magnitude,
+      y: y / magnitude,
+      z: z / magnitude,
+      w: w / magnitude
+    )
   end
 end
