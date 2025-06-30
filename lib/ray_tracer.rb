@@ -38,6 +38,11 @@ class Tuple
     self * (1.0 / other.to_f)
   end
 
+  # This allows things like scalar * tuple AND tuple * scalar
+  def coerce(other)
+    [self, other]
+  end
+
   private
 
   def within_delta?(a, b)
