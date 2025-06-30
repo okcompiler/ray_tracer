@@ -1,0 +1,38 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/ray_tracer'
+
+module Cannon
+  def self.tick(environment:, projectile:)
+    position = projectile.position + projectile.velocity
+    velocity = projectile.velocity + environment.gravity + environment.wind
+
+    Projectile.new(position:, velocity:)
+  end
+
+  Projectile  = Struct.new(:position, :velocity)
+  Environment = Struct.new(:gravity, :wind)
+end
+
+# Projectile starts one unit above the origin
+# Velocity is normalized to 1 unit/tick
+projectile = Cannon::Projectile.new(
+  position: Point.new(y: 1),
+  velocity: Vector.new(x: 1, y: 1).normalize
+)
+
+# Gravity is -0.1 unit/tick, and wind is -0.01 unit/tick
+environment = Cannon::Environment.new(
+  gravity: Vector.new(y: -0.1),
+  wind: Vector.new(x: -0.01)
+)
+
+count = 0
+until projectile.position.y <= 0.0
+  projectile = Cannon.tick(environment:, projectile:)
+  p projectile.position
+  count += 1
+end
+
+puts "Tick count: #{count}"
