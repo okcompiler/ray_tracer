@@ -1,10 +1,11 @@
+#!/usr/bin/env ruby
 # frozen_string_literal: true
 
 require 'benchmark'
 
 n = 5_000_000
 
-class Tuple
+class TestTuple
   def initialize(x:, y:, z:)
     @x = x
     @y = y
@@ -17,7 +18,7 @@ TupleStruct = Struct.new('TupleStruct', :x, :y, :z, :w)
 TupleData = Data.define(:x, :y, :z, :w)
 
 # Warm-up
-Tuple.new(x: 1.0, y: 2.0, z: 3.0)
+TestTuple.new(x: 1.0, y: 2.0, z: 3.0)
 TupleStruct.new(x: 1.0, y: 2.0, z: 3.0, w: 1.0)
 TupleData.new(x: 1.0, y: 2.0, z: 3.0, w: 1.0)
 
@@ -46,7 +47,7 @@ measure('hash') do
 end
 
 measure('tuple') do
-  n.times { Tuple.new(x: 1.0, y: 2.0, z: 3.0) }
+  n.times { TestTuple.new(x: 1.0, y: 2.0, z: 3.0) }
 end
 
 measure('struct') do
