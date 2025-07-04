@@ -30,6 +30,12 @@ module RayTracer
         self.class.new(red: red + other.red, green: green + other.green, blue: blue + other.blue)
       end
 
+      def -(other)
+        assert_color!(other)
+
+        self.class.new(red: red - other.red, green: green - other.green, blue: blue - other.blue)
+      end
+
       private
 
       def within_delta?(a, b)
