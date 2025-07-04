@@ -64,7 +64,7 @@ module RayTracer
       end
 
       def normalize
-        Vector.new(
+        self.class.new(
           x: x / magnitude,
           y: y / magnitude,
           z: z / magnitude,
@@ -80,7 +80,7 @@ module RayTracer
       end
 
       def cross(other)
-        Vector.new(
+        self.class.new(
           x: (y * other.z) - (z * other.y),
           y: (z * other.x) - (x * other.z),
           z: (x * other.y) - (y * other.x)
@@ -94,7 +94,7 @@ module RayTracer
       end
 
       def assert_vector!(obj)
-        raise TypeError unless obj.is_a?(Vector)
+        raise TypeError unless obj.is_a?(self.class)
       end
     end
   end

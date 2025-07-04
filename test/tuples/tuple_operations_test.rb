@@ -209,4 +209,19 @@ class TupleOperationsTest < Minitest::Test
     assert_equal vector1.cross(vector2), RayTracer::Vector.new(x: -1, y: 2, z: -1)
     assert_equal vector2.cross(vector1), RayTracer::Vector.new(x: 1, y: -2, z: 1)
   end
+
+  # Colors
+  def test_adding_two_colors
+    color1 = RayTracer::Color.new(red: 0.9, green: 0.6, blue: 0.75)
+    color2 = RayTracer::Color.new(red: 0.7, green: 0.1, blue: 0.25)
+
+    assert_equal color1 + color2, RayTracer::Color.new(red: 1.6, green: 0.7, blue: 1.0)
+  end
+
+  def test_adding_color_and_another_object
+    color = RayTracer::Color.new(red: 0.9, green: 0.6, blue: 0.75)
+    vector = RayTracer::Vector.new(x: 1, y: 2, z: 3)
+
+    assert_raises(TypeError) { color + vector }
+  end
 end
