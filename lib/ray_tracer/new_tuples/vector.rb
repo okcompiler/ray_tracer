@@ -1,8 +1,12 @@
 # frozen_string_literal: true
 
+require_relative 'tuple_methods'
+
 module RayTracer
   module NewTuples
     class Vector
+      include TupleMethods
+
       attr_reader :x, :y, :z, :w
 
       def initialize(x: 0, y: 0, z: 0, w: 0)
@@ -29,34 +33,43 @@ module RayTracer
       def +(other)
         return other + self if other.is_a?(Point)
 
-        assert_vector!(other)
+        assert_type!(obj: other, type: self.class)
 
-        self.class.new(x: x + other.x, y: y + other.y, z: z + other.z)
+        self.class.new(
+          x: x + other.x,
+          y: y + other.y,
+          z: z + other.z
+        )
       end
 
       def -(other)
-        assert_vector!(other)
+        assert_type!(obj: other, type: self.class)
 
-        self.class.new(x: x - other.x, y: y - other.y, z: z - other.z)
+        self.class.new(
+          x: x - other.x,
+          y: y - other.y,
+          z: z - other.z
+        )
       end
 
       # Negation unary minus operator
       def -@
-        self.class.new(x: -x, y: -y, z: -z, w: -w)
+        self.class.new(
+          x: -x,
+          y: -y,
+          z: -z,
+          w: -w
+        )
       end
 
       def *(other)
-        other = other.to_f
-        self.class.new(x: x * other, y: y * other, z: z * other, w: w * other)
+        assert_type!(obj: other, type: Numeric)
+
+        self.class.new(**multiply_scalar(other))
       end
 
       def /(other)
         self * (1.0 / other.to_f)
-      end
-
-      # This allows things like scalar * tuple AND tuple * scalar
-      def coerce(other)
-        [self, other]
       end
 
       def magnitude
@@ -89,12 +102,13 @@ module RayTracer
 
       private
 
-      def within_delta?(a, b)
-        (a - b).abs < Float::EPSILON
-      end
-
-      def assert_vector!(obj)
-        raise TypeError unless obj.is_a?(self.class)
+      def multiply_scalar(other)
+        {
+          x: x * other,
+          y: y * other,
+          z: z * other,
+          w: w * other
+        }
       end
     end
   end
