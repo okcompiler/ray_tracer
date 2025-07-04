@@ -7,66 +7,66 @@ class TupleCharacteristicsTest < Minitest::Test
 
   # Points
   def test_a_point_has_an_x_component
-    a = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
+    point = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.x, 4.3, DELTA
+    assert_in_delta point.x, 4.3, DELTA
   end
 
   def test_a_point_has_a_y_component
-    a = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
+    point = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.y, -4.2, DELTA
+    assert_in_delta point.y, -4.2, DELTA
   end
 
   def test_a_point_has_a_z_component
-    a = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
+    point = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.z, 3.1, DELTA
+    assert_in_delta point.z, 3.1, DELTA
   end
 
   def test_a_point_has_a_w_component
-    a = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
+    point = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.w, 1.0, DELTA
+    assert_in_delta point.w, 1.0, DELTA
   end
 
   def test_a_point_is_a_tuple
-    a = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
+    point = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_instance_of RayTracer::Point, a
-    refute_instance_of RayTracer::Vector, a
+    assert_instance_of RayTracer::Point, point
+    refute_instance_of RayTracer::Vector, point
   end
 
   # Vectors
   def test_a_vector_has_an_x_component
-    a = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
+    vector = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.x, 4.3, DELTA
+    assert_in_delta vector.x, 4.3, DELTA
   end
 
   def test_a_vector_has_a_y_component
-    a = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
+    vector = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.y, -4.2, DELTA
+    assert_in_delta vector.y, -4.2, DELTA
   end
 
   def test_a_vector_has_a_z_component
-    a = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
+    vector = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.z, 3.1, DELTA
+    assert_in_delta vector.z, 3.1, DELTA
   end
 
   def test_a_vector_has_a_w_component
-    a = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
+    vector = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_in_delta a.w, 0.0, DELTA
+    assert_in_delta vector.w, 0.0, DELTA
   end
 
   def test_a_vector_is_a_tuple
-    a = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
+    vector = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
 
-    assert_instance_of RayTracer::Vector, a
-    refute_instance_of RayTracer::Point, a
+    assert_instance_of RayTracer::Vector, vector
+    refute_instance_of RayTracer::Point, vector
   end
 
   def test_two_duplicate_points_are_equal
@@ -102,5 +102,24 @@ class TupleCharacteristicsTest < Minitest::Test
     tuple2 = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
 
     refute_equal tuple1, tuple2
+  end
+
+  # Colors
+  def test_a_color_has_a_red_component
+    color = RayTracer::Color.new(red: -0.5, green: 0.4, blue: 1.7)
+
+    assert_in_delta color.red, -0.5, DELTA
+  end
+
+  def test_a_color_has_a_green_component
+    color = RayTracer::Color.new(red: -0.5, green: 0.4, blue: 1.7)
+
+    assert_in_delta color.green, 0.4, DELTA
+  end
+
+  def test_a_color_has_a_blue_component
+    color = RayTracer::Color.new(red: -0.5, green: 0.4, blue: 1.7)
+
+    assert_in_delta color.blue, 1.7, DELTA
   end
 end
