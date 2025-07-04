@@ -35,12 +35,7 @@ module RayTracer
         end
 
         assert_type!(obj: other, type: Vector)
-
-        self.class.new(
-          x - other.x,
-          y - other.y,
-          z - other.z
-        )
+        super
       end
 
       # Negation unary minus operator

@@ -26,12 +26,7 @@ module RayTracer
 
       def -(other)
         assert_type!(obj: other, type: self.class)
-
-        self.class.new(
-          red - other.red,
-          green - other.green,
-          blue - other.blue
-        )
+        super
       end
 
       def *(other)

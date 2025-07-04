@@ -16,6 +16,10 @@ module RayTracer
         self.class.new(*tuple.zip(other.tuple).map(&:sum))
       end
 
+      def -(other)
+        self.class.new(*tuple.zip(other.tuple).map { it.reduce(:-) })
+      end
+
       # This allows things like scalar * tuple AND tuple * scalar
       def coerce(other) = [self, other]
 
