@@ -36,6 +36,22 @@ module RayTracer
         self.class.new(red: red - other.red, green: green - other.green, blue: blue - other.blue)
       end
 
+      def *(other)
+        if other.is_a?(self.class)
+          self.class.new(red: red * other.red, green: green * other.green, blue: blue * other.blue)
+        elsif other.respond_to?(:to_f)
+          other = other.to_f
+          self.class.new(red: red * other, green: green * other, blue: blue * other)
+        else
+          raise TypeError
+        end
+      end
+
+      # This allows things like scalar * tuple AND tuple * scalar
+      def coerce(other)
+        [self, other]
+      end
+
       private
 
       def within_delta?(a, b)

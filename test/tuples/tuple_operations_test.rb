@@ -238,4 +238,32 @@ class TupleOperationsTest < Minitest::Test
 
     assert_raises(TypeError) { color - vector }
   end
+
+  def test_multiplying_a_color_by_a_scalar
+    color = RayTracer::Color.new(red: 0.2, green: 0.3, blue: 0.4)
+    scalar = 2
+
+    assert_equal color * scalar, RayTracer::Color.new(red: 0.4, green: 0.6, blue: 0.8)
+  end
+
+  def test_multiplying_a_scalar_by_a_color
+    color = RayTracer::Color.new(red: 0.2, green: 0.3, blue: 0.4)
+    scalar = 2
+
+    assert_equal scalar * color, RayTracer::Color.new(red: 0.4, green: 0.6, blue: 0.8)
+  end
+
+  def test_multiplying_two_colors
+    color1 = RayTracer::Color.new(red: 1, green: 0.2, blue: 0.4)
+    color2 = RayTracer::Color.new(red: 0.9, green: 1, blue: 0.1)
+
+    assert_equal color1 * color2, RayTracer::Color.new(red: 0.9, green: 0.2, blue: 0.04)
+  end
+
+  def test_multiplying_a_color_by_another_object
+    color = RayTracer::Color.new
+    vector = RayTracer::Vector.new
+
+    assert_raises(TypeError) { color * vector }
+  end
 end
