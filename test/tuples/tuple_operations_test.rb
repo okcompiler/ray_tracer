@@ -104,10 +104,16 @@ class TupleOperationsTest < Minitest::Test
     assert_equal result, RayTracer::Vector.new(x: -1, y: 2, z: -3)
   end
 
-  def test_negating_a_tuple
-    tuple = RayTracer::Point.new(x: 1, y: -2, z: 3, w: -4)
+  def test_negating_a_point
+    point = RayTracer::Point.new(x: 1, y: -2, z: 3, w: -4)
 
-    assert_equal(-tuple, RayTracer::Point.new(x: -1, y: 2, z: -3, w: 4))
+    assert_equal(-point, RayTracer::Point.new(x: -1, y: 2, z: -3, w: 4))
+  end
+
+  def test_negating_a_vector
+    vector = RayTracer::Vector.new(x: 1, y: -2, z: 3, w: -4)
+
+    assert_equal(-vector, RayTracer::Vector.new(x: -1, y: 2, z: -3, w: 4))
   end
 
   def test_multiplying_a_tuple_by_a_scalar
@@ -124,18 +130,32 @@ class TupleOperationsTest < Minitest::Test
     assert_equal tuple * scalar, RayTracer::Point.new(x: 0.5, y: -1, z: 1.5, w: -2)
   end
 
-  def test_multiplying_a_scalar_by_a_tuple
-    tuple = RayTracer::Vector.new(x: 1, y: -2, z: 3, w: -4)
+  def test_multiplying_a_scalar_by_a_vector
+    vector = RayTracer::Vector.new(x: 1, y: -2, z: 3, w: -4)
     scalar = 3.5
 
-    assert_equal scalar * tuple, RayTracer::Vector.new(x: 3.5, y: -7, z: 10.5, w: -14)
+    assert_equal scalar * vector, RayTracer::Vector.new(x: 3.5, y: -7, z: 10.5, w: -14)
   end
 
-  def test_dividing_a_tuple_by_a_scalar
-    tuple = RayTracer::Point.new(x: 1, y: -2, z: 3, w: -4)
+  def test_multiplying_a_scalar_by_a_point
+    point = RayTracer::Point.new(x: 1, y: -2, z: 3, w: -4)
+    scalar = 3.5
+
+    assert_equal scalar * point, RayTracer::Point.new(x: 3.5, y: -7, z: 10.5, w: -14)
+  end
+
+  def test_dividing_a_point_by_a_scalar
+    point = RayTracer::Point.new(x: 1, y: -2, z: 3, w: -4)
     scalar = 2
 
-    assert_equal tuple / scalar, RayTracer::Point.new(x: 0.5, y: -1, z: 1.5, w: -2)
+    assert_equal point / scalar, RayTracer::Point.new(x: 0.5, y: -1, z: 1.5, w: -2)
+  end
+
+  def test_dividing_a_vector_by_a_scalar
+    vector = RayTracer::Vector.new(x: 1, y: -2, z: 3, w: -4)
+    scalar = 2
+
+    assert_equal vector / scalar, RayTracer::Vector.new(x: 0.5, y: -1, z: 1.5, w: -2)
   end
 
   def test_magnitude_of_a_vector1

@@ -5,6 +5,7 @@ require_relative '../test_helper'
 class TupleCharacteristicsTest < Minitest::Test
   DELTA = Float::EPSILON
 
+  # Points
   def test_a_point_has_an_x_component
     a = RayTracer::Point.new(x: 4.3, y: -4.2, z: 3.1)
 
@@ -36,6 +37,7 @@ class TupleCharacteristicsTest < Minitest::Test
     refute_instance_of RayTracer::Vector, a
   end
 
+  # Vectors
   def test_a_vector_has_an_x_component
     a = RayTracer::Vector.new(x: 4.3, y: -4.2, z: 3.1)
 

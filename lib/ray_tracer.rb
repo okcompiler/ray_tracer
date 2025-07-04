@@ -1,10 +1,14 @@
 # frozen_string_literal: true
 
-require_relative 'ray_tracer/tuples/tuple'
-require_relative 'ray_tracer/tuples/point'
-require_relative 'ray_tracer/tuples/vector'
+# require_relative 'ray_tracer/tuples/tuple'
+# require_relative 'ray_tracer/tuples/point'
+# require_relative 'ray_tracer/tuples/vector'
+
+require_relative 'ray_tracer/new_tuples/tuple'
+require_relative 'ray_tracer/new_tuples/point'
+require_relative 'ray_tracer/new_tuples/vector'
 
 module RayTracer
-  Point = Tuples::Point
-  Vector = Tuples::Vector
+  Point = NewTuples::Point
+  Vector = NewTuples::Vector
 end
