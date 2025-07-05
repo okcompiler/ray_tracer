@@ -28,4 +28,16 @@ class ColorTest < Minitest::Test
       assert_predicate component, :zero?
     end
   end
+
+  def test_creating_red_color
+    red = RayTracer::Color.red
+
+    [
+      [1, red.red],
+      [0, red.green],
+      [0, red.blue]
+    ].each do |expected, actual|
+      assert_equal expected, actual
+    end
+  end
 end

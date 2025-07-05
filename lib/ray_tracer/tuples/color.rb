@@ -11,6 +11,10 @@ module RayTracer
         def black
           new(0, 0, 0)
         end
+
+        def red
+          new(1, 0, 0)
+        end
       end
 
       attr_reader :red, :green, :blue
