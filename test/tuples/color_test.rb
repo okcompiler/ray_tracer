@@ -20,4 +20,12 @@ class ColorTest < Minitest::Test
 
     assert_in_delta color.blue, 1.7, DELTA
   end
+
+  def test_creating_black_color
+    black = RayTracer::Color.black
+
+    [black.red, black.green, black.blue].each do |component|
+      assert_predicate component, :zero?
+    end
+  end
 end

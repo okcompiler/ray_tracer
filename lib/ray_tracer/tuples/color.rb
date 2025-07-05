@@ -7,6 +7,12 @@ module RayTracer
     class Color
       include TupleMethods
 
+      class << self
+        def black
+          new(0, 0, 0)
+        end
+      end
+
       attr_reader :red, :green, :blue
 
       def initialize(red, green, blue)
