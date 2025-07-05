@@ -1,24 +1,48 @@
 # frozen_string_literal: true
 
+require_relative 'tuple_methods'
+
 module RayTracer
   module Tuples
-    class Point < Tuple
-      def initialize(x: 0, y: 0, z: 0, w: 1)
-        super
+    class Point
+      include TupleMethods
+
+      attr_reader :x, :y, :z, :w
+
+      def initialize(x, y, z, w = 1)
+        @x = x.to_f
+        @y = y.to_f
+        @z = z.to_f
+        @w = w.to_f
+      end
+
+      def tuple
+        @tuple ||= [x, y, z, w]
       end
 
       def +(other)
-        assert_vector!(other)
-
-        self.class.new(x: x + other.x, y: y + other.y, z: z + other.z)
+        assert_type!(obj: other, type: Vector)
+        super
       end
 
       def -(other)
-        return Vector.new(x: x - other.x, y: y - other.y, z: z - other.z) if other.is_a?(self.class)
+        if other.is_a?(self.class)
+          return Vector.new(
+            x - other.x,
+            y - other.y,
+            z - other.z
+          )
+        end
 
-        assert_vector!(other)
+        assert_type!(obj: other, type: Vector)
+        super
+      end
 
-        self.class.new(x: x - other.x, y: y - other.y, z: z - other.z)
+      # Negation unary minus operator
+      def -@ = self.class.new(-x, -y, -z, -w)
+
+      def /(other)
+        self * (1.0 / other.to_f)
       end
     end
   end

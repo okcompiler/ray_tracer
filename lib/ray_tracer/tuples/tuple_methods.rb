@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module RayTracer
-  module NewTuples
+  module Tuples
     module TupleMethods
       def ==(other)
         return false unless other.is_a?(self.class)
@@ -20,6 +20,12 @@ module RayTracer
         self.class.new(*tuple.zip(other.tuple).map { it.reduce(:-) })
       end
 
+      def *(other)
+        assert_type!(obj: other, type: Numeric)
+
+        self.class.new(*multiply_scalar(other.to_f))
+      end
+
       # This allows things like scalar * tuple AND tuple * scalar
       def coerce(other) = [self, other]
 
@@ -30,6 +36,8 @@ module RayTracer
       def assert_type!(obj:, type:)
         raise TypeError unless obj.is_a?(type)
       end
+
+      def multiply_scalar(other) = tuple.map { it * other }
     end
   end
 end

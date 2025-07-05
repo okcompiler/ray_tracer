@@ -1,24 +1,42 @@
 # frozen_string_literal: true
 
+require_relative 'tuple_methods'
+
 module RayTracer
   module Tuples
-    class Vector < Tuple
-      def initialize(x: 0, y: 0, z: 0, w: 0)
-        super
+    class Vector
+      include TupleMethods
+
+      attr_reader :x, :y, :z, :w
+
+      def initialize(x, y, z, w = 0)
+        @x = x.to_f
+        @y = y.to_f
+        @z = z.to_f
+        @w = w.to_f
+      end
+
+      def tuple
+        @tuple ||= [x, y, z, w]
       end
 
       def +(other)
         return other + self if other.is_a?(Point)
 
-        assert_vector!(other)
-
-        self.class.new(x: x + other.x, y: y + other.y, z: z + other.z)
+        assert_type!(obj: other, type: self.class)
+        super
       end
 
       def -(other)
-        assert_vector!(other)
+        assert_type!(obj: other, type: self.class)
+        super
+      end
 
-        self.class.new(x: x - other.x, y: y - other.y, z: z - other.z)
+      # Negation unary minus operator
+      def -@ = self.class.new(-x, -y, -z, -w)
+
+      def /(other)
+        self * (1.0 / other.to_f)
       end
 
       def magnitude
@@ -26,11 +44,11 @@ module RayTracer
       end
 
       def normalize
-        Vector.new(
-          x: x / magnitude,
-          y: y / magnitude,
-          z: z / magnitude,
-          w: w / magnitude
+        self.class.new(
+          x / magnitude,
+          y / magnitude,
+          z / magnitude,
+          w / magnitude
         )
       end
 
@@ -42,10 +60,10 @@ module RayTracer
       end
 
       def cross(other)
-        Vector.new(
-          x: (y * other.z) - (z * other.y),
-          y: (z * other.x) - (x * other.z),
-          z: (x * other.y) - (y * other.x)
+        self.class.new(
+          (y * other.z) - (z * other.y),
+          (z * other.x) - (x * other.z),
+          (x * other.y) - (y * other.x)
         )
       end
     end

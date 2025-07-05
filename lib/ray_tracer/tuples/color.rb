@@ -3,7 +3,7 @@
 require_relative 'tuple_methods'
 
 module RayTracer
-  module NewTuples
+  module Tuples
     class Color
       include TupleMethods
 
@@ -30,32 +30,15 @@ module RayTracer
       end
 
       def *(other)
-        case other
-        when self.class
-          self.class.new(*multiply_point(other))
-        when Numeric
-          self.class.new(*multiply_scalar(other.to_f))
-        else
-          raise TypeError, "Cannot multiply #{self.class} by #{other.class}"
-        end
+        return super unless other.is_a?(self.class)
+
+        self.class.new(*multiply_point(other))
       end
 
       private
 
       def multiply_point(other)
-        [
-          red * other.red,
-          green * other.green,
-          blue * other.blue
-        ]
-      end
-
-      def multiply_scalar(other)
-        [
-          red * other,
-          green * other,
-          blue * other
-        ]
+        tuple.zip(other.tuple).map { it.reduce(:*) }
       end
     end
   end
