@@ -3,3 +3,5 @@
 require 'minitest/autorun'
 require 'minitest/rg'
 require_relative '../lib/ray_tracer'
+
+DELTA = Float::EPSILON

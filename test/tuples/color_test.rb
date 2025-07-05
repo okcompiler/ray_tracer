@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+require_relative '../test_helper'
+
+class ColorTest < Minitest::Test
+  def test_a_color_has_a_red_component
+    color = RayTracer::Color.new(-0.5, 0.4, 1.7)
+
+    assert_in_delta color.red, -0.5, DELTA
+  end
+
+  def test_a_color_has_a_green_component
+    color = RayTracer::Color.new(-0.5, 0.4, 1.7)
+
+    assert_in_delta color.green, 0.4, DELTA
+  end
+
+  def test_a_color_has_a_blue_component
+    color = RayTracer::Color.new(-0.5, 0.4, 1.7)
+
+    assert_in_delta color.blue, 1.7, DELTA
+  end
+end
