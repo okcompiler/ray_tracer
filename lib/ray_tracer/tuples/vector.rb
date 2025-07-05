@@ -40,23 +40,15 @@ module RayTracer
       end
 
       def magnitude
-        @magnitude ||= Math.sqrt((x**2) + (y**2) + (z**2) + (w**2))
+        @magnitude ||= Math.sqrt(tuple.map { it**2 }.sum)
       end
 
       def normalize
-        self.class.new(
-          x / magnitude,
-          y / magnitude,
-          z / magnitude,
-          w / magnitude
-        )
+        self.class.new(*tuple.map { it / magnitude })
       end
 
       def dot(other)
-        (x * other.x) +
-          (y * other.y) +
-          (z * other.z) +
-          (w * other.w)
+        tuple.zip(other.tuple).map { it.reduce(:*) }.sum
       end
 
       def cross(other)
