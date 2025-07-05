@@ -10,5 +10,13 @@ module RayTracer
       @pixel_count = width * height
       @pixels = Array.new(@pixel_count, RayTracer::Color.black)
     end
+
+    def [](x, y)
+      pixels[(y * width) + x]
+    end
+
+    def []=(x, y, value)
+      pixels[(y * width) + x] = value
+    end
   end
 end
