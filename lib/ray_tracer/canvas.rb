@@ -5,8 +5,10 @@ module RayTracer
     PPM_IDENTIFIER  = 'P3'
     MIN_COLOR_VALUE = 0
     MAX_COLOR_VALUE = 255
+    PPM_ROW_LENGTH_LIMIT = 70
 
-    attr_reader :width, :height, :pixels
+    attr_reader :width, :height, :pixel_count
+    attr_accessor :pixels
 
     def initialize(width:, height:)
       @width = width
@@ -36,14 +38,32 @@ module RayTracer
     end
 
     def ppm_pixels
-      data = pixels.map(&:tuple).flatten.map do |channel|
-        (channel * MAX_COLOR_VALUE).clamp(MIN_COLOR_VALUE, MAX_COLOR_VALUE).ceil
+      result = []
+
+      clamped_channels.each_slice(channels_per_row) do |row|
+        row = row.join(' ')
+
+        result << "#{row}\n" and next if row.length <= PPM_ROW_LENGTH_LIMIT
+
+        start = 0
+        finish = PPM_ROW_LENGTH_LIMIT
+
+        while row.length > finish
+          slice = row[start...finish]
+
+          # NOTE: This will insert a line break at character 70, or walk
+          # backwards until a space character is found
+          finish -= 1 until slice[finish - 1] == ' '
+
+          slice[finish - 1] = "\n"
+          result << slice[start...finish]
+
+          row = row[finish..]
+        end
+
+        result << "#{row}\n"
       end
 
-      result = []
-      data.each_slice(num_ppm_columns) do |row|
-        result << "#{row.join(' ')}\n"
-      end
       result.join
     end
 
@@ -53,8 +73,14 @@ module RayTracer
       "#{width} #{height}"
     end
 
-    def num_ppm_columns
+    def channels_per_row
       width * 3
+    end
+
+    def clamped_channels
+      @clamped_channels ||= pixels.map(&:tuple).flatten.map do |channel|
+        (channel * MAX_COLOR_VALUE).clamp(MIN_COLOR_VALUE, MAX_COLOR_VALUE).ceil
+      end
     end
   end
 end
