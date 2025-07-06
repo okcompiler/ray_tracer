@@ -29,6 +29,14 @@ class ColorTest < Minitest::Test
     end
   end
 
+  def test_creating_white_color
+    white = RayTracer::Color.white
+
+    [white.red, white.green, white.blue].each do |component|
+      assert_equal 1.0, component
+    end
+  end
+
   def test_creating_red_color
     red = RayTracer::Color.red
 

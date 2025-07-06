@@ -12,6 +12,10 @@ module RayTracer
           new(0, 0, 0)
         end
 
+        def white
+          new(1, 1, 1)
+        end
+
         def red
           new(1, 0, 0)
         end
