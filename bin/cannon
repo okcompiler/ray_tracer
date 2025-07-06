@@ -18,14 +18,14 @@ end
 # Projectile starts one unit above the origin
 # Velocity is normalized to 1 unit/tick
 projectile = Cannon::Projectile.new(
-  position: Point.new(y: 1),
-  velocity: Vector.new(x: 1, y: 1).normalize
+  position: RayTracer::Point.new(0, 1, 0),
+  velocity: RayTracer::Vector.new(1, 1, 0).normalize
 )
 
 # Gravity is -0.1 unit/tick, and wind is -0.01 unit/tick
 environment = Cannon::Environment.new(
-  gravity: Vector.new(y: -0.1),
-  wind: Vector.new(x: -0.01)
+  gravity: RayTracer::Vector.new(0, -0.1, 0),
+  wind: RayTracer::Vector.new(-0.01, 0, 0)
 )
 
 count = 0
