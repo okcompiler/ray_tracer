@@ -33,7 +33,7 @@ class ColorTest < Minitest::Test
     white = RayTracer::Color.white
 
     [white.red, white.green, white.blue].each do |component|
-      assert_equal 1.0, component
+      assert_in_delta 1.0, component, DELTA
     end
   end
 
@@ -41,11 +41,35 @@ class ColorTest < Minitest::Test
     red = RayTracer::Color.red
 
     [
-      [1, red.red],
-      [0, red.green],
-      [0, red.blue]
+      [1.0, red.red],
+      [0.0, red.green],
+      [0.0, red.blue]
     ].each do |expected, actual|
-      assert_equal expected, actual
+      assert_in_delta expected, actual, DELTA
+    end
+  end
+
+  def test_creating_green_color
+    green = RayTracer::Color.green
+
+    [
+      [0.0, green.red],
+      [1.0, green.green],
+      [0.0, green.blue]
+    ].each do |expected, actual|
+      assert_in_delta expected, actual, DELTA
+    end
+  end
+
+  def test_creating_blue_color
+    blue = RayTracer::Color.blue
+
+    [
+      [0.0, blue.red],
+      [0.0, blue.green],
+      [1.0, blue.blue]
+    ].each do |expected, actual|
+      assert_in_delta expected, actual, DELTA
     end
   end
 end

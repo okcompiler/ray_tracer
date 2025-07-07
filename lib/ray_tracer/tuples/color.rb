@@ -8,17 +8,11 @@ module RayTracer
       include TupleMethods
 
       class << self
-        def black
-          new(0, 0, 0)
-        end
-
-        def white
-          new(1, 1, 1)
-        end
-
-        def red
-          new(1, 0, 0)
-        end
+        def black = new(0, 0, 0)
+        def white = new(1, 1, 1)
+        def red   = new(1, 0, 0)
+        def green = new(0, 1, 0)
+        def blue  = new(0, 0, 1)
       end
 
       attr_reader :red, :green, :blue
