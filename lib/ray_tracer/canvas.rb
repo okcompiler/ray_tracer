@@ -4,10 +4,11 @@ module RayTracer
   class Canvas
     OutOfBoundsError = Class.new(StandardError)
 
-    PPM_IDENTIFIER  = 'P3'
-    MIN_COLOR_VALUE = 0
-    MAX_COLOR_VALUE = 255
+    PPM_IDENTIFIER       = 'P3'
+    MIN_COLOR_VALUE      = 0
+    MAX_COLOR_VALUE      = 255
     PPM_ROW_LENGTH_LIMIT = 70
+    CHANNELS_PER_PIXEL   = 3
 
     attr_reader :width, :height, :pixel_count
     attr_accessor :pixels
@@ -85,7 +86,7 @@ module RayTracer
     end
 
     def channels_per_row
-      width * 3
+      width * CHANNELS_PER_PIXEL
     end
 
     def clamped_channels
