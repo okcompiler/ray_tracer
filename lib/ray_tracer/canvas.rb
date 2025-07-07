@@ -2,6 +2,8 @@
 
 module RayTracer
   class Canvas
+    OutOfBoundsError = Class.new(StandardError)
+
     PPM_IDENTIFIER  = 'P3'
     MIN_COLOR_VALUE = 0
     MAX_COLOR_VALUE = 255
@@ -22,6 +24,11 @@ module RayTracer
     end
 
     def []=(x, y, value)
+      # Raise an exception if out-of-bounds
+      if out_of_bounds?(x:, y:)
+        raise OutOfBoundsError, "Coordinates (x: #{x}, y: #{y}) are beyond the Canvas dimensions (width: #{width}, height: #{height})"
+      end
+
       pixels[(y * width) + x] = value
     end
 
@@ -68,6 +75,10 @@ module RayTracer
     end
 
     private
+
+    def out_of_bounds?(x:, y:)
+      x < 0 || x >= width || y < 0 || y >= height
+    end
 
     def image_dimensions
       "#{width} #{height}"
