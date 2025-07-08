@@ -64,7 +64,7 @@ class MatrixTest < Minitest::Test
     ].each { |test| assert_nil test }
   end
 
-  def test_matrix_has_a_visual_representation
+  def test_a_4x4_matrix_has_a_visual_representation
     expected = <<~OUTPUT
       | 1.0  | 2.0  | 3.0  | 4.0  |
       | 5.5  | 6.5  | 7.5  | 8.5  |
@@ -100,6 +100,38 @@ class MatrixTest < Minitest::Test
     expected = <<~OUTPUT
       | -3.0 | 5.0  |
       | 1.0  | -2.0 |
+    OUTPUT
+
+    assert_output(expected) { puts @matrix }
+  end
+
+  def test_creating_a_3x3_matrix
+    @matrix = RayTracer::Matrix.new(
+      -3, 5, 0,
+      1, -2, -7,
+      0, 1, 1
+    )
+
+    [
+      { expected: @matrix[0, 0], actual: -3.0 },
+      { expected: @matrix[1, 1], actual: -2.0 },
+      { expected: @matrix[2, 2], actual: 1.0 }
+    ].each do |test|
+      assert_in_delta test[:expected], test[:actual], DELTA
+    end
+  end
+
+  def test_a_3x3_matrix_has_a_visual_representation
+    @matrix = RayTracer::Matrix.new(
+      -3, 5, 0,
+      1, -2, -7,
+      0, 1, 1
+    )
+
+    expected = <<~OUTPUT
+      | -3.0 | 5.0  | 0.0  |
+      | 1.0  | -2.0 | -7.0 |
+      | 0.0  | 1.0  | 1.0  |
     OUTPUT
 
     assert_output(expected) { puts @matrix }
