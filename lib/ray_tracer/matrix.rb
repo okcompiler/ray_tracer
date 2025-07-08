@@ -14,7 +14,8 @@ module RayTracer
 
     def initialize(*args)
       unless perfect_square?(args.count)
-        raise InvalidMatrixSizeError, "#{args.count} arguments given but Matrix requires an equal number of rows and columns"
+        raise InvalidMatrixSizeError,
+              "#{args.count} arguments given but Matrix requires an equal number of rows and columns"
       end
 
       @data = build_data(args)
