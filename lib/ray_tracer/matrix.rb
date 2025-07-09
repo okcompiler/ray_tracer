@@ -8,15 +8,42 @@ module RayTracer
     include FloatUtils
     extend Forwardable
 
+    class << self
+      def build_2x2
+        new(
+          0, 0,
+          0, 0
+        )
+      end
+
+      def build_3x3
+        new(
+          0, 0, 0,
+          0, 0, 0,
+          0, 0, 0
+        )
+      end
+
+      def build_4x4
+        new(
+          0, 0, 0, 0,
+          0, 0, 0, 0,
+          0, 0, 0, 0,
+          0, 0, 0, 0
+        )
+      end
+    end
+
     attr_reader :data
 
     def_delegators :@data, :size
 
-    InvalidMatrixSizeError = Class.new(StandardError)
+    InvalidSizeError   = Class.new(StandardError)
+    InvalidAccessError = Class.new(StandardError)
 
     def initialize(*args)
       unless perfect_square?(args.count)
-        raise InvalidMatrixSizeError,
+        raise InvalidSizeError,
               "#{args.count} arguments given but Matrix requires an equal number of rows and columns"
       end
 
@@ -27,6 +54,13 @@ module RayTracer
       return unless data[row]
 
       data[row][column]
+    end
+
+    def []=(row, column, value)
+      raise InvalidAccessError, "Row #{row} is not a valid matrix row" unless data[row]
+      raise InvalidAccessError, "Column #{column} is not a valid matrix column" unless data[row][column]
+
+      data[row][column] = value
     end
 
     def to_s
@@ -54,6 +88,23 @@ module RayTracer
     alias eql? ==
 
     def hash = data.hash
+
+    def *(other)
+      raise InvalidSizeError, 'Only 4x4 matrices can be multiplied' unless size == 4 && other.size == 4
+
+      product = self.class.build_4x4
+
+      (0..3).each do |row|
+        (0..3).each do |col|
+          product[row, col] = (self[row, 0] * other[0, col]) +
+                              (self[row, 1] * other[1, col]) +
+                              (self[row, 2] * other[2, col]) +
+                              (self[row, 3] * other[3, col])
+        end
+      end
+
+      product
+    end
 
     private
 

@@ -26,6 +26,36 @@ class TestMatrix < Minitest::Test
     end
   end
 
+  def test_creating_a_default_2x2_matrix
+    expected = [
+      [0.0, 0.0],
+      [0.0, 0.0]
+    ]
+
+    assert_equal expected, RayTracer::Matrix.build_2x2.data
+  end
+
+  def test_creating_a_default_3x3_matrix
+    expected = [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+
+    assert_equal expected, RayTracer::Matrix.build_3x3.data
+  end
+
+  def test_creating_a_default_4x4_matrix
+    expected = [
+      [0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0]
+    ]
+
+    assert_equal expected, RayTracer::Matrix.build_4x4.data
+  end
+
   def test_a_matrix_has_data
     assert_instance_of Array, @matrix.data
   end
@@ -44,7 +74,7 @@ class TestMatrix < Minitest::Test
   end
 
   def test_cannot_create_a_non_square_matrix
-    error = assert_raises(RayTracer::Matrix::InvalidMatrixSizeError) do
+    error = assert_raises(RayTracer::Matrix::InvalidSizeError) do
       RayTracer::Matrix.new(
         1, 2, 3, 4,
         5.5, 6.5, 7.5, 8.5,
@@ -187,5 +217,19 @@ class TestMatrix < Minitest::Test
   def test_comparing_a_matrix_with_other_object
     refute_equal [1, 2, 3], @matrix
     refute_equal 'matrix', @matrix
+  end
+
+  def test_matrix_element_assignment
+    assert_equal 999, @matrix[0, 0] = 999
+  end
+
+  def test_invalid_matrix_row_during_assignment
+    error = assert_raises(RayTracer::Matrix::InvalidAccessError) { @matrix[10, 0] = 1 }
+    assert_equal 'Row 10 is not a valid matrix row', error.message
+  end
+
+  def test_invalid_matrix_column_during_assignment
+    error = assert_raises(RayTracer::Matrix::InvalidAccessError) { @matrix[0, 10] = 1 }
+    assert_equal 'Column 10 is not a valid matrix column', error.message
   end
 end
