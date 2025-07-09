@@ -1,16 +1,18 @@
 # frozen_string_literal: true
 
 require 'forwardable'
+require_relative 'float_utils'
 
 module RayTracer
   class Matrix
-    InvalidMatrixSizeError = Class.new(StandardError)
-
+    include FloatUtils
     extend Forwardable
 
     attr_reader :data
 
     def_delegators :@data, :size
+
+    InvalidMatrixSizeError = Class.new(StandardError)
 
     def initialize(*args)
       unless perfect_square?(args.count)
@@ -28,10 +30,8 @@ module RayTracer
     end
 
     def to_s
-      longest_num = data.flatten.map(&:to_s).max_by(&:length)
-
       # pad one space on each side
-      total_space = longest_num.length + 2
+      total_space = longest_num_string.length + 2
 
       result = ''
       data.each do |row|
@@ -45,6 +45,16 @@ module RayTracer
       result
     end
 
+    def ==(other)
+      return false unless other.is_a?(self.class)
+      return false unless size == other.size
+
+      data.flatten.zip(other.data.flatten).all? { within_delta?(it.first, it.last) }
+    end
+    alias eql? ==
+
+    def hash = data.hash
+
     private
 
     def perfect_square?(count)
@@ -57,5 +67,7 @@ module RayTracer
       args.each_slice(Math.sqrt(args.count).to_i) { result << it.map(&:to_f) }
       result
     end
+
+    def longest_num_string = data.flatten.map(&:to_s).max_by(&:length)
   end
 end

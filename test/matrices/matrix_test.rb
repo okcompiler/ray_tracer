@@ -30,11 +30,11 @@ class MatrixTest < Minitest::Test
     assert_instance_of Array, @matrix.data
   end
 
-  def test_a_matrix_has_4_rows
+  def test_a_4x4_matrix_has_4_rows
     assert_equal 4, @matrix.data.length
   end
 
-  def test_a_matrix_has_4_columns
+  def test_a_4x4_matrix_has_4_columns
     assert_instance_of Array, @matrix.data.first
     assert_equal 4, @matrix.data.first.length
   end
@@ -135,5 +135,57 @@ class MatrixTest < Minitest::Test
     OUTPUT
 
     assert_output(expected) { puts @matrix }
+  end
+
+  def test_comparing_identical_matrices
+    assert_equal @matrix, @matrix.dup
+  end
+
+  def test_comparing_identical_2x2_matrices
+    matrix1 = RayTracer::Matrix.new(
+      1, 2,
+      3, 4
+    )
+
+    matrix2 = RayTracer::Matrix.new(
+      1, 2,
+      3, 4
+    )
+
+    assert_equal matrix1, matrix2
+  end
+
+  def test_comparing_different_2x2_matrices
+    matrix1 = RayTracer::Matrix.new(
+      1, 2,
+      3, 4
+    )
+
+    matrix2 = RayTracer::Matrix.new(
+      0, 2,
+      3, 4
+    )
+
+    refute_equal matrix1, matrix2
+  end
+
+  def test_comparing_matrices_with_different_sizes
+    matrix1 = RayTracer::Matrix.new(
+      1, 2,
+      3, 4
+    )
+
+    matrix2 = RayTracer::Matrix.new(
+      1, 2, 3,
+      4, 5, 6,
+      7, 8, 9
+    )
+
+    refute_equal matrix1, matrix2
+  end
+
+  def test_comparing_a_matrix_with_other_object
+    refute_equal @matrix, [1, 2, 3]
+    refute_equal @matrix, 'matrix'
   end
 end

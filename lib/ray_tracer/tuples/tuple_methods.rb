@@ -1,8 +1,12 @@
 # frozen_string_literal: true
 
+require_relative '../float_utils'
+
 module RayTracer
   module Tuples
     module TupleMethods
+      include FloatUtils
+
       def ==(other)
         return false unless other.is_a?(self.class)
 
@@ -30,8 +34,6 @@ module RayTracer
       def coerce(other) = [self, other]
 
       private
-
-      def within_delta?(a, b) = (a - b).abs < Float::EPSILON
 
       def assert_type!(obj:, type:)
         raise TypeError unless obj.is_a?(type)
