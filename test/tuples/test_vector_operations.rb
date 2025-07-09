@@ -2,7 +2,7 @@
 
 require_relative '../test_helper'
 
-class VectorOperationsTest < Minitest::Test
+class TestVectorOperations < Minitest::Test
   def test_adding_two_vectors
     vector1 = RayTracer::Vector.new(-2, 3, 1)
     vector2 = RayTracer::Vector.new(1, 1, 1)

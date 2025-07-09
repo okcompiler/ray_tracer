@@ -2,7 +2,7 @@
 
 require_relative '../test_helper'
 
-class PointTest < Minitest::Test
+class TestPoint < Minitest::Test
   def test_a_point_has_an_x_component
     point = RayTracer::Point.new(4.3, -4.2, 3.1)
 

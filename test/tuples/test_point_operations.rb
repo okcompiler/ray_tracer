@@ -2,7 +2,7 @@
 
 require_relative '../test_helper'
 
-class PointOperationsTest < Minitest::Test
+class TestPointOperations < Minitest::Test
   def test_adding_a_vector_to_a_point
     point = RayTracer::Point.new(3, -2, 5)
     vector = RayTracer::Vector.new(-2, 3, 1)

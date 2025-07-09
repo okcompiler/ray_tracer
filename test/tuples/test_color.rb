@@ -2,7 +2,7 @@
 
 require_relative '../test_helper'
 
-class ColorTest < Minitest::Test
+class TestColor < Minitest::Test
   def test_a_color_has_a_red_component
     color = RayTracer::Color.new(-0.5, 0.4, 1.7)
 

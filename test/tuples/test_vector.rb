@@ -2,7 +2,7 @@
 
 require_relative '../test_helper'
 
-class VectorTest < Minitest::Test
+class TestVector < Minitest::Test
   def test_a_vector_has_an_x_component
     vector = RayTracer::Vector.new(4.3, -4.2, 3.1)
 

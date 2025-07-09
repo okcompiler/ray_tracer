@@ -2,7 +2,7 @@
 
 require_relative '../test_helper'
 
-class MatrixTest < Minitest::Test
+class TestMatrix < Minitest::Test
   def setup
     @matrix = RayTracer::Matrix.new(
       1, 2, 3, 4,

@@ -2,7 +2,7 @@
 
 require_relative '../test_helper'
 
-class CanvasTest < Minitest::Test
+class TestCanvas < Minitest::Test
   def setup
     @canvas = RayTracer::Canvas.new(width: 5, height: 3)
   end

@@ -2,7 +2,7 @@
 
 require_relative '../test_helper'
 
-class ColorOperationsTest < Minitest::Test
+class TestColorOperations < Minitest::Test
   def test_adding_two_colors
     color1 = RayTracer::Color.new(0.9, 0.6, 0.75)
     color2 = RayTracer::Color.new(0.7, 0.1, 0.25)
