@@ -17,7 +17,7 @@ class TestCanvas < Minitest::Test
 
   def test_all_pixels_are_black_by_default
     # TODO: Alias to canvas.at
-    assert_equal @canvas.pixels.first, RayTracer::Color.black
+    assert_equal RayTracer::Color.black, @canvas.pixels.first
   end
 
   def test_writing_to_a_pixel
@@ -27,8 +27,8 @@ class TestCanvas < Minitest::Test
     @canvas[2, 3] = red
     pixel = @canvas[2, 3]
 
-    assert_equal pixel, red
-    assert_equal @canvas.pixels[32], red
+    assert_equal red, pixel
+    assert_equal red, @canvas.pixels[32]
   end
 
   def test_writing_to_a_pixel_on_an_edge
@@ -37,8 +37,8 @@ class TestCanvas < Minitest::Test
     @canvas[4, 0] = red
     pixel = @canvas[4, 0]
 
-    assert_equal pixel, red
-    assert_equal @canvas.pixels[4], red
+    assert_equal red, pixel
+    assert_equal red, @canvas.pixels[4]
   end
 
   def test_writing_to_a_pixel_outside_the_width

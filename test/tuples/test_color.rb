@@ -6,19 +6,19 @@ class TestColor < Minitest::Test
   def test_a_color_has_a_red_component
     color = RayTracer::Color.new(-0.5, 0.4, 1.7)
 
-    assert_in_delta color.red, -0.5, DELTA
+    assert_in_delta(-0.5, color.red, DELTA)
   end
 
   def test_a_color_has_a_green_component
     color = RayTracer::Color.new(-0.5, 0.4, 1.7)
 
-    assert_in_delta color.green, 0.4, DELTA
+    assert_in_delta 0.4, color.green, DELTA
   end
 
   def test_a_color_has_a_blue_component
     color = RayTracer::Color.new(-0.5, 0.4, 1.7)
 
-    assert_in_delta color.blue, 1.7, DELTA
+    assert_in_delta 1.7, color.blue, DELTA
   end
 
   def test_creating_black_color

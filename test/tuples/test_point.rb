@@ -6,25 +6,25 @@ class TestPoint < Minitest::Test
   def test_a_point_has_an_x_component
     point = RayTracer::Point.new(4.3, -4.2, 3.1)
 
-    assert_in_delta point.x, 4.3, DELTA
+    assert_in_delta 4.3, point.x, DELTA
   end
 
   def test_a_point_has_a_y_component
     point = RayTracer::Point.new(4.3, -4.2, 3.1)
 
-    assert_in_delta point.y, -4.2, DELTA
+    assert_in_delta(-4.2, point.y, DELTA)
   end
 
   def test_a_point_has_a_z_component
     point = RayTracer::Point.new(4.3, -4.2, 3.1)
 
-    assert_in_delta point.z, 3.1, DELTA
+    assert_in_delta 3.1, point.z, DELTA
   end
 
   def test_a_point_has_a_w_component
     point = RayTracer::Point.new(4.3, -4.2, 3.1)
 
-    assert_in_delta point.w, 1.0, DELTA
+    assert_in_delta 1.0, point.w, DELTA
   end
 
   def test_a_point_is_a_tuple

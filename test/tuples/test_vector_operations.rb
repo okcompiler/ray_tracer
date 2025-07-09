@@ -7,18 +7,18 @@ class TestVectorOperations < Minitest::Test
     vector1 = RayTracer::Vector.new(-2, 3, 1)
     vector2 = RayTracer::Vector.new(1, 1, 1)
 
-    result = vector1 + vector2
+    actual = vector1 + vector2
 
-    assert_equal result, RayTracer::Vector.new(-1, 4, 2)
+    assert_equal RayTracer::Vector.new(-1, 4, 2), actual
   end
 
   def test_adding_a_point_to_a_vector
     point = RayTracer::Point.new(3, -2, 5)
     vector = RayTracer::Vector.new(-2, 3, 1)
 
-    result = vector + point
+    actual = vector + point
 
-    assert_equal result, RayTracer::Point.new(1, 1, 6)
+    assert_equal RayTracer::Point.new(1, 1, 6), actual
   end
 
   def test_adding_other_object_to_vector
@@ -31,9 +31,9 @@ class TestVectorOperations < Minitest::Test
     vector1 = RayTracer::Vector.new(3, 2, 1)
     vector2 = RayTracer::Vector.new(5, 6, 7)
 
-    result = vector1 - vector2
+    actual = vector1 - vector2
 
-    assert_equal result, RayTracer::Vector.new(-2, -4, -6)
+    assert_equal RayTracer::Vector.new(-2, -4, -6), actual
   end
 
   def test_subtracting_a_point_from_a_vector
@@ -53,36 +53,36 @@ class TestVectorOperations < Minitest::Test
     zero_vector = RayTracer::Vector.new(0, 0, 0)
     vector = RayTracer::Vector.new(1, -2, 3)
 
-    result = zero_vector - vector
+    actual = zero_vector - vector
 
-    assert_equal result, RayTracer::Vector.new(-1, 2, -3)
+    assert_equal RayTracer::Vector.new(-1, 2, -3), actual
   end
 
   def test_negating_a_vector
     vector = RayTracer::Vector.new(1, -2, 3, -4)
 
-    assert_equal(-vector, RayTracer::Vector.new(-1, 2, -3, 4))
+    assert_equal RayTracer::Vector.new(-1, 2, -3, 4), -vector
   end
 
   def test_multiplying_a_vector_by_a_scalar
     vector = RayTracer::Vector.new(1, -2, 3, -4)
     scalar = 3.5
 
-    assert_equal vector * scalar, RayTracer::Vector.new(3.5, -7, 10.5, -14)
+    assert_equal RayTracer::Vector.new(3.5, -7, 10.5, -14), vector * scalar
   end
 
   def test_multiplying_a_scalar_by_a_vector
     vector = RayTracer::Vector.new(1, -2, 3, -4)
     scalar = 3.5
 
-    assert_equal scalar * vector, RayTracer::Vector.new(3.5, -7, 10.5, -14)
+    assert_equal RayTracer::Vector.new(3.5, -7, 10.5, -14), scalar * vector
   end
 
   def test_dividing_a_vector_by_a_scalar
     vector = RayTracer::Vector.new(1, -2, 3, -4)
     scalar = 2
 
-    assert_equal vector / scalar, RayTracer::Vector.new(0.5, -1, 1.5, -2)
+    assert_equal RayTracer::Vector.new(0.5, -1, 1.5, -2), vector / scalar
   end
 
   def test_magnitude_of_a_vector1
@@ -98,22 +98,22 @@ class TestVectorOperations < Minitest::Test
   end
 
   def test_magnitude_of_a_vector4
-    assert_equal RayTracer::Vector.new(1, 2, 3).magnitude, Math.sqrt(14)
+    assert_equal Math.sqrt(14), RayTracer::Vector.new(1, 2, 3).magnitude
   end
 
   def test_magnitude_of_a_vector5
-    assert_equal RayTracer::Vector.new(-1, -2, -3).magnitude, Math.sqrt(14)
+    assert_equal Math.sqrt(14), RayTracer::Vector.new(-1, -2, -3).magnitude
   end
 
   def test_normalizing_a_vector1
-    assert_equal RayTracer::Vector.new(4, 0, 0).normalize, RayTracer::Vector.new(1, 0, 0)
+    assert_equal RayTracer::Vector.new(1, 0, 0), RayTracer::Vector.new(4, 0, 0).normalize
   end
 
   def test_normalizing_a_vector2
-    result = RayTracer::Vector.new(1, 2, 3).normalize
+    actual = RayTracer::Vector.new(1, 2, 3).normalize
     num = Math.sqrt(14)
 
-    assert_equal result, RayTracer::Vector.new(1 / num, 2 / num, 3 / num)
+    assert_equal RayTracer::Vector.new(1 / num, 2 / num, 3 / num), actual
   end
 
   def test_magnitude_of_a_normalized_vector
@@ -133,7 +133,7 @@ class TestVectorOperations < Minitest::Test
     vector1 = RayTracer::Vector.new(1, 2, 3)
     vector2 = RayTracer::Vector.new(2, 3, 4)
 
-    assert_equal vector1.cross(vector2), RayTracer::Vector.new(-1, 2, -1)
-    assert_equal vector2.cross(vector1), RayTracer::Vector.new(1, -2, 1)
+    assert_equal RayTracer::Vector.new(-1, 2, -1), vector1.cross(vector2)
+    assert_equal RayTracer::Vector.new(1, -2, 1),  vector2.cross(vector1)
   end
 end

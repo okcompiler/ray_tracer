@@ -6,25 +6,25 @@ class TestVector < Minitest::Test
   def test_a_vector_has_an_x_component
     vector = RayTracer::Vector.new(4.3, -4.2, 3.1)
 
-    assert_in_delta vector.x, 4.3, DELTA
+    assert_in_delta 4.3, vector.x, DELTA
   end
 
   def test_a_vector_has_a_y_component
     vector = RayTracer::Vector.new(4.3, -4.2, 3.1)
 
-    assert_in_delta vector.y, -4.2, DELTA
+    assert_in_delta(-4.2, vector.y, DELTA)
   end
 
   def test_a_vector_has_a_z_component
     vector = RayTracer::Vector.new(4.3, -4.2, 3.1)
 
-    assert_in_delta vector.z, 3.1, DELTA
+    assert_in_delta 3.1, vector.z, DELTA
   end
 
   def test_a_vector_has_a_w_component
     vector = RayTracer::Vector.new(4.3, -4.2, 3.1)
 
-    assert_in_delta vector.w, 0.0, DELTA
+    assert_in_delta 0.0, vector.w, DELTA
   end
 
   def test_a_vector_is_a_tuple

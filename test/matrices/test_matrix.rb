@@ -14,13 +14,13 @@ class TestMatrix < Minitest::Test
 
   def test_creating_a_4x4_matrix
     [
-      { expected: @matrix[0, 0], actual: 1.0 },
-      { expected: @matrix[0, 3], actual: 4.0 },
-      { expected: @matrix[1, 0], actual: 5.5 },
-      { expected: @matrix[1, 2], actual: 7.5 },
-      { expected: @matrix[2, 2], actual: 11.0 },
-      { expected: @matrix[3, 0], actual: 13.5 },
-      { expected: @matrix[3, 2], actual: 15.5 }
+      { expected: 1.0,  actual: @matrix[0, 0] },
+      { expected: 4.0,  actual: @matrix[0, 3] },
+      { expected: 5.5,  actual: @matrix[1, 0] },
+      { expected: 7.5,  actual: @matrix[1, 2] },
+      { expected: 11.0, actual: @matrix[2, 2] },
+      { expected: 13.5, actual: @matrix[3, 0] },
+      { expected: 15.5, actual: @matrix[3, 2] }
     ].each do |test|
       assert_in_delta test[:expected], test[:actual], DELTA
     end
@@ -82,10 +82,10 @@ class TestMatrix < Minitest::Test
     )
 
     [
-      { expected: @matrix[0, 0], actual: -3.0 },
-      { expected: @matrix[0, 1], actual: 5.0 },
-      { expected: @matrix[1, 0], actual: 1.0 },
-      { expected: @matrix[1, 1], actual: -2.0 }
+      { expected: -3.0, actual: @matrix[0, 0] },
+      { expected: 5.0,  actual: @matrix[0, 1] },
+      { expected: 1.0,  actual: @matrix[1, 0] },
+      { expected: -2.0, actual: @matrix[1, 1] }
     ].each do |test|
       assert_in_delta test[:expected], test[:actual], DELTA
     end
@@ -113,9 +113,9 @@ class TestMatrix < Minitest::Test
     )
 
     [
-      { expected: @matrix[0, 0], actual: -3.0 },
-      { expected: @matrix[1, 1], actual: -2.0 },
-      { expected: @matrix[2, 2], actual: 1.0 }
+      { expected: -3.0, actual: @matrix[0, 0] },
+      { expected: -2.0, actual: @matrix[1, 1] },
+      { expected: 1.0,  actual: @matrix[2, 2] }
     ].each do |test|
       assert_in_delta test[:expected], test[:actual], DELTA
     end
@@ -185,7 +185,7 @@ class TestMatrix < Minitest::Test
   end
 
   def test_comparing_a_matrix_with_other_object
-    refute_equal @matrix, [1, 2, 3]
-    refute_equal @matrix, 'matrix'
+    refute_equal [1, 2, 3], @matrix
+    refute_equal 'matrix', @matrix
   end
 end
