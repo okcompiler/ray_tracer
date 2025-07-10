@@ -34,7 +34,26 @@ class TestMatrixOperations < Minitest::Test
       3, 4
     )
 
-    error = assert_raises(RayTracer::Matrix::InvalidSizeError) { matrix * matrix }
-    assert_equal 'Only 4x4 matrices can be multiplied', error.message
+    error = assert_raises(RayTracer::Matrix::MultiplicationError) { matrix * matrix }
+    assert_equal '4x4 matrices can only be multiplied by other 4x4 matrices or tuples', error.message
+  end
+
+  def test_multiplying_a_matrix_by_a_tuple
+    matrix = RayTracer::Matrix.new(
+      1, 2, 3, 4,
+      2, 4, 4, 2,
+      8, 6, 4, 1,
+      0, 0, 0, 1
+    )
+
+    # NOTE: This might change in the future.
+    # It might be possible to use the tuple directly, i.e. Point,
+    # Vector, or Color, but I might have to call #tuple directly.
+    # Also, right now the output is a tuple (Array), but it might
+    # change to a new Point, Vector, or Color.
+    # It might also be useful to implement #coerce.
+    tuple = RayTracer::Point.new(1, 2, 3)
+
+    assert_equal [18.0, 24.0, 33.0, 1.0], matrix * tuple
   end
 end

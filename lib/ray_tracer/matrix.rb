@@ -38,8 +38,9 @@ module RayTracer
 
     def_delegators :@data, :size
 
-    InvalidSizeError   = Class.new(StandardError)
-    InvalidAccessError = Class.new(StandardError)
+    InvalidSizeError    = Class.new(StandardError)
+    InvalidAccessError  = Class.new(StandardError)
+    MultiplicationError = Class.new(StandardError)
 
     def initialize(*args)
       unless perfect_square?(args.count)
@@ -90,20 +91,15 @@ module RayTracer
     def hash = data.hash
 
     def *(other)
-      raise InvalidSizeError, 'Only 4x4 matrices can be multiplied' unless size == 4 && other.size == 4
-
-      product = self.class.build_4x4
-
-      (0..3).each do |row|
-        (0..3).each do |col|
-          product[row, col] = (self[row, 0] * other[0, col]) +
-                              (self[row, 1] * other[1, col]) +
-                              (self[row, 2] * other[2, col]) +
-                              (self[row, 3] * other[3, col])
-        end
+      unless size == 4 && other.size == 4
+        raise MultiplicationError, '4x4 matrices can only be multiplied by other 4x4 matrices or tuples'
       end
 
-      product
+      if other.respond_to?(:tuple)
+        multiply_tuple(other)
+      else
+        multiply_matrix(other)
+      end
     end
 
     private
@@ -120,5 +116,34 @@ module RayTracer
     end
 
     def longest_num_string = data.flatten.map(&:to_s).max_by(&:length)
+
+    def multiply_tuple(other)
+      other = other.tuple
+      product = []
+
+      size.times do |row|
+        product[row] = (self[row, 0] * other[0]) +
+                       (self[row, 1] * other[1]) +
+                       (self[row, 2] * other[2]) +
+                       (self[row, 3] * other[3])
+      end
+
+      product
+    end
+
+    def multiply_matrix(other)
+      product = self.class.build_4x4
+
+      size.times do |row|
+        size.times do |col|
+          product[row, col] = (self[row, 0] * other[0, col]) +
+                              (self[row, 1] * other[1, col]) +
+                              (self[row, 2] * other[2, col]) +
+                              (self[row, 3] * other[3, col])
+        end
+      end
+
+      product
+    end
   end
 end

@@ -1,11 +1,15 @@
 # frozen_string_literal: true
 
+require 'forwardable'
 require_relative '../float_utils'
 
 module RayTracer
   module Tuples
     module TupleMethods
       include FloatUtils
+      extend Forwardable
+
+      def_delegator :tuple, :size
 
       def ==(other)
         return false unless other.is_a?(self.class)
