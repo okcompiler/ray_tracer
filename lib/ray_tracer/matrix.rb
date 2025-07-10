@@ -9,28 +9,11 @@ module RayTracer
     extend Forwardable
 
     class << self
-      def build_2x2
-        new(
-          0, 0,
-          0, 0
-        )
-      end
+      def build(size: 4)
+        raise InvalidSizeError, 'Valid matrix sizes are 2x2, 3x3, or 4x4' unless [2, 3, 4].include?(size)
 
-      def build_3x3
-        new(
-          0, 0, 0,
-          0, 0, 0,
-          0, 0, 0
-        )
-      end
-
-      def build_4x4
-        new(
-          0, 0, 0, 0,
-          0, 0, 0, 0,
-          0, 0, 0, 0,
-          0, 0, 0, 0
-        )
+        args = [0] * size**2
+        new(*args)
       end
 
       def identity
@@ -111,6 +94,21 @@ module RayTracer
       end
     end
 
+    def transpose
+      # NOTE: Creating a new instance of Matrix, but could also
+      # mutate the original Matrix in-place
+
+      transposed = self.class.build
+
+      size.times do |row|
+        size.times do |col|
+          transposed[col, row] = self[row, col]
+        end
+      end
+
+      transposed
+    end
+
     private
 
     def perfect_square?(count)
@@ -141,7 +139,7 @@ module RayTracer
     end
 
     def multiply_matrix(other)
-      product = self.class.build_4x4
+      product = self.class.build
 
       size.times do |row|
         size.times do |col|

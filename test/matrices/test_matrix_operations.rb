@@ -73,4 +73,26 @@ class TestMatrixOperations < Minitest::Test
 
     assert_equal [1.0, 2.0, 3.0, 4.0], RayTracer::Matrix.identity * tuple
   end
+
+  def test_transposing_a_matrix
+    matrix = RayTracer::Matrix.new(
+      0, 9, 3, 0,
+      9, 8, 0, 8,
+      1, 8, 5, 3,
+      0, 0, 5, 8
+    )
+
+    expected = RayTracer::Matrix.new(
+      0, 9, 1, 0,
+      9, 8, 8, 0,
+      3, 0, 5, 5,
+      0, 8, 3, 8
+    )
+
+    assert_equal expected, matrix.transpose
+  end
+
+  def test_transposing_the_identity_matrix
+    assert_equal RayTracer::Matrix.identity, RayTracer::Matrix.identity.transpose
+  end
 end

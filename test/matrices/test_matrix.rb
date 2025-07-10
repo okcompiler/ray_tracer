@@ -32,7 +32,7 @@ class TestMatrix < Minitest::Test
       [0.0, 0.0]
     ]
 
-    assert_equal expected, RayTracer::Matrix.build_2x2.data
+    assert_equal expected, RayTracer::Matrix.build(size: 2).data
   end
 
   def test_creating_a_default_3x3_matrix
@@ -42,7 +42,7 @@ class TestMatrix < Minitest::Test
       [0.0, 0.0, 0.0]
     ]
 
-    assert_equal expected, RayTracer::Matrix.build_3x3.data
+    assert_equal expected, RayTracer::Matrix.build(size: 3).data
   end
 
   def test_creating_a_default_4x4_matrix
@@ -53,7 +53,23 @@ class TestMatrix < Minitest::Test
       [0.0, 0.0, 0.0, 0.0]
     ]
 
-    assert_equal expected, RayTracer::Matrix.build_4x4.data
+    assert_equal expected, RayTracer::Matrix.build.data
+  end
+
+  def test_creating_an_invalid_default_matrix
+    error = assert_raises(RayTracer::Matrix::InvalidSizeError) { RayTracer::Matrix.build(size: 5) }
+    assert_equal 'Valid matrix sizes are 2x2, 3x3, or 4x4', error.message
+  end
+
+  def test_creating_an_identity_matrix
+    expected = [
+      [1.0, 0.0, 0.0, 0.0],
+      [0.0, 1.0, 0.0, 0.0],
+      [0.0, 0.0, 1.0, 0.0],
+      [0.0, 0.0, 0.0, 1.0]
+    ]
+
+    assert_equal expected, RayTracer::Matrix.identity.data
   end
 
   def test_a_matrix_has_data
