@@ -56,4 +56,21 @@ class TestMatrixOperations < Minitest::Test
 
     assert_equal [18.0, 24.0, 33.0, 1.0], matrix * tuple
   end
+
+  def test_multiplying_a_matrix_by_the_identity_matrix
+    matrix = RayTracer::Matrix.new(
+      0, 1, 2, 4,
+      1, 2, 4, 8,
+      2, 4, 8, 16,
+      4, 8, 16, 32
+    )
+
+    assert_equal matrix, matrix * RayTracer::Matrix.identity
+  end
+
+  def test_multiplying_the_identity_matrix_by_a_tuple
+    tuple = RayTracer::Point.new(1, 2, 3, 4)
+
+    assert_equal [1.0, 2.0, 3.0, 4.0], RayTracer::Matrix.identity * tuple
+  end
 end

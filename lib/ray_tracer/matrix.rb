@@ -32,6 +32,15 @@ module RayTracer
           0, 0, 0, 0
         )
       end
+
+      def identity
+        new(
+          1, 0, 0, 0,
+          0, 1, 0, 0,
+          0, 0, 1, 0,
+          0, 0, 0, 1
+        )
+      end
     end
 
     attr_reader :data
