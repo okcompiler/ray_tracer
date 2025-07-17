@@ -60,7 +60,7 @@ module RayTracer
           slice = row[start...finish]
 
           # NOTE: This will insert a line break at character 70, or walk
-          # backwards until a space character is found
+          # backwards until a space character is found.
           finish -= 1 until slice[finish - 1] == ' '
 
           slice[finish - 1] = "\n"

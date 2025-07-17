@@ -10,12 +10,13 @@ module RayTracer
 
     class << self
       def build(size: 4)
-        raise InvalidSizeError, 'Valid matrix sizes are 2x2, 3x3, or 4x4' unless [2, 3, 4].include?(size)
+        raise ArgumentError, 'Valid matrix sizes are 2x2, 3x3, or 4x4' unless [2, 3, 4].include?(size)
 
-        args = [0] * size**2
+        args = [0] * (size**2)
         new(*args)
       end
 
+      # NOTE: Only the 4x4 identity matrix is necessary for the ray tracer.
       def identity
         new(
           1, 0, 0, 0,
@@ -30,30 +31,31 @@ module RayTracer
 
     def_delegators :@data, :size
 
-    InvalidSizeError    = Class.new(StandardError)
     InvalidAccessError  = Class.new(StandardError)
     MultiplicationError = Class.new(StandardError)
+    NotInvertibleError  = Class.new(StandardError)
 
     def initialize(*args)
+      raise ArgumentError, 'Invalid number of arguments' if args.empty?
+
       unless perfect_square?(args.count)
-        raise InvalidSizeError,
+        raise ArgumentError,
               "#{args.count} arguments given but Matrix requires an equal number of rows and columns"
       end
 
       @data = build_data(args)
     end
 
-    def [](row, column)
+    def [](row, col)
       return unless data[row]
 
-      data[row][column]
+      data[row][col]
     end
 
-    def []=(row, column, value)
-      raise InvalidAccessError, "Row #{row} is not a valid matrix row" unless data[row]
-      raise InvalidAccessError, "Column #{column} is not a valid matrix column" unless data[row][column]
+    def []=(row, col, value)
+      assert_dimensions!(row:, col:)
 
-      data[row][column] = value
+      data[row][col] = value.to_f
     end
 
     def to_s
@@ -83,6 +85,8 @@ module RayTracer
     def hash = data.hash
 
     def *(other)
+      # NOTE: Don't worry about multiplying 2x2 or 3x3 matrices.
+      # It's not required for the ray tracer to function.
       unless size == 4 && other.size == 4
         raise MultiplicationError, '4x4 matrices can only be multiplied by other 4x4 matrices or tuples'
       end
@@ -96,7 +100,7 @@ module RayTracer
 
     def transpose
       # NOTE: Creating a new instance of Matrix, but could also
-      # mutate the original Matrix in-place
+      # mutate the original Matrix in-place.
 
       transposed = self.class.build
 
@@ -107,6 +111,65 @@ module RayTracer
       end
 
       transposed
+    end
+
+    def determinant
+      return @determinant if defined? @determinant
+
+      @determinant = 0
+
+      if size == 2
+        @determinant = (self[0, 0] * self[1, 1]) - (self[0, 1] * self[1, 0])
+      else
+        size.times do |col|
+          @determinant += self[0, col] * cofactor(row: 0, col:)
+        end
+      end
+
+      @determinant
+    end
+
+    def submatrix(row:, col:)
+      assert_dimensions!(row:, col:)
+
+      data_copy = data.dup.map(&:dup)
+      data_copy.delete_at(row)
+      data_copy.each { |row| row.delete_at(col) }
+
+      self.class.new(*data_copy.flatten)
+    end
+
+    def minor(row:, col:)
+      submatrix(row:, col:).determinant
+    end
+
+    def cofactor(row:, col:)
+      minor(row:, col:).then do |minor|
+        # NOTE: Don't return -0.0 for aesthetic reasons.
+        if (row + col).even? || minor.zero?
+          minor
+        else
+          -minor
+        end
+      end
+    end
+
+    def invertible?
+      !determinant.zero?
+    end
+
+    def inverse
+      raise NotInvertibleError unless invertible?
+
+      inverted = self.class.build(size:)
+
+      size.times do |row|
+        size.times do |col|
+          inverted[col, row] = cofactor(row:, col:) / determinant
+        end
+      end
+
+      inverted
     end
 
     private
@@ -151,6 +214,11 @@ module RayTracer
       end
 
       product
+    end
+
+    def assert_dimensions!(row:, col:)
+      raise InvalidAccessError, "Row #{row} is not a valid matrix row" unless data[row]
+      raise InvalidAccessError, "Column #{col} is not a valid matrix column" unless data[row][col]
     end
   end
 end

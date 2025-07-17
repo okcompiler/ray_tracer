@@ -57,7 +57,7 @@ class TestMatrix < Minitest::Test
   end
 
   def test_creating_an_invalid_default_matrix
-    error = assert_raises(RayTracer::Matrix::InvalidSizeError) { RayTracer::Matrix.build(size: 5) }
+    error = assert_raises(ArgumentError) { RayTracer::Matrix.build(size: 5) }
     assert_equal 'Valid matrix sizes are 2x2, 3x3, or 4x4', error.message
   end
 
@@ -89,8 +89,13 @@ class TestMatrix < Minitest::Test
     assert_equal 4, @matrix.size
   end
 
+  def test_cannot_create_a_matrix_without_arguments
+    error = assert_raises(ArgumentError) { RayTracer::Matrix.new }
+    assert_equal 'Invalid number of arguments', error.message
+  end
+
   def test_cannot_create_a_non_square_matrix
-    error = assert_raises(RayTracer::Matrix::InvalidSizeError) do
+    error = assert_raises(ArgumentError) do
       RayTracer::Matrix.new(
         1, 2, 3, 4,
         5.5, 6.5, 7.5, 8.5,
@@ -103,8 +108,6 @@ class TestMatrix < Minitest::Test
 
   def test_cannot_access_out_of_bounds_element
     [
-      # @matrix[-1, 0],
-      # @matrix[0, -1],
       @matrix[1, 4],
       @matrix[4, 2]
     ].each { |test| assert_nil test }
