@@ -90,4 +90,46 @@ class TestMatrixTransformations < Minitest::Test
     assert_equal RayTracer::Point.new(-sqrt(2) / 2, sqrt(2) / 2, 0), half_quarter * point
     assert_equal RayTracer::Point.new(-1, 0, 0), full_quarter * point
   end
+
+  def test_a_shearing_transformation_moves_x_in_proportion_to_y
+    transform = RayTracer::Matrix.shearing(xy: 1)
+    point = RayTracer::Point.new(2, 3, 4)
+
+    assert_equal RayTracer::Point.new(5, 3, 4), transform * point
+  end
+
+  def test_a_shearing_transformation_moves_x_in_proportion_to_z
+    transform = RayTracer::Matrix.shearing(xz: 1)
+    point = RayTracer::Point.new(2, 3, 4)
+
+    assert_equal RayTracer::Point.new(6, 3, 4), transform * point
+  end
+
+  def test_a_shearing_transformation_moves_y_in_proportion_to_x
+    transform = RayTracer::Matrix.shearing(yx: 1)
+    point = RayTracer::Point.new(2, 3, 4)
+
+    assert_equal RayTracer::Point.new(2, 5, 4), transform * point
+  end
+
+  def test_a_shearing_transformation_moves_y_in_proportion_to_z
+    transform = RayTracer::Matrix.shearing(yz: 1)
+    point = RayTracer::Point.new(2, 3, 4)
+
+    assert_equal RayTracer::Point.new(2, 7, 4), transform * point
+  end
+
+  def test_a_shearing_transformation_moves_z_in_proportion_to_x
+    transform = RayTracer::Matrix.shearing(zx: 1)
+    point = RayTracer::Point.new(2, 3, 4)
+
+    assert_equal RayTracer::Point.new(2, 3, 6), transform * point
+  end
+
+  def test_a_shearing_transformation_moves_z_in_proportion_to_y
+    transform = RayTracer::Matrix.shearing(zy: 1)
+    point = RayTracer::Point.new(2, 3, 4)
+
+    assert_equal RayTracer::Point.new(2, 3, 7), transform * point
+  end
 end

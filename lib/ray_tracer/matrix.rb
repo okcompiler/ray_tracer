@@ -70,6 +70,17 @@ module RayTracer
           matrix[1, 1] = cos(radians)
         end
       end
+
+      def shearing(xy: 0, xz: 0, yx: 0, yz: 0, zx: 0, zy: 0)
+        identity.tap do |matrix|
+          matrix[0, 1] = xy
+          matrix[0, 2] = xz
+          matrix[1, 0] = yx
+          matrix[1, 2] = yz
+          matrix[2, 0] = zx
+          matrix[2, 1] = zy
+        end
+      end
     end
 
     attr_reader :data
