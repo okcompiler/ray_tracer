@@ -3,6 +3,8 @@
 require_relative '../test_helper'
 
 class TestMatrixTransformations < Minitest::Test
+  include Math
+
   def test_multiplying_by_a_translation_matrix
     transform = RayTracer::Matrix.translation(x: 5, y: -3, z: 2)
     point = RayTracer::Point.new(-3, 4, 5)
@@ -52,5 +54,40 @@ class TestMatrixTransformations < Minitest::Test
     point = RayTracer::Point.new(2, 3, 4)
 
     assert_equal RayTracer::Point.new(-2, 3, 4), transform * point
+  end
+
+  def test_rotating_a_point_around_the_x_axis
+    point = RayTracer::Point.new(0, 1, 0)
+    half_quarter = RayTracer::Matrix.rotation_x(radians: PI / 4)
+    full_quarter = RayTracer::Matrix.rotation_x(radians: PI / 2)
+
+    assert_equal RayTracer::Point.new(0, sqrt(2) / 2, sqrt(2) / 2), half_quarter * point
+    assert_equal RayTracer::Point.new(0, 0, 1), full_quarter * point
+  end
+
+  def test_the_inverse_of_an_x_rotation_rotates_in_the_opposite_direction
+    point = RayTracer::Point.new(0, 1, 0)
+    half_quarter = RayTracer::Matrix.rotation_x(radians: PI / 4)
+    inverse = half_quarter.inverse
+
+    assert_equal RayTracer::Point.new(0, sqrt(2) / 2, -sqrt(2) / 2), inverse * point
+  end
+
+  def test_rotating_a_point_around_the_y_axis
+    point = RayTracer::Point.new(0, 0, 1)
+    half_quarter = RayTracer::Matrix.rotation_y(radians: PI / 4)
+    full_quarter = RayTracer::Matrix.rotation_y(radians: PI / 2)
+
+    assert_equal RayTracer::Point.new(sqrt(2) / 2, 0, sqrt(2) / 2), half_quarter * point
+    assert_equal RayTracer::Point.new(1, 0, 0), full_quarter * point
+  end
+
+  def test_rotating_a_point_around_the_z_axis
+    point = RayTracer::Point.new(0, 1, 0)
+    half_quarter = RayTracer::Matrix.rotation_z(radians: PI / 4)
+    full_quarter = RayTracer::Matrix.rotation_z(radians: PI / 2)
+
+    assert_equal RayTracer::Point.new(-sqrt(2) / 2, sqrt(2) / 2, 0), half_quarter * point
+    assert_equal RayTracer::Point.new(-1, 0, 0), full_quarter * point
   end
 end

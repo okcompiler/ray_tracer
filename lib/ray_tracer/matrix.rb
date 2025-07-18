@@ -9,6 +9,8 @@ module RayTracer
     extend Forwardable
 
     class << self
+      include Math
+
       def build(size: 4)
         raise ArgumentError, 'Valid matrix sizes are 2x2, 3x3, or 4x4' unless [2, 3, 4].include?(size)
 
@@ -39,6 +41,33 @@ module RayTracer
           matrix[0, 0] = x
           matrix[1, 1] = y
           matrix[2, 2] = z
+        end
+      end
+
+      def rotation_x(radians:)
+        identity.tap do |matrix|
+          matrix[1, 1] = cos(radians)
+          matrix[1, 2] = -sin(radians)
+          matrix[2, 1] = sin(radians)
+          matrix[2, 2] = cos(radians)
+        end
+      end
+
+      def rotation_y(radians:)
+        identity.tap do |matrix|
+          matrix[0, 0] = cos(radians)
+          matrix[0, 2] = sin(radians)
+          matrix[2, 0] = -sin(radians)
+          matrix[2, 2] = cos(radians)
+        end
+      end
+
+      def rotation_z(radians:)
+        identity.tap do |matrix|
+          matrix[0, 0] = cos(radians)
+          matrix[0, 1] = -sin(radians)
+          matrix[1, 0] = sin(radians)
+          matrix[1, 1] = cos(radians)
         end
       end
     end
