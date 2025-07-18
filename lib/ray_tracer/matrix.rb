@@ -33,6 +33,14 @@ module RayTracer
           matrix[2, 3] = z
         end
       end
+
+      def scaling(x:, y:, z:)
+        identity.tap do |matrix|
+          matrix[0, 0] = x
+          matrix[1, 1] = y
+          matrix[2, 2] = z
+        end
+      end
     end
 
     attr_reader :data
