@@ -19,6 +19,7 @@ module RayTracer
       def tuple
         @tuple ||= [x, y, z, w]
       end
+      alias to_a tuple
 
       def +(other)
         assert_type!(obj: other, type: Vector)

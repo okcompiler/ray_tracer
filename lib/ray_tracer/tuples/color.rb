@@ -26,6 +26,7 @@ module RayTracer
       def tuple
         @tuple ||= [red, green, blue]
       end
+      alias to_a tuple
 
       def +(other)
         assert_type!(obj: other, type: self.class)
