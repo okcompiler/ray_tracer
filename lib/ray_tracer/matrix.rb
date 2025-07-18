@@ -25,6 +25,14 @@ module RayTracer
           0, 0, 0, 1
         )
       end
+
+      def translation(x:, y:, z:)
+        identity.tap do |matrix|
+          matrix[0, 3] = x
+          matrix[1, 3] = y
+          matrix[2, 3] = z
+        end
+      end
     end
 
     attr_reader :data
@@ -188,17 +196,16 @@ module RayTracer
     def longest_num_string = data.flatten.map(&:to_s).max_by(&:length)
 
     def multiply_tuple(other)
-      other = other.tuple
       product = []
 
       size.times do |row|
-        product[row] = (self[row, 0] * other[0]) +
-                       (self[row, 1] * other[1]) +
-                       (self[row, 2] * other[2]) +
-                       (self[row, 3] * other[3])
+        product[row] = (self[row, 0] * other.tuple[0]) +
+                       (self[row, 1] * other.tuple[1]) +
+                       (self[row, 2] * other.tuple[2]) +
+                       (self[row, 3] * other.tuple[3])
       end
 
-      product
+      other.class.new(*product)
     end
 
     def multiply_matrix(other)

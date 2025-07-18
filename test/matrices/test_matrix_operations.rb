@@ -38,7 +38,13 @@ class TestMatrixOperations < Minitest::Test
     assert_equal '4x4 matrices can only be multiplied by other 4x4 matrices or tuples', error.message
   end
 
-  def test_multiplying_a_matrix_by_a_tuple
+  # NOTE: The following two tests might change in the future.
+  # It might be possible to use the wrapper directly, i.e. Point,
+  # Vector, or Color, but I might have instead have to call #tuple first.
+  # Also, right now the output is an instance of the wrapper, but it might
+  # change to a tuple (Array).
+  # It might also be useful to implement #coerce.
+  def test_multiplying_a_matrix_by_a_point
     matrix = RayTracer::Matrix.new(
       1, 2, 3, 4,
       2, 4, 4, 2,
@@ -46,15 +52,22 @@ class TestMatrixOperations < Minitest::Test
       0, 0, 0, 1
     )
 
-    # NOTE: This might change in the future.
-    # It might be possible to use the tuple directly, i.e. Point,
-    # Vector, or Color, but I might have to call #tuple directly.
-    # Also, right now the output is a tuple (Array), but it might
-    # change to a new Point, Vector, or Color.
-    # It might also be useful to implement #coerce.
-    tuple = RayTracer::Point.new(1, 2, 3)
+    point = RayTracer::Point.new(1, 2, 3)
 
-    assert_equal [18.0, 24.0, 33.0, 1.0], matrix * tuple
+    assert_equal RayTracer::Point.new(18, 24, 33), matrix * point
+  end
+
+  def test_multiplying_a_matrix_by_a_vector
+    matrix = RayTracer::Matrix.new(
+      1, 2, 3, 4,
+      2, 4, 4, 2,
+      8, 6, 4, 1,
+      0, 0, 0, 1
+    )
+
+    vector = RayTracer::Vector.new(1, 2, 3)
+
+    assert_equal RayTracer::Vector.new(14, 22, 32), matrix * vector
   end
 
   def test_multiplying_a_matrix_by_the_identity_matrix
@@ -71,7 +84,7 @@ class TestMatrixOperations < Minitest::Test
   def test_multiplying_the_identity_matrix_by_a_tuple
     tuple = RayTracer::Point.new(1, 2, 3, 4)
 
-    assert_equal [1.0, 2.0, 3.0, 4.0], RayTracer::Matrix.identity * tuple
+    assert_equal RayTracer::Point.new(1.0, 2.0, 3.0, 4.0), RayTracer::Matrix.identity * tuple
   end
 
   def test_transposing_a_matrix
