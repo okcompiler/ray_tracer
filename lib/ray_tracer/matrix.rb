@@ -6,11 +6,15 @@ require_relative 'float_utils'
 module RayTracer
   class Matrix
     include FloatUtils
+    include Math
+    extend Math
     extend Forwardable
 
-    class << self
-      include Math
+    InvalidAccessError  = Class.new(StandardError)
+    MultiplicationError = Class.new(StandardError)
+    NotInvertibleError  = Class.new(StandardError)
 
+    class << self
       def build(size: 4)
         raise ArgumentError, 'Valid matrix sizes are 2x2, 3x3, or 4x4' unless [2, 3, 4].include?(size)
 
@@ -29,50 +33,55 @@ module RayTracer
       end
 
       def translation(x:, y:, z:)
-        identity.tap do |matrix|
+        transform do |matrix|
           matrix[0, 3] = x
           matrix[1, 3] = y
           matrix[2, 3] = z
         end
       end
+      alias translate translation
 
       def scaling(x:, y:, z:)
-        identity.tap do |matrix|
+        transform do |matrix|
           matrix[0, 0] = x
           matrix[1, 1] = y
           matrix[2, 2] = z
         end
       end
+      alias scale scaling
 
       def rotation_x(radians:)
-        identity.tap do |matrix|
+        transform do |matrix|
           matrix[1, 1] = cos(radians)
           matrix[1, 2] = -sin(radians)
           matrix[2, 1] = sin(radians)
           matrix[2, 2] = cos(radians)
         end
       end
+      alias rotate_x rotation_x
 
       def rotation_y(radians:)
-        identity.tap do |matrix|
+        transform do |matrix|
           matrix[0, 0] = cos(radians)
           matrix[0, 2] = sin(radians)
           matrix[2, 0] = -sin(radians)
           matrix[2, 2] = cos(radians)
         end
       end
+      alias rotate_y rotation_y
 
       def rotation_z(radians:)
-        identity.tap do |matrix|
+        transform do |matrix|
           matrix[0, 0] = cos(radians)
           matrix[0, 1] = -sin(radians)
           matrix[1, 0] = sin(radians)
           matrix[1, 1] = cos(radians)
         end
       end
+      alias rotate_z rotation_z
 
-      def shearing(xy: 0, xz: 0, yx: 0, yz: 0, zx: 0, zy: 0)
-        identity.tap do |matrix|
+      def shearing(xy: 0, xz: 0, yx: 0, yz: 0, zx: 0, zy: 0) # rubocop:disable Metrics/ParameterLists
+        transform do |matrix|
           matrix[0, 1] = xy
           matrix[0, 2] = xz
           matrix[1, 0] = yx
@@ -81,15 +90,16 @@ module RayTracer
           matrix[2, 1] = zy
         end
       end
+      alias shear shearing
+
+      def transform(&block)
+        identity.tap { block.call(it) }
+      end
     end
 
     attr_reader :data
 
     def_delegators :@data, :size
-
-    InvalidAccessError  = Class.new(StandardError)
-    MultiplicationError = Class.new(StandardError)
-    NotInvertibleError  = Class.new(StandardError)
 
     def initialize(*args)
       raise ArgumentError, 'Invalid number of arguments' if args.empty?
@@ -108,14 +118,24 @@ module RayTracer
       data[row][col]
     end
 
+    # NOTE: Mutates the original Matrix
     def []=(row, col, value)
       assert_dimensions!(row:, col:)
 
       data[row][col] = value.to_f
     end
 
+    # NOTE: Return a new Matrix to enforce immutability
+    def with(row:, col:, value:)
+      assert_dimensions!(row:, col:)
+
+      data_copy = copy_data
+      data_copy[row][col] = value.to_f
+      self.class.new(*data_copy.flatten)
+    end
+
     def to_s
-      # pad one space on each side
+      # NOTE: Pad one space on each side.
       total_space = longest_num_string.length + 2
 
       result = ''
@@ -188,7 +208,7 @@ module RayTracer
     def submatrix(row:, col:)
       assert_dimensions!(row:, col:)
 
-      data_copy = data.dup.map(&:dup)
+      data_copy = copy_data
       data_copy.delete_at(row)
       data_copy.each { |row| row.delete_at(col) }
 
@@ -228,16 +248,45 @@ module RayTracer
       inverted
     end
 
+    def translation(**)
+      self.class.translation(**) * self
+    end
+    alias translate translation
+
+    def scaling(**)
+      self.class.scaling(**) * self
+    end
+    alias scale scaling
+
+    def rotation_x(**)
+      self.class.rotation_x(**) * self
+    end
+    alias rotate_x rotation_x
+
+    def rotation_y(**)
+      self.class.rotation_y(**) * self
+    end
+    alias rotate_y rotation_y
+
+    def rotation_z(**)
+      self.class.rotation_z(**) * self
+    end
+    alias rotate_z rotation_z
+
+    def shearing(**)
+      self.class.shearing(**) * self
+    end
+
     private
 
     def perfect_square?(count)
-      root = Math.sqrt(count).to_i
+      root = sqrt(count).to_i
       root * root == count
     end
 
     def build_data(args)
       result = []
-      args.each_slice(Math.sqrt(args.count).to_i) { result << it.map(&:to_f) }
+      args.each_slice(sqrt(args.count).to_i) { result << it.map(&:to_f) }
       result
     end
 
@@ -270,6 +319,8 @@ module RayTracer
 
       product
     end
+
+    def copy_data = data.dup.map(&:dup)
 
     def assert_dimensions!(row:, col:)
       raise InvalidAccessError, "Row #{row} is not a valid matrix row" unless data[row]
