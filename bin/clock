@@ -1,0 +1,32 @@
+#!/usr/bin/env ruby
+
+# frozen_string_literal: true
+
+require_relative '../lib/ray_tracer'
+
+WIDTH = 900
+HEIGHT = 550
+THETA = Math::PI / 6
+SCALE_FACTOR = HEIGHT * (1.0 / 3.0)
+
+canvas = RayTracer::Canvas.new(width: WIDTH, height: HEIGHT)
+canvas_center = RayTracer::Point.new(canvas.width / 2.0, canvas.height / 2.0, 0)
+clock_center = RayTracer::Point.new(0, 0, 0)
+start_point = RayTracer::Matrix.translate(x: SCALE_FACTOR) * clock_center
+
+12.times do |i|
+  transform = RayTracer::Matrix
+              .rotate_z(radians: i * THETA)
+              .translate(x: canvas_center.x, y: canvas_center.y)
+
+  plot_point = transform * start_point
+  x = plot_point.x.to_i
+  y = plot_point.y.to_i
+
+  puts "x: #{x}, y: #{y}, i: #{i}"
+
+  canvas[x, y] = RayTracer::Color.red
+end
+
+# Save canvas
+File.open('tmp/clock.ppm', 'w') { |f| f << canvas.to_ppm }
