@@ -8,5 +8,9 @@ module RayTracer
       @origin = origin
       @direction = direction
     end
+
+    def position(time)
+      origin + (direction * time)
+    end
   end
 end
