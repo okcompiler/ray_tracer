@@ -133,20 +133,25 @@ class TestMatrixTransformations < Minitest::Test
     assert_equal RayTracer::Point.new(2, 3, 7), transform * point
   end
 
-
   def test_individual_transformations_are_applied_in_sequence
     point1 = RayTracer::Point.new(1, 0, 1)
     rotation = RayTracer::Matrix.rotation_x(radians: PI / 2)
     scaling = RayTracer::Matrix.scaling(x: 5, y: 5, z: 5)
     translation = RayTracer::Matrix.translation(x: 10, y: 5, z: 7)
 
+    # NOTE: Apply rotation first.
     point2 = rotation * point1
+
     assert_equal RayTracer::Point.new(1, -1, 0), point2
 
+    # NOTE: Apply scaling next.
     point3 = scaling * point2
+
     assert_equal RayTracer::Point.new(5, -5, 0), point3
 
+    # NOTE: Apply translation last.
     point4 = translation * point3
+
     assert_equal RayTracer::Point.new(15, 0, 7), point4
   end
 
@@ -165,10 +170,10 @@ class TestMatrixTransformations < Minitest::Test
     point = RayTracer::Point.new(1, 0, 1)
 
     transform = RayTracer::Matrix
-                  .rotate_x(radians: PI / 2)
-                  .scale(x: 5, y: 5, z: 5)
-                  .translate(x: 10, y: 5, z: 7)
+                .rotate_x(radians: PI / 2)
+                .scale(x: 5, y: 5, z: 5)
+                .translate(x: 10, y: 5, z: 7)
 
-    assert_equal RayTracer::Point.new(15 ,0, 7), transform * point
+    assert_equal RayTracer::Point.new(15, 0, 7), transform * point
   end
 end
