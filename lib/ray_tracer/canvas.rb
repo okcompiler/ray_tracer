@@ -14,9 +14,11 @@ module RayTracer
     attr_accessor :pixels
 
     def initialize(width:, height:)
-      @width = width
-      @height = height
-      @pixel_count = width * height
+      puts '[Warning] Canvas dimensions should be specified as Integers' unless [width, height].all?(Integer)
+
+      @width = width.to_i
+      @height = height.to_i
+      @pixel_count = @width * @height
       @pixels = Array.new(@pixel_count, Color.black)
     end
 
