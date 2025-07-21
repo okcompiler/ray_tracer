@@ -164,7 +164,7 @@ class TestMatrixTransformations < Minitest::Test
   def test_chained_transformations_can_be_written_using_a_fluent_api
     point = RayTracer::Point.new(1, 0, 1)
 
-    transform = RayTracer::Matrix.identity
+    transform = RayTracer::Matrix
                   .rotate_x(radians: PI / 2)
                   .scale(x: 5, y: 5, z: 5)
                   .translate(x: 10, y: 5, z: 7)
