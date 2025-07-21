@@ -32,25 +32,27 @@ module RayTracer
         )
       end
 
-      def translation(x:, y:, z:)
+      def translation(x: 0, y: 0, z: 0)
         transform do |matrix|
-          matrix[0, 3] = x
-          matrix[1, 3] = y
-          matrix[2, 3] = z
+          matrix[0, 3] = x.to_f
+          matrix[1, 3] = y.to_f
+          matrix[2, 3] = z.to_f
         end
       end
       alias translate translation
 
-      def scaling(x:, y:, z:)
+      def scaling(x: 1, y: 1, z: 1)
         transform do |matrix|
-          matrix[0, 0] = x
-          matrix[1, 1] = y
-          matrix[2, 2] = z
+          matrix[0, 0] = x.to_f
+          matrix[1, 1] = y.to_f
+          matrix[2, 2] = z.to_f
         end
       end
       alias scale scaling
 
-      def rotation_x(radians:)
+      def rotation_x(radians: 0)
+        radians = radians.to_f
+
         transform do |matrix|
           matrix[1, 1] = cos(radians)
           matrix[1, 2] = -sin(radians)
@@ -60,7 +62,9 @@ module RayTracer
       end
       alias rotate_x rotation_x
 
-      def rotation_y(radians:)
+      def rotation_y(radians: 0)
+        radians = radians.to_f
+
         transform do |matrix|
           matrix[0, 0] = cos(radians)
           matrix[0, 2] = sin(radians)
@@ -70,7 +74,9 @@ module RayTracer
       end
       alias rotate_y rotation_y
 
-      def rotation_z(radians:)
+      def rotation_z(radians: 0)
+        radians = radians.to_f
+
         transform do |matrix|
           matrix[0, 0] = cos(radians)
           matrix[0, 1] = -sin(radians)
@@ -82,12 +88,12 @@ module RayTracer
 
       def shearing(xy: 0, xz: 0, yx: 0, yz: 0, zx: 0, zy: 0) # rubocop:disable Metrics/ParameterLists
         transform do |matrix|
-          matrix[0, 1] = xy
-          matrix[0, 2] = xz
-          matrix[1, 0] = yx
-          matrix[1, 2] = yz
-          matrix[2, 0] = zx
-          matrix[2, 1] = zy
+          matrix[0, 1] = xy.to_f
+          matrix[0, 2] = xz.to_f
+          matrix[1, 0] = yx.to_f
+          matrix[1, 2] = yz.to_f
+          matrix[2, 0] = zx.to_f
+          matrix[2, 1] = zy.to_f
         end
       end
       alias shear shearing
