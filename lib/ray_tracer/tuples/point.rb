@@ -7,6 +7,12 @@ module RayTracer
     class Point
       include TupleMethods
 
+      class << self
+        def origin
+          new(0, 0, 0)
+        end
+      end
+
       attr_reader :x, :y, :z, :w
 
       def initialize(x, y, z, w = 1)

@@ -54,4 +54,8 @@ class TestPoint < Minitest::Test
 
     refute_equal tuple1, tuple2
   end
+
+  def test_creating_a_point_at_the_origin
+    assert_equal RayTracer::Point.new(0, 0, 0), RayTracer::Point.origin
+  end
 end
