@@ -75,7 +75,7 @@ class TestSphere < Minitest::Test
 
     assert_equal 2, intersections.count
     assert_in_delta(-1.0, intersections.first.t, DELTA)
-    assert_in_delta 1.0, intersections[1].t, DELTA
+    assert_in_delta 1.0, intersections.last.t, DELTA
   end
 
   def test_a_sphere_is_behind_a_ray
@@ -87,8 +87,8 @@ class TestSphere < Minitest::Test
     intersections = sphere.intersect_with(ray:)
 
     assert_equal 2, intersections.count
-    assert_in_delta(-6.0, intersections[0].t, DELTA)
-    assert_in_delta(-4.0, intersections[1].t, DELTA)
+    assert_in_delta(-6.0, intersections.first.t, DELTA)
+    assert_in_delta(-4.0, intersections.last.t, DELTA)
   end
 
   def test_intersect_sets_the_object_on_the_intersection

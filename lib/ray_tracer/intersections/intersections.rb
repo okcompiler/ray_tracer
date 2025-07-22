@@ -5,10 +5,13 @@ module RayTracer
     include Enumerable
     extend Forwardable
 
-    def_delegators :list, :[], :empty?, :<<, :length, :size
+    # TODO: Any create or update methods like #<< might need to go
+    # through a proxy, so that the internal list remains sorted.
+    def_delegators :list, :[], :empty?, :<<, :length, :size, :last
 
     def initialize(*args)
-      @list = args
+      # NOTE: Always initialize with a sorted list
+      @list = args.sort
     end
 
     def each(*, &)
@@ -24,6 +27,12 @@ module RayTracer
     def sort!
       list.sort!
       self
+    end
+
+    def hit
+      # NOTE: Find the lowest, non-negative number or return nil.
+      # Assume that a t value of 0 is not considered a hit for now.
+      find { |intersection| intersection.t.positive? }
     end
 
     protected
