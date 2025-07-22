@@ -12,5 +12,9 @@ module RayTracer
     def position(t)
       origin + (direction * t)
     end
+
+    def transform(matrix:)
+      self.class.new(origin: matrix * origin, direction: matrix * direction)
+    end
   end
 end

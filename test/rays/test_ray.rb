@@ -23,4 +23,30 @@ class TestRay < Minitest::Test
     assert_equal RayTracer::Point.new(1, 3, 4), ray.position(-1)
     assert_equal RayTracer::Point.new(4.5, 3, 4), ray.position(2.5)
   end
+
+  def test_translating_a_ray
+    origin = RayTracer::Point.new(1, 2, 3)
+    direction = RayTracer::Vector.new(0, 1, 0)
+    ray1 = RayTracer::Ray.new(origin:, direction:)
+    matrix = RayTracer::Matrix.translation(x: 3, y: 4, z: 5)
+
+    ray2 = ray1.transform(matrix:)
+
+    refute_same ray1, ray2
+    assert_equal RayTracer::Point.new(4, 6, 8), ray2.origin
+    assert_equal RayTracer::Vector.new(0, 1, 0), ray2.direction
+  end
+
+  def test_scaling_a_ray
+    origin = RayTracer::Point.new(1, 2, 3)
+    direction = RayTracer::Vector.new(0, 1, 0)
+    ray1 = RayTracer::Ray.new(origin:, direction:)
+    matrix = RayTracer::Matrix.scaling(x: 2, y: 3, z: 4)
+
+    ray2 = ray1.transform(matrix:)
+
+    refute_same ray1, ray2
+    assert_equal RayTracer::Point.new(2, 6, 12), ray2.origin
+    assert_equal RayTracer::Vector.new(0, 3, 0), ray2.direction
+  end
 end

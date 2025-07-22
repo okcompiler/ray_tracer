@@ -6,10 +6,12 @@ module RayTracer
   class Sphere
     include Math
 
+    attr_accessor :transform
     attr_reader :center
 
-    def initialize
+    def initialize(transform: Matrix.identity)
       @center = Point.origin
+      @transform = transform
     end
 
     def id
@@ -17,10 +19,12 @@ module RayTracer
     end
 
     def intersect_with(ray:)
-      sphere_to_ray = ray.origin - center
+      transformed_ray = ray.transform(matrix: transform.inverse)
 
-      a = ray.direction.dot(ray.direction)
-      b = 2 * ray.direction.dot(sphere_to_ray)
+      sphere_to_ray = transformed_ray.origin - center
+
+      a = transformed_ray.direction.dot(transformed_ray.direction)
+      b = 2 * transformed_ray.direction.dot(sphere_to_ray)
       c = sphere_to_ray.dot(sphere_to_ray) - 1
 
       discriminant = (b**2) - (4 * a * c)
