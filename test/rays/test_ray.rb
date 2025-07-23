@@ -6,7 +6,6 @@ class TestRay < Minitest::Test
   def test_creating_and_querying_a_ray
     origin = RayTracer::Point.new(1, 2, 3)
     direction = RayTracer::Vector.new(4, 5, 6)
-
     ray = RayTracer::Ray.new(origin:, direction:)
 
     assert_equal origin, ray.origin

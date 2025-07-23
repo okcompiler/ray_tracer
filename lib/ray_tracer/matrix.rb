@@ -282,6 +282,7 @@ module RayTracer
     def shearing(**)
       self.class.shearing(**) * self
     end
+    alias shear shearing
 
     private
 

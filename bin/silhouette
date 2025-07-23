@@ -1,0 +1,33 @@
+#!/usr/bin/env ruby
+
+# frozen_string_literal: true
+
+require_relative '../lib/ray_tracer'
+
+CANVAS_SIZE = 100
+WALL_SIZE = 7.0
+WALL_Z = 10
+COLOR = RayTracer::Color.blue
+
+canvas = RayTracer::Canvas.new(width: CANVAS_SIZE, height: CANVAS_SIZE)
+ray_origin = RayTracer::Point.new(0, 0, -5)
+pixel_size = WALL_SIZE / CANVAS_SIZE
+half = WALL_SIZE / 2
+sphere = RayTracer::Sphere.new(transform: RayTracer::Matrix.scale(x: 0.5).shear(xy: 1))
+
+CANVAS_SIZE.times do |row|
+  world_y = half - (pixel_size * row)
+
+  CANVAS_SIZE.times do |col|
+    world_x = -half + (pixel_size * col)
+
+    position = RayTracer::Point.new(world_x, world_y, WALL_Z)
+    direction = (position - ray_origin).normalize
+    ray = RayTracer::Ray.new(origin: ray_origin, direction:)
+
+    canvas[row, col] = COLOR if sphere.intersect_with(ray:).hit?
+  end
+end
+
+# Save canvas
+File.open('tmp/silhouette.ppm', 'w') { |f| f << canvas.to_ppm }

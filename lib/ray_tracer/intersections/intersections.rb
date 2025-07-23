@@ -32,7 +32,11 @@ module RayTracer
     def hit
       # NOTE: Find the lowest, non-negative number or return nil.
       # Assume that a t value of 0 is not considered a hit for now.
-      find { |intersection| intersection.t.positive? }
+      @hit ||= find { |intersection| intersection.t.positive? }
+    end
+
+    def hit?
+      hit ? true : false
     end
 
     protected
