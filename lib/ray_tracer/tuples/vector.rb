@@ -59,6 +59,10 @@ module RayTracer
           (x * other.y) - (y * other.x)
         )
       end
+
+      def reflect(normal:)
+        self - (normal * 2 * dot(normal))
+      end
     end
   end
 end

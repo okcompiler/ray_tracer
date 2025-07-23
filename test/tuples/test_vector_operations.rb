@@ -136,4 +136,18 @@ class TestVectorOperations < Minitest::Test
     assert_equal RayTracer::Vector.new(-1, 2, -1), vector1.cross(vector2)
     assert_equal RayTracer::Vector.new(1, -2, 1),  vector2.cross(vector1)
   end
+
+  def test_reflecting_a_vector_approaching_at_45_degrees
+    vector = RayTracer::Vector.new(1, -1, 0)
+    normal = RayTracer::Vector.new(0, 1, 0)
+
+    assert_equal RayTracer::Vector.new(1, 1, 0), vector.reflect(normal:)
+  end
+
+  def test_reflecting_a_vector_off_a_slanted_surface
+    vector = RayTracer::Vector.new(0, -1, 0)
+    normal = RayTracer::Vector.new(sqrt(2) / 2, sqrt(2) / 2, 0)
+
+    assert_equal RayTracer::Vector.new(1, 0, 0), vector.reflect(normal:)
+  end
 end
