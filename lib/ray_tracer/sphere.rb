@@ -43,8 +43,11 @@ module RayTracer
       end
     end
 
-    def normal_at(point:)
-      (point - Point.origin).normalize
+    def normal_at(world_point:)
+      object_point = transform.inverse * world_point
+      object_normal = object_point - Point.origin
+      world_normal = transform.submatrix(row: 3, col: 3).inverse.transpose * object_normal
+      world_normal.normalize
     end
   end
 end

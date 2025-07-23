@@ -39,46 +39,66 @@ class TestSphere < Minitest::Test
 
   def test_the_normal_on_a_sphere_at_a_point_on_the_x_axis
     sphere = RayTracer::Sphere.new
-    point = RayTracer::Point.new(1, 0, 0)
+    world_point = RayTracer::Point.new(1, 0, 0)
 
-    normal = sphere.normal_at(point:)
+    normal = sphere.normal_at(world_point:)
 
     assert_equal RayTracer::Vector.new(1, 0, 0), normal
   end
 
   def test_the_normal_on_a_sphere_at_a_point_on_the_y_axis
     sphere = RayTracer::Sphere.new
-    point = RayTracer::Point.new(0, 1, 0)
+    world_point = RayTracer::Point.new(0, 1, 0)
 
-    normal = sphere.normal_at(point:)
+    normal = sphere.normal_at(world_point:)
 
     assert_equal RayTracer::Vector.new(0, 1, 0), normal
   end
 
   def test_the_normal_on_a_sphere_at_a_point_on_the_z_axis
     sphere = RayTracer::Sphere.new
-    point = RayTracer::Point.new(0, 0, 1)
+    world_point = RayTracer::Point.new(0, 0, 1)
 
-    normal = sphere.normal_at(point:)
+    normal = sphere.normal_at(world_point:)
 
     assert_equal RayTracer::Vector.new(0, 0, 1), normal
   end
 
   def test_the_normal_on_a_sphere_at_a_nonaxial_point
     sphere = RayTracer::Sphere.new
-    point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
+    world_point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
 
-    normal = sphere.normal_at(point:)
+    normal = sphere.normal_at(world_point:)
 
     assert_equal RayTracer::Vector.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3), normal
   end
 
   def test_the_normal_is_a_normalized_vector
     sphere = RayTracer::Sphere.new
-    point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
+    world_point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
 
-    normal = sphere.normal_at(point:)
+    normal = sphere.normal_at(world_point:)
 
     assert_equal normal, normal.normalize
+  end
+
+  def test_computing_the_normal_on_a_translated_sphere
+    sphere = RayTracer::Sphere.new
+    sphere.transform = RayTracer::Matrix.translation(y: 1)
+    world_point = RayTracer::Point.new(0, 1.70711, -0.70711)
+
+    normal = sphere.normal_at(world_point:)
+
+    assert_equal RayTracer::Vector.new(0, 0.70711, -0.70711), normal
+  end
+
+  def test_computing_the_normal_on_a_transformed_sphere
+    sphere = RayTracer::Sphere.new
+    sphere.transform = RayTracer::Matrix.rotate_z(radians: PI / 5).scaling(y: 0.5)
+    world_point = RayTracer::Point.new(0, sqrt(2) / 2, -sqrt(2) / 2)
+
+    normal = sphere.normal_at(world_point:)
+
+    assert_equal RayTracer::Vector.new(0, 0.97014, -0.24254), normal
   end
 end
