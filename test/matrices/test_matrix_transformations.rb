@@ -3,6 +3,8 @@
 require_relative '../test_helper'
 
 class TestMatrixTransformations < Minitest::Test
+  include Math
+
   def test_multiplying_by_a_translation_matrix
     transform = RayTracer::Matrix.translation(x: 5, y: -3, z: 2)
     point = RayTracer::Point.new(-3, 4, 5)

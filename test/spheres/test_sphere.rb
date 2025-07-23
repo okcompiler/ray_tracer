@@ -3,6 +3,8 @@
 require_relative '../test_helper'
 
 class TestSphere < Minitest::Test
+  include Math
+
   def test_a_sphere_has_an_id
     sphere = RayTracer::Sphere.new
 
