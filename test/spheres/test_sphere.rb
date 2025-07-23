@@ -36,4 +36,49 @@ class TestSphere < Minitest::Test
 
     assert_equal transform, sphere.transform
   end
+
+  def test_the_normal_on_a_sphere_at_a_point_on_the_x_axis
+    sphere = RayTracer::Sphere.new
+    point = RayTracer::Point.new(1, 0, 0)
+
+    normal = sphere.normal_at(point:)
+
+    assert_equal RayTracer::Vector.new(1, 0, 0), normal
+  end
+
+  def test_the_normal_on_a_sphere_at_a_point_on_the_y_axis
+    sphere = RayTracer::Sphere.new
+    point = RayTracer::Point.new(0, 1, 0)
+
+    normal = sphere.normal_at(point:)
+
+    assert_equal RayTracer::Vector.new(0, 1, 0), normal
+  end
+
+  def test_the_normal_on_a_sphere_at_a_point_on_the_z_axis
+    sphere = RayTracer::Sphere.new
+    point = RayTracer::Point.new(0, 0, 1)
+
+    normal = sphere.normal_at(point:)
+
+    assert_equal RayTracer::Vector.new(0, 0, 1), normal
+  end
+
+  def test_the_normal_on_a_sphere_at_a_nonaxial_point
+    sphere = RayTracer::Sphere.new
+    point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
+
+    normal = sphere.normal_at(point:)
+
+    assert_equal RayTracer::Vector.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3), normal
+  end
+
+  def test_the_normal_is_a_normalized_vector
+    sphere = RayTracer::Sphere.new
+    point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
+
+    normal = sphere.normal_at(point:)
+
+    assert_equal normal, normal.normalize
+  end
 end

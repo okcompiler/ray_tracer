@@ -42,5 +42,9 @@ module RayTracer
         Intersections.new(intersection1, intersection2)
       end
     end
+
+    def normal_at(point:)
+      (point - Point.origin).normalize
+    end
   end
 end
