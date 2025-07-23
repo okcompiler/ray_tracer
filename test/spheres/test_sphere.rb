@@ -24,6 +24,22 @@ class TestSphere < Minitest::Test
     refute_equal sphere1.id, sphere2.id
   end
 
+  def test_a_sphere_has_a_default_material
+    sphere = RayTracer::Sphere.new
+
+    assert_equal RayTracer::Material.new, sphere.material
+  end
+
+  def test_a_sphere_may_be_assigned_a_material
+    sphere = RayTracer::Sphere.new
+    material = RayTracer::Material.new
+    material.ambient = 1
+
+    sphere.material = material
+
+    assert_equal material, sphere.material
+  end
+
   def test_a_sphere_has_a_default_transformation
     sphere = RayTracer::Sphere.new
 

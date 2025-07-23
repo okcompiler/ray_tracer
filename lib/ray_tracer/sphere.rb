@@ -6,12 +6,13 @@ module RayTracer
   class Sphere
     include Math
 
-    attr_accessor :transform
+    attr_accessor :transform, :material
     attr_reader :center
 
-    def initialize(transform: Matrix.identity)
+    def initialize(transform: Matrix.identity, material: Material.new)
       @center = Point.origin
       @transform = transform
+      @material = material
     end
 
     def id
