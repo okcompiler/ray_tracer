@@ -17,10 +17,10 @@ class TestRay < Minitest::Test
     direction = RayTracer::Vector.new(1, 0, 0)
     ray = RayTracer::Ray.new(origin:, direction:)
 
-    assert_equal RayTracer::Point.new(2, 3, 4), ray.position(0)
-    assert_equal RayTracer::Point.new(3, 3, 4), ray.position(1)
-    assert_equal RayTracer::Point.new(1, 3, 4), ray.position(-1)
-    assert_equal RayTracer::Point.new(4.5, 3, 4), ray.position(2.5)
+    assert_equal RayTracer::Point.new(2, 3, 4), ray.position(t: 0)
+    assert_equal RayTracer::Point.new(3, 3, 4), ray.position(t: 1)
+    assert_equal RayTracer::Point.new(1, 3, 4), ray.position(t: -1)
+    assert_equal RayTracer::Point.new(4.5, 3, 4), ray.position(t: 2.5)
   end
 
   def test_translating_a_ray

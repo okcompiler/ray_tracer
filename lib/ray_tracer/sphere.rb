@@ -39,7 +39,7 @@ module RayTracer
         intersection1 = Intersection.new(t: t1, object: self)
         intersection2 = Intersection.new(t: t2, object: self)
 
-        # NOTE: This will initialize with a sorted list
+        # NOTE: This will initialize with a sorted list.
         Intersections.new(intersection1, intersection2)
       end
     end
