@@ -4,16 +4,25 @@
 
 require_relative '../lib/ray_tracer'
 
+# NOTE: Set-up parameters.
 CANVAS_SIZE = 100
 WALL_SIZE = 7.0
 WALL_Z = 10
-COLOR = RayTracer::Color.blue
+COLOR = RayTracer::Color.new(1, 0.2, 1)
 
 canvas = RayTracer::Canvas.new(width: CANVAS_SIZE, height: CANVAS_SIZE)
 ray_origin = RayTracer::Point.new(0, 0, -5)
 pixel_size = WALL_SIZE / CANVAS_SIZE
 half = WALL_SIZE / 2
-sphere = RayTracer::Sphere.new(transform: RayTracer::Matrix.scale(x: 0.5).shear(xy: 1))
+
+# NOTE: Create sphere.
+sphere = RayTracer::Sphere.new
+sphere.material.color = COLOR
+
+# NOTE: Create light.
+light_position = RayTracer::Point.new(-10, 10, -10)
+light_intensity = RayTracer::Color.new(1, 1, 1)
+light = RayTracer::Light.new(position: light_position, intensity: light_intensity)
 
 CANVAS_SIZE.times do |row|
   world_y = half - (pixel_size * row)
@@ -25,9 +34,20 @@ CANVAS_SIZE.times do |row|
     direction = (position - ray_origin).normalize
     ray = RayTracer::Ray.new(origin: ray_origin, direction:)
 
-    canvas[row, col] = COLOR if sphere.intersect_with(ray:).hit?
+    intersections = sphere.intersect_with(ray:)
+
+    next unless intersections.hit?
+
+    hit = intersections.hit
+    position = ray.position(t: hit.t)
+    normal_vector = hit.object.normal_at(world_point: position)
+    eye_vector = -ray.direction
+
+    shading = hit.object.material.lighting(light:, position:, eye_vector:, normal_vector:)
+
+    canvas[row, col] = shading
   end
 end
 
-# Save canvas
+# NOTE: Save the canvas.
 File.open('tmp/silhouette.ppm', 'w') { |f| f << canvas.to_ppm }
