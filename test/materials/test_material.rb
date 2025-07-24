@@ -13,3 +13,82 @@ class TestMaterial < Minitest::Test
     assert_in_delta 200.0, material.shininess, DELTA
   end
 end
+
+class TestMaterialLighting < Minitest::Test
+  include Math
+
+  def setup
+    @material = RayTracer::Material.new
+    @position = RayTracer::Point.origin
+  end
+
+  def test_lighting_with_the_eye_between_the_light_and_the_surface
+    eye_vector = RayTracer::Vector.new(0, 0, -1)
+    normal_vector = RayTracer::Vector.new(0, 0, -1)
+
+    light = RayTracer::Light.new(
+      position: RayTracer::Point.new(0, 0, -10),
+      intensity: RayTracer::Color.new(1, 1, 1)
+    )
+
+    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+
+    assert_equal RayTracer::Color.new(1.9, 1.9, 1.9), result
+  end
+
+  def test_lighting_with_the_eye_between_light_and_surface_eye_offset_45_degrees
+    eye_vector = RayTracer::Vector.new(0, sqrt(2) / 2, -sqrt(2) / 2)
+    normal_vector = RayTracer::Vector.new(0, 0, -1)
+
+    light = RayTracer::Light.new(
+      position: RayTracer::Point.new(0, 0, -10),
+      intensity: RayTracer::Color.new(1, 1, 1)
+    )
+
+    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+
+    assert_equal RayTracer::Color.new(1, 1, 1), result
+  end
+
+  def test_lighting_with_the_eye_opposite_the_surface_light_offset_45_degrees
+    eye_vector = RayTracer::Vector.new(0, 0, -1)
+    normal_vector = RayTracer::Vector.new(0, 0, -1)
+
+    light = RayTracer::Light.new(
+      position: RayTracer::Point.new(0, 10, -10),
+      intensity: RayTracer::Color.new(1, 1, 1)
+    )
+
+    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+
+    assert_equal RayTracer::Color.new(0.7364, 0.7364, 0.7364), result
+  end
+
+  def test_lighting_with_the_eye_in_the_path_of_the_reflection_vector
+    eye_vector = RayTracer::Vector.new(0, -sqrt(2) / 2, -sqrt(2) / 2)
+    normal_vector = RayTracer::Vector.new(0, 0, -1)
+
+    light = RayTracer::Light.new(
+      position: RayTracer::Point.new(0, 10, -10),
+      intensity: RayTracer::Color.new(1, 1, 1)
+    )
+
+    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+
+    assert_equal RayTracer::Color.new(1.6364, 1.6364, 1.6364), result
+  end
+
+  def test_lighting_with_the_light_behind_the_surface
+    eye_vector = RayTracer::Vector.new(0, 0, -1)
+    normal_vector = RayTracer::Vector.new(0, 0, -1)
+
+    light = RayTracer::Light.new(
+      position: RayTracer::Point.new(0, 0, 10),
+      intensity: RayTracer::Color.new(1, 1, 1)
+    )
+
+    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+
+    assert_equal RayTracer::Color.new(0.1, 0.1, 0.1), result
+  end
+end

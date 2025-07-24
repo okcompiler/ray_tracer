@@ -12,10 +12,15 @@ module RayTracer
       end
 
       @color = color
-      @ambient = ambient.to_f     # NOTE: Typically between 0 and 1
-      @diffuse = diffuse.to_f     # NOTE: Typically between 0 and 1
-      @specular = specular.to_f   # NOTE: Typically between 0 and 1
-      @shininess = shininess.to_f # NOTE: Typically between 10 (very large highlight) and 200 (very small highlight), but technically there is no upper bound
+
+      # NOTE: Typically between 0 and 1.
+      @ambient  = ambient.to_f
+      @diffuse  = diffuse.to_f
+      @specular = specular.to_f
+
+      # NOTE: Typically between 10 (very large highlight) and
+      # 200 (very small highlight), but technically there is no upper bound.
+      @shininess = shininess.to_f
     end
 
     def ==(other)
@@ -28,5 +33,31 @@ module RayTracer
     def hash = tuple.hash
 
     def to_a = [color, ambient, diffuse, specular, shininess]
+
+    # NOTE: This method uses the Phong reflection model.
+    def lighting(light:, position:, eye_vector:, normal_vector:)
+      effective_color = color * light.intensity
+      light_vector = (light.position - position).normalize
+      ambient_component = effective_color * ambient
+      light_dot_normal = light_vector.dot(normal_vector)
+
+      if light_dot_normal.negative?
+        diffuse_component = Color.black
+        specular_component = Color.black
+      else
+        diffuse_component = effective_color * diffuse * light_dot_normal
+        reflect_vector = -light_vector.reflect(normal: normal_vector)
+        reflect_dot_eye = reflect_vector.dot(eye_vector)
+
+        if reflect_dot_eye <= 0
+          specular_component = Color.black
+        else
+          factor = reflect_dot_eye**shininess
+          specular_component = light.intensity * specular * factor
+        end
+      end
+
+      ambient_component + diffuse_component + specular_component
+    end
   end
 end
