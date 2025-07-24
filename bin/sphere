@@ -8,7 +8,6 @@ require_relative '../lib/ray_tracer'
 CANVAS_SIZE = 100
 WALL_SIZE = 7.0
 WALL_Z = 10
-COLOR = RayTracer::Color.new(1, 0.2, 1)
 
 canvas = RayTracer::Canvas.new(width: CANVAS_SIZE, height: CANVAS_SIZE)
 ray_origin = RayTracer::Point.new(0, 0, -5)
@@ -17,7 +16,7 @@ half = WALL_SIZE / 2
 
 # NOTE: Create sphere.
 sphere = RayTracer::Sphere.new
-sphere.material.color = COLOR
+sphere.material.color = RayTracer::Color.new(1, 0.2, 1)
 
 # NOTE: Create light.
 light_position = RayTracer::Point.new(-10, 10, -10)
@@ -50,4 +49,4 @@ CANVAS_SIZE.times do |row|
 end
 
 # NOTE: Save the canvas.
-File.open('tmp/silhouette.ppm', 'w') { |f| f << canvas.to_ppm }
+File.open('tmp/sphere.ppm', 'w') { |f| f << canvas.to_ppm }
