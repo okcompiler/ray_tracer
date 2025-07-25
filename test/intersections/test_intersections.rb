@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../test_helper'
+require 'test_helper'
 
 class TestIntersections < Minitest::Test
   def test_aggregating_intersections

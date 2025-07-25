@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../test_helper'
+require 'test_helper'
 
 class TestSphereRayIntersections < Minitest::Test
   def test_a_ray_intersects_a_sphere_at_two_points

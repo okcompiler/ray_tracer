@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../test_helper'
+require 'test_helper'
 
 class TestMatrixOperations < Minitest::Test
   def test_multiplying_two_4x4_matrices

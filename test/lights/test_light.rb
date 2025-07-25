@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../test_helper'
+require 'test_helper'
 
 class TestLight < Minitest::Test
   def test_a_point_light_has_a_position_and_intensity

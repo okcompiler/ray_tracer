@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../test_helper'
+require 'test_helper'
 
 class TestPoint < Minitest::Test
   def test_a_point_has_an_x_component

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../test_helper'
+require 'test_helper'
 
 class TestColor < Minitest::Test
   def test_a_color_has_a_red_component

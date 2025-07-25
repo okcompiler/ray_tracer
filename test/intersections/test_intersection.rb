@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../test_helper'
+require 'test_helper'
 
 class TestIntersection < Minitest::Test
   def test_an_intersection_encapsulates_time_and_object
