@@ -5,7 +5,6 @@ source 'https://rubygems.org'
 # Specify your gem's dependencies in foo_test.gemspec
 gemspec
 
-# TODO: Which of these gems go in gemspec?
 gem 'irb'
 gem 'minitest', require: false
 gem 'minitest-rg', require: false
