@@ -14,7 +14,9 @@ module RayTracer
       def ==(other)
         return false unless other.is_a?(self.class)
 
-        tuple.zip(other.tuple).all? { within_delta?(it.first, it.last) }
+        tuple.zip(other.tuple).all? do |attribute_pair|
+          within_delta?(attribute_pair.first, attribute_pair.last)
+        end
       end
       alias eql? ==
 
@@ -25,7 +27,9 @@ module RayTracer
       end
 
       def -(other)
-        self.class.new(*tuple.zip(other.tuple).map { it.reduce(:-) })
+        self.class.new(
+          *tuple.zip(other.tuple).map { |attribute_pair| attribute_pair.reduce(:-) }
+        )
       end
 
       def *(other)
@@ -43,7 +47,7 @@ module RayTracer
         raise TypeError unless obj.is_a?(type)
       end
 
-      def multiply_scalar(other) = tuple.map { it * other }
+      def multiply_scalar(other) = tuple.map { |attribute| attribute * other }
     end
   end
 end

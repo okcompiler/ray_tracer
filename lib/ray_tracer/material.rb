@@ -26,7 +26,9 @@ module RayTracer
     def ==(other)
       return false unless other.is_a?(self.class)
 
-      to_a.zip(other.to_a).all? { it.first == it.last }
+      to_a.zip(other.to_a).all? do |attribute_pair|
+        attribute_pair.first == attribute_pair.last
+      end
     end
     alias eql? ==
 

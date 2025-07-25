@@ -41,15 +41,17 @@ module RayTracer
       end
 
       def magnitude
-        @magnitude ||= Math.sqrt(tuple.map { it**2 }.sum)
+        @magnitude ||= Math.sqrt(tuple.map { |attribute| attribute**2 }.sum)
       end
 
       def normalize
-        self.class.new(*tuple.map { it / magnitude })
+        self.class.new(
+          *tuple.map { |attribute| attribute / magnitude }
+        )
       end
 
       def dot(other)
-        tuple.zip(other.tuple).map { it.reduce(:*) }.sum
+        tuple.zip(other.tuple).map { |attribute_pair| attribute_pair.reduce(:*) }.sum
       end
 
       def cross(other) # rubocop:disable Metrics/AbcSize

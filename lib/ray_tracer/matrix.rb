@@ -99,7 +99,7 @@ module RayTracer
       alias shear shearing
 
       def transform(&block)
-        identity.tap { block.call(it) }
+        identity.tap { |identity| block.call(identity) }
       end
     end
 
@@ -160,7 +160,9 @@ module RayTracer
       return false unless other.is_a?(self.class)
       return false unless size == other.size
 
-      data.flatten.zip(other.data.flatten).all? { within_delta?(it.first, it.last) }
+      data.flatten.zip(other.data.flatten).all? do |element_pair|
+        within_delta?(element_pair.first, element_pair.last)
+      end
     end
     alias eql? ==
 
@@ -293,7 +295,7 @@ module RayTracer
 
     def build_data(args)
       result = []
-      args.each_slice(sqrt(args.count).to_i) { result << it.map(&:to_f) }
+      args.each_slice(sqrt(args.count).to_i) { |row| result << row.map(&:to_f) }
       result
     end
 

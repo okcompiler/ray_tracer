@@ -47,7 +47,9 @@ module RayTracer
       private
 
       def multiply_point(other)
-        tuple.zip(other.tuple).map { it.reduce(:*) }
+        tuple.zip(other.tuple).map do |attribute_pair|
+          attribute_pair.reduce(:*)
+        end
       end
     end
   end
