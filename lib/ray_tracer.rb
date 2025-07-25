@@ -1,17 +1,18 @@
 # frozen_string_literal: true
 
-require_relative 'ray_tracer/tuples/point'
-require_relative 'ray_tracer/tuples/vector'
-require_relative 'ray_tracer/tuples/color'
 require_relative 'ray_tracer/canvas'
 require_relative 'ray_tracer/float_utils'
-require_relative 'ray_tracer/intersections/intersection'
-require_relative 'ray_tracer/intersections/intersections'
 require_relative 'ray_tracer/light'
 require_relative 'ray_tracer/material'
 require_relative 'ray_tracer/matrix'
 require_relative 'ray_tracer/ray'
 require_relative 'ray_tracer/sphere'
+require_relative 'ray_tracer/version'
+require_relative 'ray_tracer/intersections/intersection'
+require_relative 'ray_tracer/intersections/intersections'
+require_relative 'ray_tracer/tuples/point'
+require_relative 'ray_tracer/tuples/vector'
+require_relative 'ray_tracer/tuples/color'
 
 module RayTracer
   Point  = Tuples::Point
