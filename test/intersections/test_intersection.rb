@@ -30,4 +30,31 @@ class TestIntersection < Minitest::Test
     assert_equal computations, intersection.computations
     assert_equal intersection, computations.intersection
   end
+
+  def test_precomputing_an_external_hit
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    sphere = RayTracer::Sphere.new
+    intersection = RayTracer::Intersection.new(t: 4, object: sphere)
+
+    computations = intersection.prepare_computations(ray:)
+
+    refute computations.inside
+  end
+
+  def test_precomputing_an_internal_hit
+    origin = RayTracer::Point.new(0, 0, 0)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    sphere = RayTracer::Sphere.new
+    intersection = RayTracer::Intersection.new(t: 1, object: sphere)
+
+    computations = intersection.prepare_computations(ray:)
+
+    assert_equal RayTracer::Point.new(0, 0, 1), computations.point
+    assert_equal RayTracer::Vector.new(0, 0, -1), computations.eye_vector
+    assert_equal RayTracer::Vector.new(0, 0, -1), computations.normal_vector
+    assert computations.inside
+  end
 end

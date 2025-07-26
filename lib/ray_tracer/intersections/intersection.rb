@@ -19,24 +19,33 @@ module RayTracer
 
     def prepare_computations(ray:)
       @computations ||= Computations.new(intersection: self)
-
-      @computations.point         = ray.position(t: @computations.t)
-      @computations.eye_vector    = -ray.direction
-      @computations.normal_vector = @computations.object.normal_at(world_point: @computations.point)
-
-      @computations
+      @computations.compute_for(ray:)
     end
 
     class Computations
       extend Forwardable
 
-      attr_accessor :point, :eye_vector, :normal_vector
-      attr_reader :intersection
+      attr_reader :intersection, :point, :eye_vector, :normal_vector, :inside
 
       def_delegators :intersection, :t, :object
 
       def initialize(intersection:)
         @intersection = intersection
+      end
+
+      def compute_for(ray:)
+        @point         = ray.position(t:)
+        @eye_vector    = -ray.direction
+        @normal_vector = object.normal_at(world_point: point)
+
+        if @normal_vector.dot(@eye_vector).negative?
+          @inside = true
+          @normal_vector = -@normal_vector
+        else
+          @inside = false
+        end
+
+        self
       end
     end
   end
