@@ -50,4 +50,34 @@ class TestWithDefaultWorld < Minitest::Test
     assert_in_delta 5.5, intersections[2].t
     assert_in_delta 6.0, intersections[3].t
   end
+
+  def test_shading_an_intersection
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    shape = @world.objects[0]
+    intersection = RayTracer::Intersection.new(t: 4, object: shape)
+
+    computations = intersection.prepare_computations(ray:)
+    color = @world.shade_hit(computations:)
+
+    assert_equal RayTracer::Color.new(0.38066, 0.47583, 0.2855), color
+  end
+
+  def test_shading_an_intersection_from_the_inside
+    light_position = RayTracer::Point.new(0, 0.25, 0)
+    light_intensity = RayTracer::Color.new(1, 1, 1)
+    @light = RayTracer::Light.new(position: light_position, intensity: light_intensity)
+    @world.lights = [@light]
+    origin = RayTracer::Point.new(0, 0, 0)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    shape = @world.objects[1]
+    intersection = RayTracer::Intersection.new(t: 0.5, object: shape)
+
+    computations = intersection.prepare_computations(ray:)
+    color = @world.shade_hit(computations:)
+
+    assert_equal RayTracer::Color.new(0.90498, 0.90498, 0.90498), color
+  end
 end
