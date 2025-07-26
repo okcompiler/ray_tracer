@@ -40,6 +40,12 @@ module RayTracer
       hit ? true : false
     end
 
+    def +(other)
+      raise TypeError unless other.is_a?(self.class)
+
+      self.class.new(*(list + other.list))
+    end
+
     protected
 
     attr_reader :list

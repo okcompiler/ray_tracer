@@ -36,4 +36,18 @@ class TestWithDefaultWorld < Minitest::Test
     assert_includes @world.objects, @sphere1
     assert_includes @world.objects, @sphere2
   end
+
+  def test_intersect_a_world_with_a_ray
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+
+    intersections = @world.intersect_with(ray:)
+
+    assert_equal 4, intersections.count
+    assert_in_delta 4.0, intersections[0].t
+    assert_in_delta 4.5, intersections[1].t
+    assert_in_delta 5.5, intersections[2].t
+    assert_in_delta 6.0, intersections[3].t
+  end
 end

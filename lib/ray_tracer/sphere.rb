@@ -19,6 +19,8 @@ module RayTracer
       object_id
     end
 
+    # TODO: This might be an "Intersectable" duck type. Might be extractable to
+    # a module or something else.
     def intersect_with(ray:)
       transformed_ray = ray.transform(matrix: transform.inverse)
 
