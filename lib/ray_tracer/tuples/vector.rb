@@ -54,7 +54,7 @@ module RayTracer
         tuple.zip(other.tuple).map { |attribute_pair| attribute_pair.reduce(:*) }.sum
       end
 
-      def cross(other) # rubocop:disable Metrics/AbcSize
+      def cross(other)
         self.class.new(
           (y * other.z) - (z * other.y),
           (z * other.x) - (x * other.z),
