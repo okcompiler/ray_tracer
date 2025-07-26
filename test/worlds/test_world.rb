@@ -80,4 +80,38 @@ class TestWithDefaultWorld < Minitest::Test
 
     assert_equal RayTracer::Color.new(0.90498, 0.90498, 0.90498), color
   end
+
+  def test_the_color_when_a_ray_misses
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 1, 0)
+    ray = RayTracer::Ray.new(origin:, direction:)
+
+    color = @world.color_at(ray:)
+
+    assert_equal RayTracer::Color.black, color
+  end
+
+  def test_the_color_when_a_ray_hits
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+
+    color = @world.color_at(ray:)
+
+    assert_equal RayTracer::Color.new(0.38066, 0.47583, 0.2855), color
+  end
+
+  def test_the_color_with_an_intersection_behind_the_ray
+    outer = @world.objects[0]
+    outer.material.ambient = 1
+    inner = @world.objects[1]
+    inner.material.ambient = 1
+    origin = RayTracer::Point.new(0, 0, 0.75)
+    direction = RayTracer::Vector.new(0, 0, -1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+
+    color = @world.color_at(ray:)
+
+    assert_equal inner.material.color, color
+  end
 end

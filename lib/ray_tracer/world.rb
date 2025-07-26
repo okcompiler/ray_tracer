@@ -25,5 +25,13 @@ module RayTracer
         )
       end.reduce(:+)
     end
+
+    def color_at(ray:)
+      intersections = intersect_with(ray:)
+
+      return Color.black unless intersections.hit?
+
+      shade_hit(computations: intersections.hit.prepare_computations(ray:))
+    end
   end
 end
