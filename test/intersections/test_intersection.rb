@@ -11,4 +11,23 @@ class TestIntersection < Minitest::Test
     assert_in_delta 3.5, intersection.t, DELTA
     assert_equal sphere, intersection.object
   end
+
+  def test_precomputing_the_state_of_an_intersection
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    sphere = RayTracer::Sphere.new
+    intersection = RayTracer::Intersection.new(t: 4, object: sphere)
+
+    computations = intersection.prepare_computations(ray:)
+
+    assert_instance_of RayTracer::Intersection::Computations, computations
+    assert_equal intersection.t, computations.t
+    assert_equal intersection.object, computations.object
+    assert_equal RayTracer::Point.new(0, 0, -1), computations.point
+    assert_equal RayTracer::Vector.new(0, 0, -1), computations.eye_vector
+    assert_equal RayTracer::Vector.new(0, 0, -1), computations.normal_vector
+    assert_equal computations, intersection.computations
+    assert_equal intersection, computations.intersection
+  end
 end
