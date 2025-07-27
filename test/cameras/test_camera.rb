@@ -37,4 +37,44 @@ class TestCamera < Minitest::Test
 
     assert_in_delta 0.01, camera.pixel_size, DELTA
   end
+
+  def test_constructing_a_ray_through_the_center_of_the_canvas
+    horizontal_size = 201
+    vertical_size   = 101
+    field_of_view   = PI / 2
+
+    camera = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+
+    ray = camera.ray_for_pixel(x: 100, y: 50)
+
+    assert_equal RayTracer::Point.origin, ray.origin
+    assert_equal RayTracer::Vector.new(0, 0, -1), ray.direction
+  end
+
+  def test_constructing_a_ray_through_a_corner_of_the_canvas
+    horizontal_size = 201
+    vertical_size   = 101
+    field_of_view   = PI / 2
+
+    camera = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+
+    ray = camera.ray_for_pixel(x: 0, y: 0)
+
+    assert_equal RayTracer::Point.origin, ray.origin
+    assert_equal RayTracer::Vector.new(0.66519, 0.33259, -0.66851), ray.direction
+  end
+
+  def test_constructing_a_ray_when_the_camera_is_transformed
+    horizontal_size = 201
+    vertical_size   = 101
+    field_of_view   = PI / 2
+
+    camera = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+    camera.transform = RayTracer::Matrix.rotate_y(radians: PI / 4) * RayTracer::Matrix.translate(y: -2, z: 5)
+
+    ray = camera.ray_for_pixel(x: 100, y: 50)
+
+    assert_equal RayTracer::Point.new(0, 2, -5), ray.origin
+    assert_equal RayTracer::Vector.new(sqrt(2) / 2, 0, -sqrt(2) / 2), ray.direction
+  end
 end

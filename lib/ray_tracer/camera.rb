@@ -4,11 +4,8 @@ module RayTracer
   class Camera
     include Math
 
-    attr_reader :horizontal_size,
-                :vertical_size,
-                :field_of_view,
-                :transform,
-                :pixel_size
+    attr_accessor :transform
+    attr_reader :horizontal_size, :vertical_size, :field_of_view, :pixel_size
 
     def initialize(horizontal_size:, vertical_size:, field_of_view:, transform: Matrix.identity)
       @horizontal_size = horizontal_size
@@ -29,5 +26,23 @@ module RayTracer
 
       @pixel_size = (@half_width * 2) / @horizontal_size
     end
+
+    def ray_for_pixel(x:, y:)
+      x_offset = (x + 0.5) * pixel_size
+      y_offset = (y + 0.5) * pixel_size
+
+      world_x = half_width - x_offset
+      world_y = half_height - y_offset
+
+      pixel = transform.inverse * Point.new(world_x, world_y, -1)
+      origin = transform.inverse * Point.origin
+      direction = (pixel - origin).normalize
+
+      Ray.new(origin:, direction:)
+    end
+
+    private
+
+    attr_reader :half_width, :half_height
   end
 end
