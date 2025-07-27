@@ -101,6 +101,21 @@ module RayTracer
       def transform(&block)
         identity.tap { |identity| block.call(identity) }
       end
+
+      def view_transform(from:, to:, up:)
+        forward = (to - from).normalize
+        left    = forward.cross(up.normalize)
+        true_up = left.cross(forward)
+
+        orientation = Matrix.new(
+          left.x,     left.y,     left.z,     0,
+          true_up.x,  true_up.y,  true_up.z,  0,
+          -forward.x, -forward.y, -forward.z, 0,
+          0,          0,          0,          1
+        )
+
+        orientation * translation(x: -from.x, y: -from.y, z: -from.z)
+      end
     end
 
     attr_reader :data

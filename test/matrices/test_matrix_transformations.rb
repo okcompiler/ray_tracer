@@ -176,4 +176,49 @@ class TestMatrixTransformations < Minitest::Test
 
     assert_equal RayTracer::Point.new(15, 0, 7), transform * point
   end
+
+  def test_the_transformation_matrix_for_the_default_orientation
+    from = RayTracer::Point.new(0, 0, 0)
+    to = RayTracer::Point.new(0, 0, -1)
+    up = RayTracer::Vector.new(0, 1, 0)
+
+    transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+    assert_equal RayTracer::Matrix.identity, transform
+  end
+
+  def test_a_view_transformation_matrix_looking_in_the_positive_z_direction
+    from = RayTracer::Point.new(0, 0, 0)
+    to = RayTracer::Point.new(0, 0, 1)
+    up = RayTracer::Vector.new(0, 1, 0)
+
+    transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+    assert_equal RayTracer::Matrix.scaling(x: -1, z: -1), transform
+  end
+
+  def test_the_view_transformation_moves_the_world
+    from = RayTracer::Point.new(0, 0, 8)
+    to = RayTracer::Point.new(0, 0, 0)
+    up = RayTracer::Vector.new(0, 1, 0)
+
+    transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+    assert_equal RayTracer::Matrix.translation(z: -8), transform
+  end
+
+  def test_an_arbitrary_view_transformation
+    from = RayTracer::Point.new(1, 3, 2)
+    to = RayTracer::Point.new(4, -2, 8)
+    up = RayTracer::Vector.new(1, 1, 0)
+
+    transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+    assert_equal RayTracer::Matrix.new(
+      -0.50709, 0.50709, 0.67612, -2.36643,
+      0.76772, 0.60609, 0.12122, -2.82843,
+      -0.35857, 0.59761, -0.71714, 0.00000,
+      0.00000, 0.00000, 0.00000, 1.00000
+    ), transform
+  end
 end
