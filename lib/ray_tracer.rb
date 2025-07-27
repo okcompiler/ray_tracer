@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative 'ray_tracer/camera'
 require_relative 'ray_tracer/canvas'
 require_relative 'ray_tracer/float_utils'
 require_relative 'ray_tracer/light'
