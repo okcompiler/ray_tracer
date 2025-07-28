@@ -41,6 +41,20 @@ module RayTracer
       Ray.new(origin:, direction:)
     end
 
+    def render(world:)
+      canvas = Canvas.new(width: horizontal_size, height: vertical_size)
+
+      vertical_size.times do |y|
+        horizontal_size.times do |x|
+          ray = ray_for_pixel(x:, y:)
+          color = world.color_at(ray:)
+          canvas[x, y] = color
+        end
+      end
+
+      canvas
+    end
+
     private
 
     attr_reader :half_width, :half_height

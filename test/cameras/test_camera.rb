@@ -3,6 +3,7 @@
 require 'test_helper'
 
 class TestCamera < Minitest::Test
+  include DefaultWorldHelper
   include Math
 
   def test_constructing_a_camera
@@ -76,5 +77,25 @@ class TestCamera < Minitest::Test
 
     assert_equal RayTracer::Point.new(0, 2, -5), ray.origin
     assert_equal RayTracer::Vector.new(sqrt(2) / 2, 0, -sqrt(2) / 2), ray.direction
+  end
+
+  def test_rendering_a_world_with_a_camera
+    DefaultWorldHelper.setup
+
+    horizontal_size = 11
+    vertical_size   = 11
+    field_of_view   = PI / 2
+
+    camera = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+
+    from = RayTracer::Point.new(0, 0, -5)
+    to = RayTracer::Point.origin
+    up = RayTracer::Vector.new(0, 1, 0)
+
+    camera.transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+    canvas = camera.render(world: @world)
+
+    assert_equal RayTracer::Color.new(0.38066, 0.47583, 0.2855), canvas.pixel_at(5, 5)
   end
 end

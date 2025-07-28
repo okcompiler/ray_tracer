@@ -25,6 +25,7 @@ module RayTracer
     def [](x, y)
       pixels[(y * width) + x]
     end
+    alias pixel_at []
 
     def []=(x, y, value)
       if out_of_bounds?(x:, y:)
