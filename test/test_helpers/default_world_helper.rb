@@ -15,9 +15,8 @@ module DefaultWorldHelper
     @sphere2.transform = RayTracer::Matrix.scaling(x: 0.5, y: 0.5, z: 0.5)
 
     @world = RayTracer::World.new
-    @world.objects << @sphere1
-    @world.objects << @sphere2
-    @world.lights  << @light
+    @world.add_objects(@sphere1, @sphere2)
+    @world.add_lights(@light)
   end
   module_function :setup
 end

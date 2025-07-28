@@ -9,6 +9,14 @@ module RayTracer
       @lights  = []
     end
 
+    def add_objects(*args)
+      objects.concat(args)
+    end
+
+    def add_lights(*args)
+      lights.concat(args)
+    end
+
     # TODO: This might be an "Intersectable" duck type. Might be extractable to
     # a module or something else.
     def intersect_with(ray:)
