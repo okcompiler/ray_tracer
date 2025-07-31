@@ -1,0 +1,107 @@
+#!/usr/bin/env ruby
+
+# frozen_string_literal: true
+
+require_relative '../lib/ray_tracer'
+
+# NOTE: Set-up spheres.
+wall                   = RayTracer::Sphere.new
+wall.material          = RayTracer::Material.new
+wall.material.color    = RayTracer::Color.new(1, 0.9, 0.9)
+wall.material.specular = 0
+wall.transform         = RayTracer::Matrix
+                         .scale(x: 20, y: 0.01, z: 20)
+                         .rotate_x(radians: Math::PI / 2)
+                         .translate(z: 5)
+
+body                   = RayTracer::Sphere.new
+body.material          = RayTracer::Material.new
+body.material.color    = RayTracer::Color.new(0, 0.75, 0.5)
+body.material.diffuse  = 0.7
+body.material.specular = 0.3
+body.transform         = RayTracer::Matrix
+                         .scale(x: 0.5, y: 0.5, z: 0.5)
+                         .translate(z: -1)
+
+head                   = RayTracer::Sphere.new
+head.material          = RayTracer::Material.new
+head.material.color    = RayTracer::Color.new(0, 0.5, 0.75)
+head.material.diffuse  = 0.7
+head.material.specular = 0.3
+head.transform         = RayTracer::Matrix
+                         .scale(x: 0.75, y: 0.5, z: 0.75)
+                         .translate(x: 0.75, y: 0.5, z: -0.1)
+
+thumb                   = RayTracer::Sphere.new
+thumb.material          = RayTracer::Material.new
+thumb.material.color    = RayTracer::Color.red
+thumb.material.diffuse  = 0.7
+thumb.material.specular = 0.3
+thumb.transform         = RayTracer::Matrix
+                          .scale(x: 0.5, y: 0.15, z: 0.15)
+                          .rotate_z(radians: Math::PI / 2)
+                          .translate(x: 0.5, y: 0.8, z: -1)
+
+index                   = RayTracer::Sphere.new
+index.material          = RayTracer::Material.new
+index.material.color    = RayTracer::Color.red
+index.material.diffuse  = 0.7
+index.material.specular = 0.3
+index.transform         = RayTracer::Matrix
+                          .scale(x: 0.5, y: 0.15, z: 0.15)
+                          .translate(x: 1.25, y: 0.5, z: -0.75)
+
+middle                   = RayTracer::Sphere.new
+middle.material          = RayTracer::Material.new
+middle.material.color    = RayTracer::Color.red
+middle.material.diffuse  = 0.7
+middle.material.specular = 0.3
+middle.transform         = RayTracer::Matrix
+                           .scale(x: 0.5, y: 0.15, z: 0.15)
+                           .translate(x: 1.4, y: 0.3, z: -0.65)
+
+ring                   = RayTracer::Sphere.new
+ring.material          = RayTracer::Material.new
+ring.material.color    = RayTracer::Color.red
+ring.material.diffuse  = 0.7
+ring.material.specular = 0.3
+ring.transform         = RayTracer::Matrix
+                         .scale(x: 0.5, y: 0.15, z: 0.15)
+                         .translate(x: 1.5, y: 0.2, z: -0.6)
+
+pinky                   = RayTracer::Sphere.new
+pinky.material          = RayTracer::Material.new
+pinky.material.color    = RayTracer::Color.red
+pinky.material.diffuse  = 0.7
+pinky.material.specular = 0.3
+pinky.transform         = RayTracer::Matrix
+                          .scale(x: 0.5, y: 0.15, z: 0.15)
+                          .translate(x: 1.25, y: 0.5, z: -0.75)
+                          .rotate_z(radians: -Math::PI / 8)
+
+# NOTE: Create light.
+light_position  = RayTracer::Point.new(0, 0, -10)
+light_intensity = RayTracer::Color.white
+light           = RayTracer::Light.new(position: light_position, intensity: light_intensity)
+
+# NOTE: Set-up world.
+world = RayTracer::World.new
+world.add_objects(wall, body, head, thumb, index, middle, ring, pinky)
+world.add_lights(light)
+
+# NOTE: Set-up camera.
+horizontal_size  = 800
+vertical_size    = 400
+field_of_view    = Math::PI / 4
+camera           = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+from             = RayTracer::Point.new(4, 0, -6)
+to               = RayTracer::Point.new(1, 0.5, 0)
+up               = RayTracer::Vector.new(0, 1, 0)
+camera.transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+puts "Resolution: #{horizontal_size}px wide, #{vertical_size}px high"
+
+canvas = camera.render(world:)
+
+# NOTE: Save the canvas.
+File.open('tmp/shadows.ppm', 'w') { |f| f << canvas.to_ppm }
