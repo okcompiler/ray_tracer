@@ -25,7 +25,12 @@ module RayTracer
     class Computations
       extend Forwardable
 
-      attr_reader :intersection, :point, :eye_vector, :normal_vector, :inside
+      attr_reader :intersection,
+                  :point,
+                  :eye_vector,
+                  :normal_vector,
+                  :inside,
+                  :over_point
 
       def_delegators :intersection, :t, :object
 
@@ -44,6 +49,8 @@ module RayTracer
         else
           @inside = false
         end
+
+        @over_point = @point + (@normal_vector * FloatUtils::DELTA)
 
         self
       end

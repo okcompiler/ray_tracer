@@ -57,4 +57,18 @@ class TestIntersection < Minitest::Test
     assert_equal RayTracer::Vector.new(0, 0, -1), computations.normal_vector
     assert computations.inside
   end
+
+  def test_precomputing_an_over_point_offset_for_a_hit_to_prevent_self_shadowing
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    sphere = RayTracer::Sphere.new
+    sphere.transform = RayTracer::Matrix.translation(z: 1)
+    intersection = RayTracer::Intersection.new(t: 5, object: sphere)
+
+    computations = intersection.prepare_computations(ray:)
+
+    assert_operator(-RayTracer::FloatUtils::DELTA / 2, :>, computations.over_point.z)
+    assert_operator(computations.point.z, :>, computations.over_point.z)
+  end
 end

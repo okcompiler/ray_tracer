@@ -37,10 +37,13 @@ module RayTracer
     def to_a = [color, ambient, diffuse, specular, shininess]
 
     # NOTE: This method uses the Phong reflection model.
-    def lighting(light:, position:, eye_vector:, normal_vector:)
+    def lighting(light:, position:, eye_vector:, normal_vector:, in_shadow: false)
       effective_color = color * light.intensity
       light_vector = (light.position - position).normalize
       ambient_component = effective_color * ambient
+
+      return ambient_component if in_shadow
+
       light_dot_normal = light_vector.dot(normal_vector)
 
       if light_dot_normal.negative?

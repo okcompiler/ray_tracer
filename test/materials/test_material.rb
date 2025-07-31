@@ -84,10 +84,26 @@ class TestMaterialLighting < Minitest::Test
 
     light = RayTracer::Light.new(
       position: RayTracer::Point.new(0, 0, 10),
-      intensity: RayTracer::Color.new(1, 1, 1)
+      intensity: RayTracer::Color.white
     )
 
     result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+
+    assert_equal RayTracer::Color.new(0.1, 0.1, 0.1), result
+  end
+
+  def test_lighting_with_the_surface_in_shadow
+    eye_vector = RayTracer::Vector.new(0, 0, -1)
+    normal_vector = RayTracer::Vector.new(0, 0, -1)
+
+    light = RayTracer::Light.new(
+      position: RayTracer::Point.new(0, 0, -10),
+      intensity: RayTracer::Color.white
+    )
+
+    in_shadow = true
+
+    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:, in_shadow:)
 
     assert_equal RayTracer::Color.new(0.1, 0.1, 0.1), result
   end

@@ -8,5 +8,10 @@ module RayTracer
       @position = position
       @intensity = intensity
     end
+
+    def shadow_ray_from(point:)
+      vector = position - point
+      [Ray.new(origin: point, direction: vector.normalize), vector.magnitude]
+    end
   end
 end

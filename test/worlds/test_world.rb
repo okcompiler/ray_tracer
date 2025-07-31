@@ -9,6 +9,32 @@ class TestWorld < Minitest::Test
     assert_empty world.objects
     assert_empty world.lights
   end
+
+  def test_shading_an_intersection_in_shadow
+    light_position = RayTracer::Point.new(0, 0, -10)
+    light_intensity = RayTracer::Color.white
+    light = RayTracer::Light.new(position: light_position, intensity: light_intensity)
+
+    sphere1 = RayTracer::Sphere.new
+
+    sphere2 = RayTracer::Sphere.new
+    sphere2.transform = RayTracer::Matrix.translation(z: 10)
+
+    world = RayTracer::World.new
+    world.add_objects(sphere1, sphere2)
+    world.add_lights(light)
+
+    origin = RayTracer::Point.new(0, 0, 5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+
+    intersection = RayTracer::Intersection.new(t: 4, object: sphere2)
+
+    computations = intersection.prepare_computations(ray:)
+    color = world.shade_hit(computations:)
+
+    assert_equal RayTracer::Color.new(0.1, 0.1, 0.1), color
+  end
 end
 
 class TestWithDefaultWorld < Minitest::Test
@@ -55,7 +81,7 @@ class TestWithDefaultWorld < Minitest::Test
 
   def test_shading_an_intersection_from_the_inside
     light_position = RayTracer::Point.new(0, 0.25, 0)
-    light_intensity = RayTracer::Color.new(1, 1, 1)
+    light_intensity = RayTracer::Color.white
     @light = RayTracer::Light.new(position: light_position, intensity: light_intensity)
     @world.lights = [@light]
     origin = RayTracer::Point.new(0, 0, 0)
@@ -102,5 +128,29 @@ class TestWithDefaultWorld < Minitest::Test
     color = @world.color_at(ray:)
 
     assert_equal inner.material.color, color
+  end
+
+  def test_there_is_no_shadow_when_nothing_is_collinear_with_point_and_light
+    point = RayTracer::Point.new(0, 10, 0)
+
+    refute @world.shadowed_at?(point:, light: @light)
+  end
+
+  def test_the_shadow_when_an_object_is_between_the_point_and_the_light
+    point = RayTracer::Point.new(10, -10, 10)
+
+    assert @world.shadowed_at?(point:, light: @light)
+  end
+
+  def test_there_is_no_shadow_when_an_object_is_behind_the_light
+    point = RayTracer::Point.new(-20, 20, -20)
+
+    refute @world.shadowed_at?(point:, light: @light)
+  end
+
+  def test_there_is_no_shadow_when_an_object_is_behind_the_point
+    point = RayTracer::Point.new(-2, 2, -2)
+
+    refute @world.shadowed_at?(point:, light: @light)
   end
 end

@@ -27,9 +27,10 @@ module RayTracer
       lights.map do |light|
         computations.object.material.lighting(
           light:,
-          position: computations.point,
+          position: computations.over_point,
           eye_vector: computations.eye_vector,
-          normal_vector: computations.normal_vector
+          normal_vector: computations.normal_vector,
+          in_shadow: shadowed_at?(point: computations.over_point, light:)
         )
       end.reduce(:+)
     end
@@ -40,6 +41,14 @@ module RayTracer
       return Color.black unless intersections.hit?
 
       shade_hit(computations: intersections.hit.prepare_computations(ray:))
+    end
+
+    def shadowed_at?(point:, light:)
+      # NOTE: Not sure how this will work with multiple light sources.
+      ray, magnitude = light.shadow_ray_from(point:)
+      intersections = intersect_with(ray:)
+
+      intersections.hit? && intersections.hit.t < magnitude
     end
   end
 end
