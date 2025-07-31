@@ -1,0 +1,99 @@
+#!/usr/bin/env ruby
+
+# frozen_string_literal: true
+
+require 'ruby-prof'
+require_relative '../lib/ray_tracer'
+
+# NOTE: Set-up RubyProf.
+GC.disable
+profile = RubyProf::Profile.new
+profile.start
+
+# NOTE: Set-up spheres.
+floor                   = RayTracer::Sphere.new
+floor.material          = RayTracer::Material.new
+floor.material.color    = RayTracer::Color.new(1, 0.9, 0.9)
+floor.material.specular = 0
+floor.transform         = RayTracer::Matrix.scale(x: 10, y: 0.01, z: 10)
+
+left_wall           = RayTracer::Sphere.new
+left_wall.material  = floor.material
+left_wall.transform = RayTracer::Matrix
+                      .scale(x: 10, y: 0.01, z: 10)
+                      .rotate_x(radians: Math::PI / 2)
+                      .rotate_y(radians: -Math::PI / 4)
+                      .translate(z: 5)
+
+right_wall           = RayTracer::Sphere.new
+right_wall.material  = floor.material
+right_wall.transform = RayTracer::Matrix
+                       .scale(x: 10, y: 0.01, z: 10)
+                       .rotate_x(radians: Math::PI / 2)
+                       .rotate_y(radians: Math::PI / 4)
+                       .translate(z: 5)
+
+middle_sphere                   = RayTracer::Sphere.new
+middle_sphere.material          = RayTracer::Material.new
+middle_sphere.material.color    = RayTracer::Color.new(0.1, 1, 0.5)
+middle_sphere.material.diffuse  = 0.7
+middle_sphere.material.specular = 0.3
+middle_sphere.transform         = RayTracer::Matrix.translate(x: -0.5, y: 1, z: 0.5)
+
+right_sphere                   = RayTracer::Sphere.new
+right_sphere.material          = RayTracer::Material.new
+right_sphere.material.color    = RayTracer::Color.new(0.5, 1, 0.1)
+right_sphere.material.diffuse  = 0.7
+right_sphere.material.specular = 0.3
+right_sphere.transform         = RayTracer::Matrix
+                                 .scale(x: 0.5, y: 0.5, z: 0.5)
+                                 .translate(x: 1.5, y: 0.5, z: -0.5)
+
+left_sphere                   = RayTracer::Sphere.new
+left_sphere.material          = RayTracer::Material.new
+left_sphere.material.color    = RayTracer::Color.new(1, 0.8, 0.1)
+left_sphere.material.diffuse  = 0.7
+left_sphere.material.specular = 0.3
+left_sphere.transform         = RayTracer::Matrix
+                                .scale(x: 0.33, y: 0.33, z: 0.33)
+                                .translate(x: -1.5, y: 0.33, z: -0.75)
+
+# NOTE: Create light.
+light_position  = RayTracer::Point.new(-10, 10, -10)
+light_intensity = RayTracer::Color.white
+light           = RayTracer::Light.new(position: light_position, intensity: light_intensity)
+
+# NOTE: Set-up world.
+world = RayTracer::World.new
+world.add_objects(floor, left_wall, right_wall, middle_sphere, right_sphere, left_sphere)
+world.add_lights(light)
+
+# NOTE: Set-up camera.
+horizontal_size  = 200
+vertical_size    = 100
+field_of_view    = Math::PI / 3
+camera           = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+from             = RayTracer::Point.new(0, 1.5, -5)
+to               = RayTracer::Point.new(0, 1, 0)
+up               = RayTracer::Vector.new(0, 1, 0)
+camera.transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+puts "Resolution: #{horizontal_size}px wide, #{vertical_size}px high"
+
+# NOTE: Render the scene with the camera.
+# Benchmarks (horizontal_size x vertical_size):
+#  50 x 25,    7-9s
+# 100 x 50,     30s
+# 200 x 100,  2m10s
+# 400 x 200,  8m32s
+# 800 x 400, 36m14s
+
+canvas = camera.render(world:)
+
+# NOTE: Save the canvas.
+File.open('tmp/rubyprof.ppm', 'w') { |f| f << canvas.to_ppm }
+
+# NOTE: Output RubyProf results.
+result = profile.stop
+printer = RubyProf::FlatPrinter.new(result)
+printer.print(File.open('tmp/camera_profile.txt', 'w+'))
