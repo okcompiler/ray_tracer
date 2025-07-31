@@ -20,7 +20,7 @@ sphere.material.color = RayTracer::Color.new(1, 0.2, 1)
 
 # NOTE: Create light.
 light_position = RayTracer::Point.new(-10, 10, -10)
-light_intensity = RayTracer::Color.new(1, 1, 1)
+light_intensity = RayTracer::Color.white
 light = RayTracer::Light.new(position: light_position, intensity: light_intensity)
 
 CANVAS_SIZE.times do |row|

@@ -28,7 +28,7 @@ class TestMaterialLighting < Minitest::Test
 
     light = RayTracer::Light.new(
       position: RayTracer::Point.new(0, 0, -10),
-      intensity: RayTracer::Color.new(1, 1, 1)
+      intensity: RayTracer::Color.white
     )
 
     result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
@@ -42,12 +42,12 @@ class TestMaterialLighting < Minitest::Test
 
     light = RayTracer::Light.new(
       position: RayTracer::Point.new(0, 0, -10),
-      intensity: RayTracer::Color.new(1, 1, 1)
+      intensity: RayTracer::Color.white
     )
 
     result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
 
-    assert_equal RayTracer::Color.new(1, 1, 1), result
+    assert_equal RayTracer::Color.white, result
   end
 
   def test_lighting_with_the_eye_opposite_the_surface_light_offset_45_degrees
@@ -56,7 +56,7 @@ class TestMaterialLighting < Minitest::Test
 
     light = RayTracer::Light.new(
       position: RayTracer::Point.new(0, 10, -10),
-      intensity: RayTracer::Color.new(1, 1, 1)
+      intensity: RayTracer::Color.white
     )
 
     result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
@@ -70,7 +70,7 @@ class TestMaterialLighting < Minitest::Test
 
     light = RayTracer::Light.new(
       position: RayTracer::Point.new(0, 10, -10),
-      intensity: RayTracer::Color.new(1, 1, 1)
+      intensity: RayTracer::Color.white
     )
 
     result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)

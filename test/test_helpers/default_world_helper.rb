@@ -3,7 +3,7 @@
 module DefaultWorldHelper
   def setup
     light_position = RayTracer::Point.new(-10, 10, -10)
-    light_intensity = RayTracer::Color.new(1, 1, 1)
+    light_intensity = RayTracer::Color.white
     @light = RayTracer::Light.new(position: light_position, intensity: light_intensity)
 
     @sphere1 = RayTracer::Sphere.new
