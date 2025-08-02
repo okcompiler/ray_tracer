@@ -1,0 +1,66 @@
+#!/usr/bin/env ruby
+
+# frozen_string_literal: true
+
+require_relative '../lib/ray_tracer'
+
+# NOTE: Set-up spheres.
+floor                   = RayTracer::Plane.new
+floor.material.color    = RayTracer::Color.new(1, 0.9, 0.9)
+floor.material.specular = 0
+floor.transform         = RayTracer::Matrix.translate(y: 1)
+
+middle_sphere                   = RayTracer::Sphere.new
+middle_sphere.material.color    = RayTracer::Color.new(0.1, 1, 0.5)
+middle_sphere.material.diffuse  = 0.7
+middle_sphere.material.specular = 0.3
+middle_sphere.transform         = RayTracer::Matrix
+                                  .scale(x: 0.5, y: 0.25, z: 0.5)
+                                  .translate(x: -0.5, y: 1.0, z: 0.5)
+
+right_sphere                   = RayTracer::Sphere.new
+right_sphere.material.color    = RayTracer::Color.new(0.5, 1, 0.1)
+right_sphere.material.diffuse  = 0.7
+right_sphere.material.specular = 0.3
+right_sphere.transform         = RayTracer::Matrix
+                                 .scale(x: 0.5, y: 0.5, z: 0.5)
+                                 .translate(x: 1.5, y: 1.0, z: -0.5)
+
+left_sphere                   = RayTracer::Sphere.new
+left_sphere.material.color    = RayTracer::Color.new(1, 0.8, 0.1)
+left_sphere.material.diffuse  = 0.7
+left_sphere.material.specular = 0.3
+left_sphere.transform         = RayTracer::Matrix
+                                .scale(x: 0.33, y: 0.33, z: 0.33)
+                                .translate(x: -1.5, y: 0.83, z: -0.75)
+
+# NOTE: Create lights.
+light_position1  = RayTracer::Point.new(-10, 10, -10)
+light_intensity1 = RayTracer::Color.white
+light1           = RayTracer::Light.new(position: light_position1, intensity: light_intensity1)
+light_position2  = RayTracer::Point.new(10, 10, -10)
+light_intensity2 = RayTracer::Color.red
+light2           = RayTracer::Light.new(position: light_position2, intensity: light_intensity2)
+
+# NOTE: Set-up world.
+world = RayTracer::World.new
+world.add_objects(floor, middle_sphere, right_sphere, left_sphere)
+world.add_lights(light1, light2)
+
+# NOTE: Set-up camera.
+horizontal_size  = 200
+vertical_size    = 100
+field_of_view    = Math::PI / 3
+camera           = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+from             = RayTracer::Point.new(0, 2.5, -5)
+to               = RayTracer::Point.new(0, 2, 0)
+up               = RayTracer::Vector.new(0, 1, 0)
+camera.transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+puts "Resolution: #{horizontal_size}px wide, #{vertical_size}px high"
+
+# NOTE: Render the scene with the camera.
+canvas = camera.render(world:)
+
+# NOTE: Save the canvas.
+File.open('tmp/plane.ppm', 'w') { |f| f << canvas.to_ppm }
