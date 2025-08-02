@@ -12,6 +12,7 @@ require_relative 'ray_tracer/world'
 require_relative 'ray_tracer/intersections/intersection'
 require_relative 'ray_tracer/intersections/intersections'
 require_relative 'ray_tracer/shapes/base_shape'
+require_relative 'ray_tracer/shapes/plane'
 require_relative 'ray_tracer/shapes/sphere'
 require_relative 'ray_tracer/tuples/point'
 require_relative 'ray_tracer/tuples/vector'
@@ -23,4 +24,5 @@ module RayTracer
   Color  = Tuples::Color
 
   Sphere = Shapes::Sphere
+  Plane  = Shapes::Plane
 end
