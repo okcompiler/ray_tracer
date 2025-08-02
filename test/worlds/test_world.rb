@@ -41,11 +41,6 @@ class TestWithDefaultWorld < Minitest::Test
   include DefaultWorldHelper
   include Math
 
-  def setup
-    super
-    DefaultWorldHelper.setup
-  end
-
   def test_the_default_world
     assert_equal @light, @world.lights.first
     assert_includes @world.objects, @sphere1

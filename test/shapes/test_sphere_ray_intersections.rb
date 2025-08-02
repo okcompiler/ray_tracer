@@ -6,10 +6,10 @@ class TestSphereRayIntersections < Minitest::Test
   def test_a_ray_intersects_a_sphere_at_two_points
     origin = RayTracer::Point.new(0, 0, -5)
     direction = RayTracer::Vector.new(0, 0, 1)
-    ray = RayTracer::Ray.new(origin:, direction:)
+    local_ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
 
-    intersections = sphere.intersect_with(ray:)
+    intersections = sphere.local_intersect_with(local_ray:)
 
     assert_instance_of RayTracer::Intersections, intersections
     assert_equal 2, intersections.count
@@ -22,10 +22,10 @@ class TestSphereRayIntersections < Minitest::Test
   def test_a_ray_intersects_a_sphere_at_a_tangent
     origin = RayTracer::Point.new(0, 1, -5)
     direction = RayTracer::Vector.new(0, 0, 1)
-    ray = RayTracer::Ray.new(origin:, direction:)
+    local_ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
 
-    intersections = sphere.intersect_with(ray:)
+    intersections = sphere.local_intersect_with(local_ray:)
 
     assert_instance_of RayTracer::Intersections, intersections
     assert_equal 2, intersections.count
@@ -36,10 +36,10 @@ class TestSphereRayIntersections < Minitest::Test
   def test_a_ray_misses_a_sphere
     origin = RayTracer::Point.new(0, 2, -5)
     direction = RayTracer::Vector.new(0, 0, 1)
-    ray = RayTracer::Ray.new(origin:, direction:)
+    local_ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
 
-    intersections = sphere.intersect_with(ray:)
+    intersections = sphere.local_intersect_with(local_ray:)
 
     assert_instance_of RayTracer::Intersections, intersections
     assert_equal 0, intersections.count
@@ -49,10 +49,10 @@ class TestSphereRayIntersections < Minitest::Test
   def test_a_ray_originates_inside_a_sphere
     origin = RayTracer::Point.new(0, 0, 0)
     direction = RayTracer::Vector.new(0, 0, 1)
-    ray = RayTracer::Ray.new(origin:, direction:)
+    local_ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
 
-    intersections = sphere.intersect_with(ray:)
+    intersections = sphere.local_intersect_with(local_ray:)
 
     assert_equal 2, intersections.count
     assert_in_delta(-1.0, intersections.first.t, DELTA)
@@ -62,10 +62,10 @@ class TestSphereRayIntersections < Minitest::Test
   def test_a_sphere_is_behind_a_ray
     origin = RayTracer::Point.new(0, 0, 5)
     direction = RayTracer::Vector.new(0, 0, 1)
-    ray = RayTracer::Ray.new(origin:, direction:)
+    local_ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
 
-    intersections = sphere.intersect_with(ray:)
+    intersections = sphere.local_intersect_with(local_ray:)
 
     assert_equal 2, intersections.count
     assert_in_delta(-6.0, intersections.first.t, DELTA)
@@ -75,10 +75,10 @@ class TestSphereRayIntersections < Minitest::Test
   def test_intersect_sets_the_object_on_the_intersection
     origin = RayTracer::Point.new(0, 0, -5)
     direction = RayTracer::Vector.new(0, 0, 1)
-    ray = RayTracer::Ray.new(origin:, direction:)
+    local_ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
 
-    intersections = sphere.intersect_with(ray:)
+    intersections = sphere.local_intersect_with(local_ray:)
 
     assert_equal 2, intersections.count
     assert_equal sphere, intersections[0].object
@@ -102,9 +102,7 @@ class TestSphereRayIntersections < Minitest::Test
     origin = RayTracer::Point.new(0, 0, -5)
     direction = RayTracer::Vector.new(0, 0, 1)
     ray = RayTracer::Ray.new(origin:, direction:)
-    sphere = RayTracer::Sphere.new
-
-    sphere.transform = RayTracer::Matrix.translation(x: 5)
+    sphere = RayTracer::Sphere.new(transform: RayTracer::Matrix.translation(x: 5))
 
     intersections = sphere.intersect_with(ray:)
 

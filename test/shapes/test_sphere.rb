@@ -5,6 +5,10 @@ require 'test_helper'
 class TestSphere < Minitest::Test
   include Math
 
+  def test_a_sphere_is_a_shape
+    assert_kind_of RayTracer::Shapes::BaseShape, RayTracer::Sphere.new
+  end
+
   def test_a_sphere_has_an_id
     sphere = RayTracer::Sphere.new
 
@@ -24,78 +28,47 @@ class TestSphere < Minitest::Test
     refute_equal sphere1.id, sphere2.id
   end
 
-  def test_a_sphere_has_a_default_material
-    sphere = RayTracer::Sphere.new
-
-    assert_equal RayTracer::Material.new, sphere.material
-  end
-
-  def test_a_sphere_may_be_assigned_a_material
-    sphere = RayTracer::Sphere.new
-    material = RayTracer::Material.new
-    material.ambient = 1
-
-    sphere.material = material
-
-    assert_equal material, sphere.material
-  end
-
-  def test_a_sphere_has_a_default_transformation
-    sphere = RayTracer::Sphere.new
-
-    assert_equal RayTracer::Matrix.identity, sphere.transform
-  end
-
-  def test_changing_the_transformation_of_a_sphere
-    sphere = RayTracer::Sphere.new
-    transform = RayTracer::Matrix.translation(x: 2, y: 3, z: 4)
-
-    sphere.transform = transform
-
-    assert_equal transform, sphere.transform
-  end
-
   def test_the_normal_on_a_sphere_at_a_point_on_the_x_axis
     sphere = RayTracer::Sphere.new
-    world_point = RayTracer::Point.new(1, 0, 0)
+    local_point = RayTracer::Point.new(1, 0, 0)
 
-    normal = sphere.normal_at(world_point:)
+    normal = sphere.local_normal_at(local_point:)
 
     assert_equal RayTracer::Vector.new(1, 0, 0), normal
   end
 
   def test_the_normal_on_a_sphere_at_a_point_on_the_y_axis
     sphere = RayTracer::Sphere.new
-    world_point = RayTracer::Point.new(0, 1, 0)
+    local_point = RayTracer::Point.new(0, 1, 0)
 
-    normal = sphere.normal_at(world_point:)
+    normal = sphere.local_normal_at(local_point:)
 
     assert_equal RayTracer::Vector.new(0, 1, 0), normal
   end
 
   def test_the_normal_on_a_sphere_at_a_point_on_the_z_axis
     sphere = RayTracer::Sphere.new
-    world_point = RayTracer::Point.new(0, 0, 1)
+    local_point = RayTracer::Point.new(0, 0, 1)
 
-    normal = sphere.normal_at(world_point:)
+    normal = sphere.local_normal_at(local_point:)
 
     assert_equal RayTracer::Vector.new(0, 0, 1), normal
   end
 
   def test_the_normal_on_a_sphere_at_a_nonaxial_point
     sphere = RayTracer::Sphere.new
-    world_point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
+    local_point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
 
-    normal = sphere.normal_at(world_point:)
+    normal = sphere.local_normal_at(local_point:)
 
     assert_equal RayTracer::Vector.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3), normal
   end
 
   def test_the_normal_is_a_normalized_vector
     sphere = RayTracer::Sphere.new
-    world_point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
+    local_point = RayTracer::Point.new(sqrt(3) / 3, sqrt(3) / 3, sqrt(3) / 3)
 
-    normal = sphere.normal_at(world_point:)
+    normal = sphere.local_normal_at(local_point:)
 
     assert_equal normal, normal.normalize
   end
