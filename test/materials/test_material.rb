@@ -19,7 +19,7 @@ class TestMaterialLighting < Minitest::Test
 
   def setup
     @material = RayTracer::Material.new
-    @position = RayTracer::Point.origin
+    @origin = RayTracer::Point.origin
   end
 
   def test_lighting_with_the_eye_between_the_light_and_the_surface
@@ -31,7 +31,7 @@ class TestMaterialLighting < Minitest::Test
       intensity: RayTracer::Color.white
     )
 
-    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+    result = @material.lighting(light:, position: @origin, eye_vector:, normal_vector:)
 
     assert_equal RayTracer::Color.new(1.9, 1.9, 1.9), result
   end
@@ -45,7 +45,7 @@ class TestMaterialLighting < Minitest::Test
       intensity: RayTracer::Color.white
     )
 
-    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+    result = @material.lighting(light:, position: @origin, eye_vector:, normal_vector:)
 
     assert_equal RayTracer::Color.white, result
   end
@@ -59,7 +59,7 @@ class TestMaterialLighting < Minitest::Test
       intensity: RayTracer::Color.white
     )
 
-    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+    result = @material.lighting(light:, position: @origin, eye_vector:, normal_vector:)
 
     assert_equal RayTracer::Color.new(0.7364, 0.7364, 0.7364), result
   end
@@ -73,7 +73,7 @@ class TestMaterialLighting < Minitest::Test
       intensity: RayTracer::Color.white
     )
 
-    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+    result = @material.lighting(light:, position: @origin, eye_vector:, normal_vector:)
 
     assert_equal RayTracer::Color.new(1.6364, 1.6364, 1.6364), result
   end
@@ -87,7 +87,7 @@ class TestMaterialLighting < Minitest::Test
       intensity: RayTracer::Color.white
     )
 
-    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:)
+    result = @material.lighting(light:, position: @origin, eye_vector:, normal_vector:)
 
     assert_equal RayTracer::Color.new(0.1, 0.1, 0.1), result
   end
@@ -103,8 +103,31 @@ class TestMaterialLighting < Minitest::Test
 
     in_shadow = true
 
-    result = @material.lighting(light:, position: @position, eye_vector:, normal_vector:, in_shadow:)
+    result = @material.lighting(light:, position: @origin, eye_vector:, normal_vector:, in_shadow:)
 
     assert_equal RayTracer::Color.new(0.1, 0.1, 0.1), result
+  end
+
+  def test_lighting_with_a_pattern_applied
+    a = RayTracer::Color.white
+    b = RayTracer::Color.black
+    @material.pattern = RayTracer::Stripes.new(a:, b:)
+    @material.ambient = 1
+    @material.diffuse = 0
+    @material.specular = 0
+
+    eye_vector = RayTracer::Vector.new(0, 0, -1)
+    normal_vector = RayTracer::Vector.new(0, 0, -1)
+
+    light = RayTracer::Light.new(
+      position: RayTracer::Point.new(0, 0, -10),
+      intensity: RayTracer::Color.white
+    )
+
+    color1 = @material.lighting(light:, position: RayTracer::Point.new(0.9, 0, 0), eye_vector:, normal_vector:)
+    color2 = @material.lighting(light:, position: RayTracer::Point.new(1.1, 0, 0), eye_vector:, normal_vector:)
+
+    assert_equal RayTracer::Color.white, color1
+    assert_equal RayTracer::Color.black, color2
   end
 end

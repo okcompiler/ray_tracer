@@ -4,9 +4,9 @@ module RayTracer
   class Material
     include FloatUtils
 
-    attr_accessor :color, :ambient, :diffuse, :specular, :shininess
+    attr_accessor :color, :ambient, :diffuse, :specular, :shininess, :pattern
 
-    def initialize(color: Color.white, ambient: 0.1, diffuse: 0.9, specular: 0.9, shininess: 200.0)
+    def initialize(color: Color.white, ambient: 0.1, diffuse: 0.9, specular: 0.9, shininess: 200.0, pattern: nil)
       [ambient, diffuse, specular, shininess].each do |arg|
         raise ArgumentError, "#{arg} must be greater than or equal to zero" unless arg >= 0
       end
@@ -18,9 +18,11 @@ module RayTracer
       @diffuse  = diffuse.to_f
       @specular = specular.to_f
 
-      # NOTE: Typically between 10 (very large highlight) and
-      # 200 (very small highlight), but technically there is no upper bound.
+      # NOTE: Typically between 10 (very large highlight) and 200 (very small
+      # highlight), but technically there is no upper bound.
       @shininess = shininess.to_f
+
+      @pattern = pattern
     end
 
     def ==(other)
@@ -38,6 +40,7 @@ module RayTracer
 
     # NOTE: This method uses the Phong reflection model.
     def lighting(light:, position:, eye_vector:, normal_vector:, in_shadow: false)
+      color = pattern&.stripe_at(point: position) || self.color
       effective_color = color * light.intensity
       light_vector = (light.position - position).normalize
       ambient_component = effective_color * ambient

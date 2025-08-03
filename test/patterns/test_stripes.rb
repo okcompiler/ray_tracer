@@ -1,0 +1,38 @@
+# frozen_string_literal: true
+
+require 'test_helper'
+
+class TestStripes < Minitest::Test
+  def setup
+    a = RayTracer::Color.white
+    b = RayTracer::Color.black
+
+    @pattern = RayTracer::Stripes.new(a:, b:)
+  end
+
+  def test_creating_a_stripe_pattern
+    assert_equal RayTracer::Color.white, @pattern.a
+    assert_equal RayTracer::Color.black, @pattern.b
+  end
+
+  def test_a_stripe_pattern_is_constant_in_y
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.origin)
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.new(0, 1, 0))
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.new(0, 2, 0))
+  end
+
+  def test_a_stripe_pattern_is_constant_in_z
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.origin)
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.new(0, 0, 1))
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.new(0, 0, 2))
+  end
+
+  def test_a_stripe_pattern_alternates_in_x
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.origin)
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.new(0.9, 0, 0))
+    assert_equal RayTracer::Color.black, @pattern.stripe_at(point: RayTracer::Point.new(1, 0, 0))
+    assert_equal RayTracer::Color.black, @pattern.stripe_at(point: RayTracer::Point.new(-0.1, 0, 0))
+    assert_equal RayTracer::Color.black, @pattern.stripe_at(point: RayTracer::Point.new(-1, 0, 0))
+    assert_equal RayTracer::Color.white, @pattern.stripe_at(point: RayTracer::Point.new(-1.1, 0, 0))
+  end
+end
