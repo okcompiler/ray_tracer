@@ -71,7 +71,7 @@ module RayTracer
 
     def determine_color(**)
       if pattern
-        pattern.pattern_at_shape(**)
+        pattern.at_shape(**)
       else
         color
       end

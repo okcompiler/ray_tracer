@@ -10,7 +10,7 @@ class TestBasePattern < Minitest::Test
   end
 
   class DummyPattern < RayTracer::Patterns::BasePattern
-    def pattern_at(point:)
+    def at_point(point:)
       RayTracer::Color.new(point.x, point.y, point.z)
     end
   end
@@ -29,7 +29,7 @@ class TestBasePattern < Minitest::Test
     shape = RayTracer::Sphere.new(transform: RayTracer::Matrix.scaling(x: 2, y: 2, z: 2))
 
     world_point = RayTracer::Point.new(2, 3, 4)
-    color = @pattern.pattern_at_shape(shape:, world_point:)
+    color = @pattern.at_shape(shape:, world_point:)
 
     assert_equal RayTracer::Color.new(1, 1.5, 2), color
   end
@@ -39,7 +39,7 @@ class TestBasePattern < Minitest::Test
     @pattern.transform = RayTracer::Matrix.scaling(x: 2, y: 2, z: 2)
 
     world_point = RayTracer::Point.new(2, 3, 4)
-    color = @pattern.pattern_at_shape(shape:, world_point:)
+    color = @pattern.at_shape(shape:, world_point:)
 
     assert_equal RayTracer::Color.new(1, 1.5, 2), color
   end
@@ -49,7 +49,7 @@ class TestBasePattern < Minitest::Test
     @pattern.transform = RayTracer::Matrix.translation(x: 0.5, y: 1, z: 1.5)
 
     world_point = RayTracer::Point.new(2.5, 3, 3.5)
-    color = @pattern.pattern_at_shape(shape:, world_point:)
+    color = @pattern.at_shape(shape:, world_point:)
 
     assert_equal RayTracer::Color.new(0.75, 0.5, 0.25), color
   end

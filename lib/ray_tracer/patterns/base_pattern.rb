@@ -12,14 +12,14 @@ module RayTracer
         @transform = transform
       end
 
-      def pattern_at_shape(shape:, world_point:)
+      def at_shape(shape:, world_point:)
         # NOTE: Convert world_point to object space, then pattern space.
-        pattern_at(point: transform.inverse * (shape.transform.inverse * world_point))
+        at_point(point: transform.inverse * (shape.transform.inverse * world_point))
       end
 
       # NOTE: Must return an instance of Color.
-      def pattern_at(point:)
-        raise NotImplementedError, "#{self.class} must implement #pattern_at"
+      def at_point(point:)
+        raise NotImplementedError, "#{self.class} must implement #at_point"
       end
     end
   end

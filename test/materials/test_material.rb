@@ -110,9 +110,9 @@ class TestMaterialLighting < Minitest::Test
   end
 
   def test_lighting_with_a_pattern_applied
-    a = RayTracer::Color.white
-    b = RayTracer::Color.black
-    @material.pattern = RayTracer::Patterns::Stripes.new(a:, b:)
+    white = RayTracer::Color.white
+    black = RayTracer::Color.black
+    @material.pattern = RayTracer::Patterns::Stripes.new(a: white, b: black)
     @material.ambient = 1
     @material.diffuse = 0
     @material.specular = 0
@@ -141,7 +141,7 @@ class TestMaterialLighting < Minitest::Test
       normal_vector:
     )
 
-    assert_equal a, color1
-    assert_equal b, color2
+    assert_equal white, color1
+    assert_equal black, color2
   end
 end

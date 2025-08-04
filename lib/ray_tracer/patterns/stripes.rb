@@ -3,7 +3,7 @@
 module RayTracer
   module Patterns
     class Stripes < BasePattern
-      def pattern_at(point:) = point.x.floor.even? ? a : b
+      def at_point(point:) = point.x.floor.even? ? a : b
     end
   end
 end
