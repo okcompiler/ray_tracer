@@ -112,7 +112,7 @@ class TestMaterialLighting < Minitest::Test
   def test_lighting_with_a_pattern_applied
     a = RayTracer::Color.white
     b = RayTracer::Color.black
-    @material.pattern = RayTracer::Stripes.new(a:, b:)
+    @material.pattern = RayTracer::Patterns::Stripes.new(a:, b:)
     @material.ambient = 1
     @material.diffuse = 0
     @material.specular = 0

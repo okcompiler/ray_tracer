@@ -29,6 +29,7 @@ module RayTracer
         world_normal.normalize
       end
 
+      # NOTE: Must return an instance of Vector.
       def local_normal_at(local_point:)
         raise NotImplementedError, "#{self.class} must implement #local_normal_at"
       end

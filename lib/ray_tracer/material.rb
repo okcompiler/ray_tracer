@@ -40,7 +40,7 @@ module RayTracer
 
     # NOTE: This method uses the Phong reflection model.
     def lighting(object:, light:, point:, eye_vector:, normal_vector:, in_shadow: false)
-      effective_color = determine_color(object:, world_point: point) * light.intensity
+      effective_color = determine_color(shape: object, world_point: point) * light.intensity
       light_vector = (light.position - point).normalize
       ambient_component = effective_color * ambient
 
@@ -71,7 +71,7 @@ module RayTracer
 
     def determine_color(**)
       if pattern
-        pattern.stripe_at_object(**)
+        pattern.pattern_at_shape(**)
       else
         color
       end
