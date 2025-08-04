@@ -141,7 +141,7 @@ class TestMaterialLighting < Minitest::Test
       normal_vector:
     )
 
-    assert_equal RayTracer::Color.white, color1
-    assert_equal RayTracer::Color.black, color2
+    assert_equal a, color1
+    assert_equal b, color2
   end
 end
