@@ -86,7 +86,7 @@ module RayTracer
       end
       alias rotate_z rotation_z
 
-      def shearing(xy: 0, xz: 0, yx: 0, yz: 0, zx: 0, zy: 0) # rubocop:disable Metrics/ParameterLists
+      def shearing(xy: 0, xz: 0, yx: 0, yz: 0, zx: 0, zy: 0)
         transform do |matrix|
           matrix[0, 1] = xy.to_f
           matrix[0, 2] = xz.to_f

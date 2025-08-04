@@ -26,8 +26,9 @@ module RayTracer
     def shade_hit(computations:)
       lights.map do |light|
         computations.object.material.lighting(
+          object: computations.object,
           light:,
-          position: computations.over_point,
+          point: computations.over_point,
           eye_vector: computations.eye_vector,
           normal_vector: computations.normal_vector,
           in_shadow: shadowed_at?(point: computations.over_point, light:)

@@ -6,6 +6,7 @@ require_relative '../lib/ray_tracer'
 
 # NOTE: Use a stripes pattern for each object.
 pattern = RayTracer::Stripes.new(a: RayTracer::Color.new(1, 0.4118, 0.7059), b: RayTracer::Color.new(1, 0.9, 0.9))
+pattern.transform = RayTracer::Matrix.shearing(xy: 1)
 
 # NOTE: Set-up floor.
 floor                   = RayTracer::Plane.new
