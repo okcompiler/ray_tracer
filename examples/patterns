@@ -1,0 +1,76 @@
+#!/usr/bin/env ruby
+
+# frozen_string_literal: true
+
+require_relative '../lib/ray_tracer'
+
+# NOTE: Use a stripes pattern for each object.
+pattern = RayTracer::Stripes.new(a: RayTracer::Color.new(1, 0.4118, 0.7059), b: RayTracer::Color.new(1, 0.9, 0.9))
+
+# NOTE: Set-up floor.
+floor                   = RayTracer::Plane.new
+floor.material.specular = 0
+floor.material.pattern  = pattern
+
+# NOTE: Set-up wall.
+wall                   = RayTracer::Plane.new
+wall.material.specular = 0
+wall.material.pattern  = pattern
+wall.transform         = RayTracer::Matrix
+                         .rotate_x(radians: Math::PI / 2)
+                         .rotate_y(radians: -Math::PI / 12)
+                         .translate(z: 5)
+
+# NOTE: Set-up spheres.
+middle_sphere                   = RayTracer::Sphere.new
+middle_sphere.material          = RayTracer::Material.new
+middle_sphere.material.diffuse  = 0.7
+middle_sphere.material.specular = 0.3
+middle_sphere.material.pattern  = pattern
+middle_sphere.transform         = RayTracer::Matrix.translate(x: -0.5, y: 1, z: 0.5)
+
+right_sphere                   = RayTracer::Sphere.new
+right_sphere.material          = RayTracer::Material.new
+right_sphere.material.diffuse  = 0.7
+right_sphere.material.specular = 0.3
+right_sphere.material.pattern  = pattern
+right_sphere.transform         = RayTracer::Matrix
+                                 .scale(x: 0.5, y: 0.5, z: 0.5)
+                                 .translate(x: 1.5, y: 0.5, z: -0.5)
+
+left_sphere                   = RayTracer::Sphere.new
+left_sphere.material          = RayTracer::Material.new
+left_sphere.material.diffuse  = 0.7
+left_sphere.material.specular = 0.3
+left_sphere.material.pattern  = pattern
+left_sphere.transform         = RayTracer::Matrix
+                                .scale(x: 0.33, y: 0.33, z: 0.33)
+                                .translate(x: -1.5, y: 0.33, z: -0.75)
+
+# NOTE: Create lights.
+light_position  = RayTracer::Point.new(-10, 10, -10)
+light_intensity = RayTracer::Color.white
+light           = RayTracer::Light.new(position: light_position, intensity: light_intensity)
+
+# NOTE: Set-up world.
+world = RayTracer::World.new
+world.add_objects(floor, wall, middle_sphere, right_sphere, left_sphere)
+world.add_lights(light)
+
+# NOTE: Set-up camera.
+horizontal_size  = 100
+vertical_size    = 50
+field_of_view    = Math::PI / 3
+camera           = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+from             = RayTracer::Point.new(0, 1.5, -5)
+to               = RayTracer::Point.new(0, 1, 0)
+up               = RayTracer::Vector.new(0, 1, 0)
+camera.transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+puts "Resolution: #{horizontal_size}px wide, #{vertical_size}px high"
+
+# NOTE: Render the scene with the camera.
+canvas = camera.render(world:)
+
+# NOTE: Save the canvas.
+File.open('tmp/patterns.ppm', 'w') { |f| f << canvas.to_ppm }

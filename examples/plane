@@ -4,12 +4,13 @@
 
 require_relative '../lib/ray_tracer'
 
-# NOTE: Set-up spheres.
+# NOTE: Set-up floor.
 floor                   = RayTracer::Plane.new
 floor.material.color    = RayTracer::Color.new(1, 0.9, 0.9)
 floor.material.specular = 0
 floor.transform         = RayTracer::Matrix.translate(y: 1)
 
+# NOTE: Set-up spheres.
 middle_sphere                   = RayTracer::Sphere.new
 middle_sphere.material.color    = RayTracer::Color.new(0.1, 1, 0.5)
 middle_sphere.material.diffuse  = 0.7
