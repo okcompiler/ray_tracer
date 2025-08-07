@@ -148,4 +148,17 @@ class TestWithDefaultWorld < Minitest::Test
 
     refute @world.shadowed_at?(point:, light: @light)
   end
+
+  def test_the_reflected_color_for_a_nonreflective_material
+    origin = RayTracer::Point.origin
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    @sphere2.material.ambient = 1
+    intersection = RayTracer::Intersection.new(t: 1, object: @sphere2)
+    computations = intersection.prepare_computations(ray:)
+
+    color = @world.reflected_color(computations:)
+
+    assert_equal RayTracer::Color.black, color
+  end
 end

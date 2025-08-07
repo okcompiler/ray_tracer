@@ -51,5 +51,9 @@ module RayTracer
 
       intersections.hit? && intersections.hit.t < magnitude
     end
+
+    def reflected_color(computations:)
+      Color.black if computations.object.material.reflective.zero?
+    end
   end
 end
