@@ -5,6 +5,8 @@ require 'ray_tracer'
 
 require 'minitest/autorun'
 require 'minitest/rg'
+require 'pry'
+require 'pry-byebug'
 
 require_relative 'test_helpers/default_world_helper'
 
