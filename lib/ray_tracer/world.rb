@@ -53,7 +53,12 @@ module RayTracer
     end
 
     def reflected_color(computations:)
-      Color.black if computations.object.material.reflective.zero?
+      return Color.black if computations.object.material.reflective.zero?
+
+      reflect_ray = Ray.new(origin: computations.over_point, direction: computations.reflect_vector)
+      color = color_at(ray: reflect_ray)
+
+      color * computations.object.material.reflective
     end
   end
 end
