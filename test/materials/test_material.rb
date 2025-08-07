@@ -144,4 +144,8 @@ class TestMaterialLighting < Minitest::Test
     assert_equal white, color1
     assert_equal black, color2
   end
+
+  def test_reflectivity_for_the_default_material
+    assert_in_delta 0.0, @material.reflective, DELTA
+  end
 end

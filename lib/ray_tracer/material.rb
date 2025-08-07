@@ -4,9 +4,15 @@ module RayTracer
   class Material
     include FloatUtils
 
-    attr_accessor :color, :ambient, :diffuse, :specular, :shininess, :pattern
+    attr_accessor :color, :ambient, :diffuse, :specular, :shininess, :reflective, :pattern
 
-    def initialize(color: Color.white, ambient: 0.1, diffuse: 0.9, specular: 0.9, shininess: 200.0, pattern: nil)
+    def initialize(color: Color.white,
+                   ambient: 0.1,
+                   diffuse: 0.9,
+                   specular: 0.9,
+                   shininess: 200.0,
+                   reflective: 0.0,
+                   pattern: nil)
       [ambient, diffuse, specular, shininess].each do |arg|
         raise ArgumentError, "#{arg} must be greater than or equal to zero" unless arg >= 0
       end
@@ -22,6 +28,7 @@ module RayTracer
       # highlight), but technically there is no upper bound.
       @shininess = shininess.to_f
 
+      @reflective = reflective
       @pattern = pattern
     end
 
