@@ -28,7 +28,7 @@ module RayTracer
       # highlight), but technically there is no upper bound.
       @shininess = shininess.to_f
 
-      @reflective = reflective
+      @reflective = reflective.to_f
       @pattern = pattern
     end
 

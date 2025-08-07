@@ -29,6 +29,7 @@ module RayTracer
                   :point,
                   :eye_vector,
                   :normal_vector,
+                  :reflect_vector,
                   :inside,
                   :over_point
 
@@ -50,6 +51,7 @@ module RayTracer
           @inside = false
         end
 
+        @reflect_vector = ray.direction.reflect(normal: @normal_vector)
         @over_point = @point + (@normal_vector * FloatUtils::DELTA)
 
         self

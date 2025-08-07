@@ -3,6 +3,8 @@
 require 'test_helper'
 
 class TestIntersection < Minitest::Test
+  include Math
+
   def test_an_intersection_encapsulates_time_and_object
     sphere = RayTracer::Sphere.new
 
@@ -70,5 +72,17 @@ class TestIntersection < Minitest::Test
 
     assert_operator(-RayTracer::FloatUtils::DELTA / 2, :>, computations.over_point.z)
     assert_operator(computations.point.z, :>, computations.over_point.z)
+  end
+
+  def test_precomputing_the_reflection_vector
+    shape = RayTracer::Plane.new
+    origin = RayTracer::Point.new(0, 1, -1)
+    direction = RayTracer::Vector.new(0, -sqrt(2) / 2, sqrt(2) / 2)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    intersection = RayTracer::Intersection.new(t: sqrt(2), object: shape)
+
+    computations = intersection.prepare_computations(ray:)
+
+    assert_equal RayTracer::Vector.new(0, sqrt(2) / 2, sqrt(2) / 2), computations.reflect_vector
   end
 end
