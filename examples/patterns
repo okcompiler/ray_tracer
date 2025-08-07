@@ -4,20 +4,37 @@
 
 require_relative '../lib/ray_tracer'
 
-# NOTE: Use a stripes pattern for each object.
-pattern = RayTracer::Patterns::Stripes.new(a: RayTracer::Color.new(1, 0.4118, 0.7059),
-                                           b: RayTracer::Color.new(1, 0.9, 0.9))
-pattern.transform = RayTracer::Matrix.shearing(xy: 1)
+# NOTE: Set-up colors.
+pink  = RayTracer::Color.new(1, 0.4118, 0.7059)
+gray  = RayTracer::Color.new(1, 0.9, 0.9)
+white = RayTracer::Color.white
+black = RayTracer::Color.black
+blue  = RayTracer::Color.blue
+green = RayTracer::Color.green
+red   = RayTracer::Color.red
+
+# NOTE: Set-up patterns.
+stripes = RayTracer::Patterns::Stripes.new(a: pink, b: gray, transform: RayTracer::Matrix.shearing(xy: 1))
+gradient = RayTracer::Patterns::Gradient.new(a: white,
+                                             b: black,
+                                             transform: RayTracer::Matrix.scaling(x: 20, y: 20, z: 20)
+                                                        .translate(x: 10))
+rings = RayTracer::Patterns::Rings.new(a: blue,
+                                       b: white,
+                                       transform: RayTracer::Matrix.scaling(x: 0.25, y: 0.25, z: 0.25)
+                                                  .rotate_z(radians: Math::PI / 2)
+                                                  .rotate_y(radians: Math::PI / 2))
+checkers = RayTracer::Patterns::Checkers.new(a: green, b: white)
 
 # NOTE: Set-up floor.
 floor                   = RayTracer::Plane.new
 floor.material.specular = 0
-floor.material.pattern  = pattern
+floor.material.pattern  = checkers
 
 # NOTE: Set-up wall.
 wall                   = RayTracer::Plane.new
 wall.material.specular = 0
-wall.material.pattern  = pattern
+wall.material.pattern  = gradient
 wall.transform         = RayTracer::Matrix
                          .rotate_x(radians: Math::PI / 2)
                          .rotate_y(radians: -Math::PI / 12)
@@ -28,14 +45,14 @@ middle_sphere                   = RayTracer::Sphere.new
 middle_sphere.material          = RayTracer::Material.new
 middle_sphere.material.diffuse  = 0.7
 middle_sphere.material.specular = 0.3
-middle_sphere.material.pattern  = pattern
+middle_sphere.material.pattern  = rings
 middle_sphere.transform         = RayTracer::Matrix.translate(x: -0.5, y: 1, z: 0.5)
 
 right_sphere                   = RayTracer::Sphere.new
 right_sphere.material          = RayTracer::Material.new
 right_sphere.material.diffuse  = 0.7
 right_sphere.material.specular = 0.3
-right_sphere.material.pattern  = pattern
+right_sphere.material.pattern  = gradient
 right_sphere.transform         = RayTracer::Matrix
                                  .scale(x: 0.5, y: 0.5, z: 0.5)
                                  .translate(x: 1.5, y: 0.5, z: -0.5)
@@ -44,7 +61,7 @@ left_sphere                   = RayTracer::Sphere.new
 left_sphere.material          = RayTracer::Material.new
 left_sphere.material.diffuse  = 0.7
 left_sphere.material.specular = 0.3
-left_sphere.material.pattern  = pattern
+left_sphere.material.pattern  = gradient
 left_sphere.transform         = RayTracer::Matrix
                                 .scale(x: 0.33, y: 0.33, z: 0.33)
                                 .translate(x: -1.5, y: 0.33, z: -0.75)
