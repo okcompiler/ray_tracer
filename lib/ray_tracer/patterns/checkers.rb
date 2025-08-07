@@ -5,7 +5,9 @@ module RayTracer
     class Checkers < BasePattern
       include Math
 
-      def at_point(point:) = (point.x.floor + point.y.floor + point.z.floor).even? ? a : b
+      def at_point(point:)
+        (point.x.floor + point.y.floor + point.z.floor).even? ? a : b
+      end
     end
   end
 end
