@@ -5,16 +5,12 @@
 require_relative '../lib/ray_tracer'
 
 # NOTE: Set-up colors.
-pink  = RayTracer::Color.new(1, 0.4118, 0.7059)
-gray  = RayTracer::Color.new(1, 0.9, 0.9)
 white = RayTracer::Color.white
 black = RayTracer::Color.black
 blue  = RayTracer::Color.blue
 green = RayTracer::Color.green
-red   = RayTracer::Color.red
 
 # NOTE: Set-up patterns.
-stripes = RayTracer::Patterns::Stripes.new(a: pink, b: gray, transform: RayTracer::Matrix.shearing(xy: 1))
 gradient = RayTracer::Patterns::Gradient.new(a: white,
                                              b: black,
                                              transform: RayTracer::Matrix.scaling(x: 20, y: 20, z: 20)
