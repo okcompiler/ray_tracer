@@ -179,4 +179,22 @@ class TestWithDefaultWorld < Minitest::Test
 
     assert_equal RayTracer::Color.new(0.19033, 0.23791, 0.14274), color
   end
+
+  def test_shading_with_a_reflective_material
+    transform = RayTracer::Matrix.translation(y: -1)
+    shape = RayTracer::Plane.new(transform:)
+    shape.material.reflective = 0.5
+    @world.add_objects(shape)
+
+    origin = RayTracer::Point.new(0, 0, -3)
+    direction = RayTracer::Vector.new(0, -sqrt(2) / 2, sqrt(2) / 2)
+    ray = RayTracer::Ray.new(origin:, direction:)
+
+    intersection = RayTracer::Intersection.new(t: sqrt(2), object: shape)
+    computations = intersection.prepare_computations(ray:)
+
+    color = @world.shade_hit(computations:)
+
+    assert_equal RayTracer::Color.new(0.87675, 0.92434, 0.82917), color
+  end
 end

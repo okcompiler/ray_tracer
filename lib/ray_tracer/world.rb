@@ -25,7 +25,7 @@ module RayTracer
 
     def shade_hit(computations:)
       lights.map do |light|
-        computations.object.material.lighting(
+        surface = computations.object.material.lighting(
           object: computations.object,
           light:,
           point: computations.over_point,
@@ -33,6 +33,10 @@ module RayTracer
           normal_vector: computations.normal_vector,
           in_shadow: shadowed_at?(point: computations.over_point, light:)
         )
+
+        reflected = reflected_color(computations:)
+
+        surface + reflected
       end.reduce(:+)
     end
 
