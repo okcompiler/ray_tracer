@@ -9,7 +9,7 @@ module RayTracer
 
       def initialize(transform: Matrix.identity, material: Material.new)
         @transform = transform
-        @material = material
+        @material  = material
       end
 
       def intersect_with(ray:)
