@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'test_helper'
+require 'timeout'
 
 class TestWorld < Minitest::Test
   def test_creating_a_world
@@ -34,6 +35,34 @@ class TestWorld < Minitest::Test
     color = world.shade_hit(computations:)
 
     assert_equal RayTracer::Color.new(0.1, 0.1, 0.1), color
+  end
+
+  # NOTE: This test's usefulness is debatable, as the functionality is already
+  # tested in another test, and if that one passes then the fact that nothing
+  # happened already proves this test. Nevertheless, this was tested using a
+  # timeout function and a duration heuristic of 2 seconds.
+  def test_mutually_reflective_surfaces_do_not_lead_to_infinite_recursion
+    position = RayTracer::Point.origin
+    intensity = RayTracer::Color.white
+    light = RayTracer::Light.new(position:, intensity:)
+
+    lower_plane = RayTracer::Plane.new
+    lower_plane.material.reflective = 1
+    lower_plane.transform = RayTracer::Matrix.translation(y: -1)
+
+    upper_plane = RayTracer::Plane.new
+    upper_plane.material.reflective = 1
+    upper_plane.transform = RayTracer::Matrix.translation(y: 1)
+
+    world = RayTracer::World.new
+    world.add_lights(light)
+    world.add_objects(lower_plane, upper_plane)
+
+    origin = RayTracer::Point.origin
+    direction = RayTracer::Vector.new(0, 1, 0)
+    ray = RayTracer::Ray.new(origin:, direction:)
+
+    Timeout.timeout(2) { world.color_at(ray:) }
   end
 end
 
@@ -157,7 +186,7 @@ class TestWithDefaultWorld < Minitest::Test
     intersection = RayTracer::Intersection.new(t: 1, object: @sphere2)
     computations = intersection.prepare_computations(ray:)
 
-    color = @world.reflected_color(computations:)
+    color = @world.reflected_color(computations:, remaining_reflections: 0)
 
     assert_equal RayTracer::Color.black, color
   end
@@ -175,7 +204,7 @@ class TestWithDefaultWorld < Minitest::Test
     intersection = RayTracer::Intersection.new(t: sqrt(2), object: shape)
     computations = intersection.prepare_computations(ray:)
 
-    color = @world.reflected_color(computations:)
+    color = @world.reflected_color(computations:, remaining_reflections: 4)
 
     assert_equal RayTracer::Color.new(0.19033, 0.23791, 0.14274), color
   end
@@ -196,5 +225,23 @@ class TestWithDefaultWorld < Minitest::Test
     color = @world.shade_hit(computations:)
 
     assert_equal RayTracer::Color.new(0.87675, 0.92434, 0.82917), color
+  end
+
+  def test_the_reflected_color_at_the_maximum_recursive_depth
+    transform = RayTracer::Matrix.translation(y: -1)
+    shape = RayTracer::Plane.new(transform:)
+    shape.material.reflective = 0.5
+    @world.add_objects(shape)
+
+    origin = RayTracer::Point.new(0, 0, -3)
+    direction = RayTracer::Vector.new(0, -sqrt(2) / 2, sqrt(2) / 2)
+    ray = RayTracer::Ray.new(origin:, direction:)
+
+    intersection = RayTracer::Intersection.new(t: sqrt(2), object: shape)
+    computations = intersection.prepare_computations(ray:)
+
+    color = @world.reflected_color(computations:, remaining_reflections: 0)
+
+    assert_equal RayTracer::Color.black, color
   end
 end

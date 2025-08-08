@@ -2,6 +2,8 @@
 
 module RayTracer
   class World
+    MAX_REFLECTIONS = 4
+
     attr_accessor :objects, :lights
 
     def initialize
@@ -23,7 +25,7 @@ module RayTracer
       objects.map { |object| object.intersect_with(ray:) }.reduce(:+)
     end
 
-    def shade_hit(computations:)
+    def shade_hit(computations:, remaining_reflections: MAX_REFLECTIONS)
       lights.map do |light|
         surface = computations.object.material.lighting(
           object: computations.object,
@@ -34,18 +36,18 @@ module RayTracer
           in_shadow: shadowed_at?(point: computations.over_point, light:)
         )
 
-        reflected = reflected_color(computations:)
+        reflected = reflected_color(computations:, remaining_reflections:)
 
         surface + reflected
       end.reduce(:+)
     end
 
-    def color_at(ray:)
+    def color_at(ray:, remaining_reflections: MAX_REFLECTIONS)
       intersections = intersect_with(ray:)
 
       return Color.black unless intersections.hit?
 
-      shade_hit(computations: intersections.hit.prepare_computations(ray:))
+      shade_hit(computations: intersections.hit.prepare_computations(ray:), remaining_reflections:)
     end
 
     def shadowed_at?(point:, light:)
@@ -56,11 +58,11 @@ module RayTracer
       intersections.hit? && intersections.hit.t < magnitude
     end
 
-    def reflected_color(computations:)
-      return Color.black if computations.object.material.reflective.zero?
+    def reflected_color(computations:, remaining_reflections:)
+      return Color.black if remaining_reflections <= 0 || computations.object.material.reflective.zero?
 
       reflect_ray = Ray.new(origin: computations.over_point, direction: computations.reflect_vector)
-      color = color_at(ray: reflect_ray)
+      color = color_at(ray: reflect_ray, remaining_reflections: remaining_reflections - 1)
 
       color * computations.object.material.reflective
     end
