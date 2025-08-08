@@ -148,4 +148,9 @@ class TestMaterialLighting < Minitest::Test
   def test_reflectivity_for_the_default_material
     assert_in_delta 0.0, @material.reflective, DELTA
   end
+
+  def test_transparency_and_refractive_index_for_the_default_material
+    assert_in_delta 0.0, @material.transparency
+    assert_in_delta 1.0, @material.refractive_index
+  end
 end
