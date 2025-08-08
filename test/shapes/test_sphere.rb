@@ -92,4 +92,12 @@ class TestSphere < Minitest::Test
 
     assert_equal RayTracer::Vector.new(0, 0.97014, -0.24254), normal
   end
+
+  def test_a_helper_for_producing_a_sphere_with_a_glassy_material
+    glass_sphere = RayTracer::Sphere.glass
+
+    assert_equal RayTracer::Matrix.identity, glass_sphere.transform
+    assert_in_delta 1.0, glass_sphere.material.transparency
+    assert_in_delta 1.5, glass_sphere.material.refractive_index
+  end
 end

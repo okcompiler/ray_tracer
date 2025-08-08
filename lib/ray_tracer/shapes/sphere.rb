@@ -5,6 +5,12 @@ module RayTracer
     # NOTE: All spheres assume an origin at (x: 0, y: 0, z: 0)
     # and a radius of 1 (unit sphere).
     class Sphere < BaseShape
+      class << self
+        def glass
+          new(material: Material.new(transparency: 1, refractive_index: 1.5))
+        end
+      end
+
       attr_reader :center
 
       def initialize(**)
