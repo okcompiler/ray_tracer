@@ -14,12 +14,21 @@ class TestIntersection < Minitest::Test
     assert_equal sphere, intersection.object
   end
 
+  def test_an_intersection_originally_does_not_belong_to_an_intersections_instance
+    sphere = RayTracer::Sphere.new
+
+    intersection = RayTracer::Intersection.new(t: 3.5, object: sphere)
+
+    assert_nil intersection.intersections
+  end
+
   def test_precomputing_the_state_of_an_intersection
     origin = RayTracer::Point.new(0, 0, -5)
     direction = RayTracer::Vector.new(0, 0, 1)
     ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
     intersection = RayTracer::Intersection.new(t: 4, object: sphere)
+    RayTracer::Intersections.new(intersection)
 
     computations = intersection.prepare_computations(ray:)
 
@@ -39,6 +48,7 @@ class TestIntersection < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
     intersection = RayTracer::Intersection.new(t: 4, object: sphere)
+    RayTracer::Intersections.new(intersection)
 
     computations = intersection.prepare_computations(ray:)
 
@@ -51,6 +61,7 @@ class TestIntersection < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.new
     intersection = RayTracer::Intersection.new(t: 1, object: sphere)
+    RayTracer::Intersections.new(intersection)
 
     computations = intersection.prepare_computations(ray:)
 
@@ -67,6 +78,7 @@ class TestIntersection < Minitest::Test
     sphere = RayTracer::Sphere.new
     sphere.transform = RayTracer::Matrix.translation(z: 1)
     intersection = RayTracer::Intersection.new(t: 5, object: sphere)
+    RayTracer::Intersections.new(intersection)
 
     computations = intersection.prepare_computations(ray:)
 
@@ -80,6 +92,7 @@ class TestIntersection < Minitest::Test
     direction = RayTracer::Vector.new(0, -sqrt(2) / 2, sqrt(2) / 2)
     ray = RayTracer::Ray.new(origin:, direction:)
     intersection = RayTracer::Intersection.new(t: sqrt(2), object: shape)
+    RayTracer::Intersections.new(intersection)
 
     computations = intersection.prepare_computations(ray:)
 

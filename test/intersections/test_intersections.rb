@@ -15,6 +15,18 @@ class TestIntersections < Minitest::Test
     assert_equal 2, intersections[1].t
   end
 
+  def test_during_instantiation_each_intersection_is_associated_with_the_intersections_instance
+    sphere = RayTracer::Sphere.new
+    intersection1 = RayTracer::Intersection.new(t: 1, object: sphere)
+    intersection2 = RayTracer::Intersection.new(t: 2, object: sphere)
+
+    intersections = RayTracer::Intersections.new(intersection1, intersection2)
+
+    intersections.each do |intersection|
+      assert_same intersections, intersection.intersections
+    end
+  end
+
   def test_non_mutating_sort
     intersection1 = RayTracer::Intersection.new(t: 5, object: [])
     intersection2 = RayTracer::Intersection.new(t: -5, object: [])
@@ -87,5 +99,44 @@ class TestIntersections < Minitest::Test
     intersections = RayTracer::Intersections.new(intersection1, intersection2, intersection3, intersection4)
 
     assert_equal intersection4, intersections.hit
+  end
+
+  def test_finding_n1_and_n2_at_various_intersections
+    sphere1 = RayTracer::Sphere.glass
+    sphere1.transform = RayTracer::Matrix.scaling(x: 2, y: 2, z: 2)
+    sphere1.material.refractive_index = 1.5
+
+    sphere2 = RayTracer::Sphere.glass
+    sphere2.transform = RayTracer::Matrix.translation(z: -0.25)
+    sphere2.material.refractive_index = 2.0
+
+    sphere3 = RayTracer::Sphere.glass
+    sphere3.transform = RayTracer::Matrix.translation(z: 0.25)
+    sphere3.material.refractive_index = 2.5
+
+    ray = RayTracer::Ray.new(origin: RayTracer::Point.new(0, 0, -4), direction: RayTracer::Vector.new(0, 0, 1))
+
+    i1 = RayTracer::Intersection.new(t: 2,    object: sphere1)
+    i2 = RayTracer::Intersection.new(t: 2.75, object: sphere2)
+    i3 = RayTracer::Intersection.new(t: 3.25, object: sphere3)
+    i4 = RayTracer::Intersection.new(t: 4.75, object: sphere2)
+    i5 = RayTracer::Intersection.new(t: 5.25, object: sphere3)
+    i6 = RayTracer::Intersection.new(t: 6,    object: sphere1)
+
+    intersections = RayTracer::Intersections.new(i1, i2, i3, i4, i5, i6)
+
+    [
+      { index: 0, n1: 1.0, n2: 1.5 },
+      { index: 1, n1: 1.5, n2: 2.0 },
+      { index: 2, n1: 2.0, n2: 2.5 },
+      { index: 3, n1: 2.5, n2: 2.5 },
+      { index: 4, n1: 2.5, n2: 1.5 },
+      { index: 5, n1: 1.5, n2: 1.0 }
+    ].each do |test_case|
+      computations = intersections[test_case[:index]].prepare_computations(ray:)
+
+      assert_equal test_case[:n1], computations.n1
+      assert_equal test_case[:n2], computations.n2
+    end
   end
 end

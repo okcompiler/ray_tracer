@@ -12,6 +12,8 @@ module RayTracer
     def initialize(*args)
       # NOTE: Always initialize with a sorted list
       @list = args.sort
+
+      args.each { |intersection| intersection.intersections = self }
     end
 
     def each(*, &)

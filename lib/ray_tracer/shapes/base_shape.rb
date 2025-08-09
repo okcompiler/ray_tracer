@@ -12,6 +12,10 @@ module RayTracer
         @material  = material
       end
 
+      def id
+        object_id
+      end
+
       def intersect_with(ray:)
         local_ray = ray.transform(matrix: transform.inverse)
         local_intersect_with(local_ray:)

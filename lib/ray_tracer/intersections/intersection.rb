@@ -4,11 +4,20 @@ module RayTracer
   class Intersection
     include Comparable
 
+    attr_accessor :intersections
     attr_reader :t, :object, :computations
 
     def initialize(t:, object:)
-      @t = t
-      @object = object
+      @t          = t
+      @object     = object
+
+      # NOTE: @intersections will originally point to nothing, but it is assumed
+      # that every Intersection instance will immediately be passed to an
+      # Intersections instance after its creation, i.e.:
+      #
+      # intersection  = Intersection.new(t: 1, object: sphere)
+      # intersections = Intersections.new(intersection)
+      @intersections = nil
     end
 
     def <=>(other)
@@ -31,9 +40,11 @@ module RayTracer
                   :normal_vector,
                   :reflect_vector,
                   :inside,
-                  :over_point
+                  :over_point,
+                  :n1,
+                  :n2
 
-      def_delegators :intersection, :t, :object
+      def_delegators :intersection, :t, :object, :intersections
 
       def initialize(intersection:)
         @intersection = intersection
@@ -53,8 +64,29 @@ module RayTracer
 
         @reflect_vector = ray.direction.reflect(normal: @normal_vector)
         @over_point = @point + (@normal_vector * FloatUtils::DELTA)
+        @n1, @n2 = determine_refractive_indices
 
         self
+      end
+
+      private
+
+      def determine_refractive_indices
+        containers = []
+
+        intersections.each do |i|
+          if i.equal?(intersection)
+            n1 = containers.empty? ? 1.0 : containers.last.material.refractive_index
+          end
+
+          containers.delete(i.object) || (containers << i.object)
+
+          next unless i.equal?(intersection)
+
+          n2 = containers.empty? ? 1.0 : containers.last.material.refractive_index
+
+          return [n1, n2]
+        end
       end
     end
   end

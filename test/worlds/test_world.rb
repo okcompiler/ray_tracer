@@ -30,6 +30,7 @@ class TestWorld < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
 
     intersection = RayTracer::Intersection.new(t: 4, object: sphere2)
+    RayTracer::Intersections.new(intersection)
 
     computations = intersection.prepare_computations(ray:)
     color = world.shade_hit(computations:)
@@ -96,6 +97,7 @@ class TestWithDefaultWorld < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
     shape = @world.objects[0]
     intersection = RayTracer::Intersection.new(t: 4, object: shape)
+    RayTracer::Intersections.new(intersection)
 
     computations = intersection.prepare_computations(ray:)
     color = @world.shade_hit(computations:)
@@ -113,6 +115,7 @@ class TestWithDefaultWorld < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
     shape = @world.objects[1]
     intersection = RayTracer::Intersection.new(t: 0.5, object: shape)
+    RayTracer::Intersections.new(intersection)
 
     computations = intersection.prepare_computations(ray:)
     color = @world.shade_hit(computations:)
@@ -184,6 +187,7 @@ class TestWithDefaultWorld < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
     @sphere2.material.ambient = 1
     intersection = RayTracer::Intersection.new(t: 1, object: @sphere2)
+    RayTracer::Intersections.new(intersection)
     computations = intersection.prepare_computations(ray:)
 
     color = @world.reflected_color(computations:, remaining_reflections: 0)
@@ -202,6 +206,7 @@ class TestWithDefaultWorld < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
 
     intersection = RayTracer::Intersection.new(t: sqrt(2), object: shape)
+    RayTracer::Intersections.new(intersection)
     computations = intersection.prepare_computations(ray:)
 
     color = @world.reflected_color(computations:, remaining_reflections: 4)
@@ -220,6 +225,7 @@ class TestWithDefaultWorld < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
 
     intersection = RayTracer::Intersection.new(t: sqrt(2), object: shape)
+    RayTracer::Intersections.new(intersection)
     computations = intersection.prepare_computations(ray:)
 
     color = @world.shade_hit(computations:)
@@ -238,6 +244,7 @@ class TestWithDefaultWorld < Minitest::Test
     ray = RayTracer::Ray.new(origin:, direction:)
 
     intersection = RayTracer::Intersection.new(t: sqrt(2), object: shape)
+    RayTracer::Intersections.new(intersection)
     computations = intersection.prepare_computations(ray:)
 
     color = @world.reflected_color(computations:, remaining_reflections: 0)

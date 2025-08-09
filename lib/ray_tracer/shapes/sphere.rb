@@ -18,10 +18,6 @@ module RayTracer
         @center = Point.origin
       end
 
-      def id
-        object_id
-      end
-
       # TODO: This might be an "Intersectable" duck type. Might be extractable to
       # a module or something else.
       def local_intersect_with(local_ray:)
