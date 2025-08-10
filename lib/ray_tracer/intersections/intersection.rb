@@ -41,6 +41,7 @@ module RayTracer
                   :reflect_vector,
                   :inside,
                   :over_point,
+                  :under_point,
                   :n1,
                   :n2
 
@@ -64,6 +65,7 @@ module RayTracer
 
         @reflect_vector = ray.direction.reflect(normal: @normal_vector)
         @over_point = @point + (@normal_vector * FloatUtils::DELTA)
+        @under_point = @point - (@normal_vector * FloatUtils::DELTA)
         @n1, @n2 = determine_refractive_indices
 
         self

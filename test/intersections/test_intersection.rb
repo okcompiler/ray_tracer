@@ -98,4 +98,17 @@ class TestIntersection < Minitest::Test
 
     assert_equal RayTracer::Vector.new(0, sqrt(2) / 2, sqrt(2) / 2), computations.reflect_vector
   end
+
+  def test_the_under_point_is_offset_below_the_surface
+    ray = RayTracer::Ray.new(origin: RayTracer::Point.new(0, 0, -5), direction: RayTracer::Vector.new(0, 0, 1))
+    sphere = RayTracer::Sphere.glass
+    sphere.transform = RayTracer::Matrix.translation(z: 1)
+    intersection = RayTracer::Intersection.new(t: 5, object: sphere)
+    RayTracer::Intersections.new(intersection)
+
+    computations = intersection.prepare_computations(ray:)
+
+    assert_operator RayTracer::FloatUtils::DELTA / 2, :<, computations.under_point.z
+    assert_operator computations.point.z, :<, computations.under_point.z
+  end
 end
