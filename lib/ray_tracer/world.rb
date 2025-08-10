@@ -70,6 +70,13 @@ module RayTracer
     def refracted_color(computations:, remaining_refractions:)
       return Color.black if remaining_refractions <= 0 || computations.object.material.transparency.zero?
 
+      # NOTE: Snell's Law.
+      n_ratio = computations.n1 / computations.n2
+      cos_i = computations.eye_vector.dot(computations.normal_vector)
+      sin2_t = (n_ratio**2) * (1 - (cos_i**2))
+
+      return Color.black if sin2_t > 1
+
       Color.white
     end
   end
