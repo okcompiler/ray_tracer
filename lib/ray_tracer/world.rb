@@ -66,5 +66,11 @@ module RayTracer
 
       color * computations.object.material.reflective
     end
+
+    def refracted_color(computations:, remaining_refractions:)
+      return Color.black if computations.object.material.transparency.zero?
+
+      Color.white
+    end
   end
 end

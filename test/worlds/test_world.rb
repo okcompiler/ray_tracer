@@ -251,4 +251,18 @@ class TestWithDefaultWorld < Minitest::Test
 
     assert_equal RayTracer::Color.black, color
   end
+
+  def test_the_refracted_color_with_an_opaque_surface
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    i1 = RayTracer::Intersection.new(t: 4, object: @sphere1)
+    i2 = RayTracer::Intersection.new(t: 6, object: @sphere1)
+    RayTracer::Intersections.new(i1, i2)
+
+    computations = i1.prepare_computations(ray:)
+    color = @world.refracted_color(computations:, remaining_refractions: 5)
+
+    assert_equal RayTracer::Color.black, color
+  end
 end
