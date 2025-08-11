@@ -128,4 +128,33 @@ class TestIntersection < Minitest::Test
 
     assert_in_delta 1.0, reflectance, DELTA
   end
+
+  def test_the_schlick_approximation_with_a_perpendicular_viewing_angle
+    sphere = RayTracer::Sphere.glass
+    origin = RayTracer::Point.origin
+    direction = RayTracer::Vector.new(0, 1, 0)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    i1 = RayTracer::Intersection.new(t: -1, object: sphere)
+    i2 = RayTracer::Intersection.new(t: 1, object: sphere)
+    RayTracer::Intersections.new(i1, i2)
+
+    computations = i2.prepare_computations(ray:)
+    reflectance = computations.schlick
+
+    assert_in_delta 0.04, reflectance, DELTA
+  end
+
+  def test_the_schlick_approximation_with_a_small_angle_and_n2_greater_than_n1
+    sphere = RayTracer::Sphere.glass
+    origin = RayTracer::Point.new(0, 0.99, -2)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    intersection = RayTracer::Intersection.new(t: 1.8589, object: sphere)
+    RayTracer::Intersections.new(intersection)
+
+    computations = intersection.prepare_computations(ray:)
+    reflectance = computations.schlick
+
+    assert_in_delta 0.48873, reflectance, DELTA
+  end
 end

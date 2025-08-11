@@ -32,6 +32,7 @@ module RayTracer
     end
 
     class Computations
+      include Math
       extend Forwardable
 
       attr_reader :intersection,
@@ -81,9 +82,13 @@ module RayTracer
         if n1 > n2
           sin2_t = (n_ratio**2) * (1.0 - (cos**2))
           return 1.0 if sin2_t > 1.0
+
+          cos_t = sqrt(1.0 - sin2_t)
+          cos = cos_t
         end
 
-        0.0
+        r0 = ((n1 - n2) / (n1 + n2))**2
+        r0 + ((1 - r0) * ((1 - cos)**5))
       end
 
       private

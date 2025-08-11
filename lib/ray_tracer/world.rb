@@ -41,7 +41,12 @@ module RayTracer
         reflected = reflected_color(computations:, remaining:)
         refracted = refracted_color(computations:, remaining:)
 
-        surface + reflected + refracted
+        if computations.object.material.reflective.positive? && computations.object.material.transparency.positive?
+          reflectance = computations.schlick
+          surface + (reflected * reflectance) + (refracted * (1 - reflectance))
+        else
+          surface + reflected + refracted
+        end
       end.reduce(:+)
     end
 
