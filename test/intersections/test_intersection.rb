@@ -100,7 +100,9 @@ class TestIntersection < Minitest::Test
   end
 
   def test_the_under_point_is_offset_below_the_surface
-    ray = RayTracer::Ray.new(origin: RayTracer::Point.new(0, 0, -5), direction: RayTracer::Vector.new(0, 0, 1))
+    origin = RayTracer::Point.new(0, 0, -5)
+    direction = RayTracer::Vector.new(0, 0, 1)
+    ray = RayTracer::Ray.new(origin:, direction:)
     sphere = RayTracer::Sphere.glass
     sphere.transform = RayTracer::Matrix.translation(z: 1)
     intersection = RayTracer::Intersection.new(t: 5, object: sphere)
@@ -110,5 +112,20 @@ class TestIntersection < Minitest::Test
 
     assert_operator RayTracer::FloatUtils::DELTA / 2, :<, computations.under_point.z
     assert_operator computations.point.z, :<, computations.under_point.z
+  end
+
+  def test_the_schlick_approximation_under_total_internal_reflection
+    sphere = RayTracer::Sphere.glass
+    origin = RayTracer::Point.new(0, 0, sqrt(2) / 2)
+    direction = RayTracer::Vector.new(0, 1, 0)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    i1 = RayTracer::Intersection.new(t: -sqrt(2) / 2, object: sphere)
+    i2 = RayTracer::Intersection.new(t: sqrt(2) / 2, object: sphere)
+    RayTracer::Intersections.new(i1, i2)
+
+    computations = i2.prepare_computations(ray:)
+    reflectance = computations.schlick
+
+    assert_in_delta 1.0, reflectance, DELTA
   end
 end

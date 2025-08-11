@@ -75,6 +75,17 @@ module RayTracer
         self
       end
 
+      def schlick
+        cos = eye_vector.dot(normal_vector)
+
+        if n1 > n2
+          sin2_t = (n_ratio**2) * (1.0 - (cos**2))
+          return 1.0 if sin2_t > 1.0
+        end
+
+        0.0
+      end
+
       private
 
       def determine_refractive_indices
