@@ -80,7 +80,7 @@ class TestCamera < Minitest::Test
   end
 
   def test_rendering_a_world_with_a_camera
-    DefaultWorldHelper.setup
+    setup_default_world
 
     horizontal_size = 11
     vertical_size   = 11

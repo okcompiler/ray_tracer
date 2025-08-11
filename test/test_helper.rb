@@ -8,6 +8,6 @@ require 'minitest/rg'
 require 'pry'
 require 'pry-byebug'
 
-require_relative 'test_helpers/default_world_helper'
+Dir[File.expand_path('support/**/*.rb', __dir__)].each { |f| require f }
 
 DELTA = RayTracer::FloatUtils::DELTA

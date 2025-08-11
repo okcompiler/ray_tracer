@@ -69,7 +69,13 @@ end
 
 class TestWithDefaultWorld < Minitest::Test
   include DefaultWorldHelper
+  include TestPatternHelper
   include Math
+
+  def setup
+    super
+    setup_default_world
+  end
 
   def test_the_default_world
     assert_equal @light, @world.lights.first
@@ -190,7 +196,7 @@ class TestWithDefaultWorld < Minitest::Test
     RayTracer::Intersections.new(intersection)
     computations = intersection.prepare_computations(ray:)
 
-    color = @world.reflected_color(computations:, remaining_reflections: 0)
+    color = @world.reflected_color(computations:, remaining: 0)
 
     assert_equal RayTracer::Color.black, color
   end
@@ -209,7 +215,7 @@ class TestWithDefaultWorld < Minitest::Test
     RayTracer::Intersections.new(intersection)
     computations = intersection.prepare_computations(ray:)
 
-    color = @world.reflected_color(computations:, remaining_reflections: 4)
+    color = @world.reflected_color(computations:, remaining: 4)
 
     assert_equal RayTracer::Color.new(0.19033, 0.23791, 0.14274), color
   end
@@ -247,7 +253,7 @@ class TestWithDefaultWorld < Minitest::Test
     RayTracer::Intersections.new(intersection)
     computations = intersection.prepare_computations(ray:)
 
-    color = @world.reflected_color(computations:, remaining_reflections: 0)
+    color = @world.reflected_color(computations:, remaining: 0)
 
     assert_equal RayTracer::Color.black, color
   end
@@ -261,7 +267,7 @@ class TestWithDefaultWorld < Minitest::Test
     RayTracer::Intersections.new(i1, i2)
 
     computations = i1.prepare_computations(ray:)
-    color = @world.refracted_color(computations:, remaining_refractions: 5)
+    color = @world.refracted_color(computations:, remaining: 5)
 
     assert_equal RayTracer::Color.black, color
   end
@@ -277,7 +283,7 @@ class TestWithDefaultWorld < Minitest::Test
     RayTracer::Intersections.new(i1, i2)
 
     computations = i1.prepare_computations(ray:)
-    color = @world.refracted_color(computations:, remaining_refractions: 0)
+    color = @world.refracted_color(computations:, remaining: 0)
 
     assert_equal RayTracer::Color.black, color
   end
@@ -293,8 +299,28 @@ class TestWithDefaultWorld < Minitest::Test
     RayTracer::Intersections.new(i1, i2)
 
     computations = i2.prepare_computations(ray:)
-    color = @world.refracted_color(computations:, remaining_refractions: 5)
+    color = @world.refracted_color(computations:, remaining: 5)
 
     assert_equal RayTracer::Color.black, color
+  end
+
+  def test_the_refracted_color_with_a_refracted_ray
+    @sphere1.material.ambient = 1.0
+    @sphere1.material.pattern = setup_test_pattern
+    @sphere2.material.transparency = 1.0
+    @sphere2.material.refractive_index = 1.5
+    origin = RayTracer::Point.new(0, 0, 0.1)
+    direction = RayTracer::Vector.new(0, 1, 0)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    i1 = RayTracer::Intersection.new(t: -0.9899, object: @sphere1)
+    i2 = RayTracer::Intersection.new(t: -0.4899, object: @sphere2)
+    i3 = RayTracer::Intersection.new(t: 0.4899,  object: @sphere2)
+    i4 = RayTracer::Intersection.new(t: 0.9899,  object: @sphere1)
+    RayTracer::Intersections.new(i1, i2, i3, i4)
+
+    computations = i3.prepare_computations(ray:)
+    color = @world.refracted_color(computations:, remaining: 5)
+
+    assert_equal RayTracer::Color.new(0, 0.99887, 0.04722), color
   end
 end

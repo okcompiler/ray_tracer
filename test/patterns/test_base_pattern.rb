@@ -3,16 +3,11 @@
 require 'test_helper'
 
 class TestBasePattern < Minitest::Test
-  def setup
-    a = RayTracer::Color.white
-    b = RayTracer::Color.black
-    @pattern = DummyPattern.new(a:, b:)
-  end
+  include TestPatternHelper
 
-  class DummyPattern < RayTracer::Patterns::BasePattern
-    def at_point(point:)
-      RayTracer::Color.new(point.x, point.y, point.z)
-    end
+  def setup
+    super
+    setup_test_pattern
   end
 
   def test_the_default_pattern_transformation

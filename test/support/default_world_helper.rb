@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module DefaultWorldHelper
-  def setup
+  def setup_default_world
     light_position = RayTracer::Point.new(-10, 10, -10)
     light_intensity = RayTracer::Color.white
     @light = RayTracer::Light.new(position: light_position, intensity: light_intensity)
@@ -18,5 +18,4 @@ module DefaultWorldHelper
     @world.add_objects(@sphere1, @sphere2)
     @world.add_lights(@light)
   end
-  module_function :setup
 end

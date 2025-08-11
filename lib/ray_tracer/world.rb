@@ -2,7 +2,9 @@
 
 module RayTracer
   class World
-    MAX_REFLECTIONS = 4
+    include Math
+
+    MAX_RECURSIVE_CALLS = 4
 
     attr_accessor :objects, :lights
 
@@ -25,7 +27,7 @@ module RayTracer
       objects.map { |object| object.intersect_with(ray:) }.reduce(:+)
     end
 
-    def shade_hit(computations:, remaining_reflections: MAX_REFLECTIONS)
+    def shade_hit(computations:, remaining: MAX_RECURSIVE_CALLS)
       lights.map do |light|
         surface = computations.object.material.lighting(
           object: computations.object,
@@ -36,18 +38,18 @@ module RayTracer
           in_shadow: shadowed_at?(point: computations.over_point, light:)
         )
 
-        reflected = reflected_color(computations:, remaining_reflections:)
+        reflected = reflected_color(computations:, remaining:)
 
         surface + reflected
       end.reduce(:+)
     end
 
-    def color_at(ray:, remaining_reflections: MAX_REFLECTIONS)
+    def color_at(ray:, remaining: MAX_RECURSIVE_CALLS)
       intersections = intersect_with(ray:)
 
       return Color.black unless intersections.hit?
 
-      shade_hit(computations: intersections.hit.prepare_computations(ray:), remaining_reflections:)
+      shade_hit(computations: intersections.hit.prepare_computations(ray:), remaining:)
     end
 
     def shadowed_at?(point:, light:)
@@ -58,26 +60,29 @@ module RayTracer
       intersections.hit? && intersections.hit.t < magnitude
     end
 
-    def reflected_color(computations:, remaining_reflections:)
-      return Color.black if remaining_reflections <= 0 || computations.object.material.reflective.zero?
+    def reflected_color(computations:, remaining:)
+      return Color.black if remaining <= 0 || computations.object.material.reflective.zero?
 
       reflect_ray = Ray.new(origin: computations.over_point, direction: computations.reflect_vector)
-      color = color_at(ray: reflect_ray, remaining_reflections: remaining_reflections - 1)
+      color = color_at(ray: reflect_ray, remaining: remaining - 1)
 
       color * computations.object.material.reflective
     end
 
-    def refracted_color(computations:, remaining_refractions:)
-      return Color.black if remaining_refractions <= 0 || computations.object.material.transparency.zero?
+    def refracted_color(computations:, remaining:)
+      return Color.black if remaining <= 0 || computations.object.material.transparency.zero?
 
       # NOTE: Snell's Law.
-      n_ratio = computations.n1 / computations.n2
       cos_i = computations.eye_vector.dot(computations.normal_vector)
-      sin2_t = (n_ratio**2) * (1 - (cos_i**2))
+      sin2_t = (computations.n_ratio**2) * (1 - (cos_i**2))
 
       return Color.black if sin2_t > 1
 
-      Color.white
+      cos_t = sqrt(1.0 - sin2_t)
+      direction = (computations.normal_vector * ((computations.n_ratio * cos_i) - cos_t)) - (computations.eye_vector * computations.n_ratio)
+      refract_ray = Ray.new(origin: computations.under_point, direction:)
+
+      color_at(ray: refract_ray, remaining: remaining - 1) * computations.object.material.transparency
     end
   end
 end

@@ -51,6 +51,10 @@ module RayTracer
         @intersection = intersection
       end
 
+      def n_ratio
+        @n_ratio ||= n1 / n2
+      end
+
       def compute_for(ray:)
         @point         = ray.position(t:)
         @eye_vector    = -ray.direction
