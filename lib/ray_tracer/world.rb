@@ -39,8 +39,9 @@ module RayTracer
         )
 
         reflected = reflected_color(computations:, remaining:)
+        refracted = refracted_color(computations:, remaining:)
 
-        surface + reflected
+        surface + reflected + refracted
       end.reduce(:+)
     end
 

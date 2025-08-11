@@ -323,4 +323,26 @@ class TestWithDefaultWorld < Minitest::Test
 
     assert_equal RayTracer::Color.new(0, 0.99887, 0.04722), color
   end
+
+  def test_shading_with_a_transparent_material
+    floor = RayTracer::Plane.new
+    floor.transform = RayTracer::Matrix.translation(y: -1)
+    floor.material.transparency = 0.5
+    floor.material.refractive_index = 1.5
+    ball = RayTracer::Sphere.new
+    ball.material.color = RayTracer::Color.red
+    ball.material.ambient = 0.5
+    ball.transform = RayTracer::Matrix.translation(y: -3.5, z: -0.5)
+    @world.add_objects(floor, ball)
+    origin = RayTracer::Point.new(0, 0, -3)
+    direction = RayTracer::Vector.new(0, -sqrt(2) / 2, sqrt(2) / 2)
+    ray = RayTracer::Ray.new(origin:, direction:)
+    intersection = RayTracer::Intersection.new(t: sqrt(2), object: floor)
+    RayTracer::Intersections.new(intersection)
+    computations = intersection.prepare_computations(ray:)
+
+    color = @world.shade_hit(computations:, remaining: 5)
+
+    assert_equal RayTracer::Color.new(0.93642, 0.68642, 0.68642), color
+  end
 end
