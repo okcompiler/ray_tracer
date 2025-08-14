@@ -1,0 +1,116 @@
+#!/usr/bin/env ruby
+
+# frozen_string_literal: true
+
+require_relative '../lib/ray_tracer'
+
+# NOTE: Set-up colors.
+white     = RayTracer::Color.white
+black     = RayTracer::Color.black
+blue      = RayTracer::Color.new(0, 0, 0.5)
+navy_blue = RayTracer::Color.new(0.039, 0.078, 0.235)
+gray      = RayTracer::Color.new(0.4, 0.4, 0.4)
+bordeaux  = RayTracer::Color.new(0.582, 0.106, 0.219)
+
+# NOTE: Set-up patterns.
+checkers = RayTracer::Patterns::Checkers.new(a: white, b: black)
+stripes  = RayTracer::Patterns::Stripes.new(a: black, b: gray)
+
+# NOTE: Set-up objects.
+floor                     = RayTracer::Plane.new
+floor.material.pattern    = checkers
+floor.material.reflective = 0.5
+floor.transform           = RayTracer::Matrix.rotate_y(radians: -Math::PI / 6)
+
+left_wall                            = RayTracer::Plane.new
+left_wall.material.pattern           = stripes
+left_wall.material.pattern.transform = RayTracer::Matrix
+                                       .rotate_y(radians: Math::PI / 2)
+                                       .scale(x: 0.25, y: 0.25, z: 0.25)
+left_wall.material.reflective        = 0
+left_wall.transform                  = RayTracer::Matrix
+                                       .rotate_x(radians: Math::PI / 2)
+                                       .rotate_y(radians: -Math::PI / 6)
+                                       .translate(z: 3)
+
+right_wall                            = RayTracer::Plane.new
+right_wall.material.pattern           = stripes
+right_wall.material.pattern.transform = RayTracer::Matrix
+                                        .rotate_y(radians: Math::PI / 2)
+                                        .scale(x: 0.25, y: 0.25, z: 0.25)
+right_wall.material.reflective        = 0
+right_wall.transform                  = RayTracer::Matrix
+                                        .rotate_x(radians: Math::PI / 2)
+                                        .rotate_y(radians: Math::PI / 6)
+                                        .translate(z: 3)
+
+red_sphere                   = RayTracer::Sphere.new
+red_sphere.material.color    = bordeaux
+red_sphere.material.ambient  = 0.2
+red_sphere.material.diffuse  = 0.9
+red_sphere.material.specular = 0.3
+red_sphere.transform         = RayTracer::Matrix
+                               .translate(x: -0.5, y: 1, z: -5)
+                               .scale(x: 0.7, y: 0.7, z: 0.7)
+
+gray_sphere                       = RayTracer::Sphere.new
+gray_sphere.material.color        = gray
+gray_sphere.material.ambient      = 0.2
+gray_sphere.material.diffuse      = 0.2
+gray_sphere.material.specular     = 1
+gray_sphere.material.shininess    = 300
+gray_sphere.material.transparency = 0.1
+gray_sphere.material.reflective   = 0.9
+gray_sphere.transform             = RayTracer::Matrix
+                                    .scale(x: 0.3, y: 0.3, z: 0.3)
+                                    .translate(y: 0.3, z: -4.5)
+
+clear_blue_sphere                       = RayTracer::Sphere.glass
+clear_blue_sphere.material.color        = navy_blue
+clear_blue_sphere.material.ambient      = 0.1
+clear_blue_sphere.material.diffuse      = 0.1
+clear_blue_sphere.material.specular     = 1
+clear_blue_sphere.material.shininess    = 300
+clear_blue_sphere.material.transparency = 0.9
+clear_blue_sphere.material.reflective   = 0.9
+clear_blue_sphere.transform             = RayTracer::Matrix
+                                          .scale(x: 0.5, y: 0.5, z: 0.5)
+                                          .translate(x: 0.5, y: 0.5, z: -4)
+
+blue_sphere                           = RayTracer::Sphere.new
+blue_sphere.material.color            = blue
+blue_sphere.material.ambient          = 0.1
+blue_sphere.material.diffuse          = 0.1
+blue_sphere.material.specular         = 1
+blue_sphere.material.shininess        = 300
+blue_sphere.material.transparency     = 0.2
+blue_sphere.material.reflective       = 0.9
+blue_sphere.material.refractive_index = 1.5
+blue_sphere.transform                 = RayTracer::Matrix
+                                        .translate(y: 1, z: -2)
+
+# NOTE: Set-up lights.
+light = RayTracer::Light.new(position: RayTracer::Point.new(-10, 10, -10), intensity: white)
+
+# NOTE: Set-up world.
+world = RayTracer::World.new
+world.add_lights(light)
+world.add_objects(floor, left_wall, right_wall, red_sphere, gray_sphere, clear_blue_sphere, blue_sphere)
+
+# NOTE: Set-up camera.
+horizontal_size  = 800
+vertical_size    = 400
+field_of_view    = Math::PI / 3
+camera           = RayTracer::Camera.new(horizontal_size:, vertical_size:, field_of_view:)
+from             = RayTracer::Point.new(0, 1.5, -8)
+to               = RayTracer::Point.new(0, 0, 0)
+up               = RayTracer::Vector.new(0, 1, 0)
+camera.transform = RayTracer::Matrix.view_transform(from:, to:, up:)
+
+puts "Resolution: #{horizontal_size}px wide, #{vertical_size}px high"
+
+# NOTE: Render the scene with the camera.
+canvas = camera.render(world:)
+
+# NOTE: Save the canvas.
+File.open('tmp/marbles.ppm', 'w') { |f| f << canvas.to_ppm }

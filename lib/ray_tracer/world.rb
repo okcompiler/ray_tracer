@@ -59,7 +59,6 @@ module RayTracer
     end
 
     def shadowed_at?(point:, light:)
-      # NOTE: Not sure how this will work with multiple light sources.
       ray, magnitude = light.shadow_ray_from(point:)
       intersections = intersect_with(ray:)
 
